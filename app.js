@@ -312,7 +312,6 @@
   $('#reel-poster').src = data.reel.image;
   reel.addEventListener('click', () => openProject(data.reel, reel));
   attachPreview(reel, reel, data.reel);
-  $('#reel-preview-hint').hidden = !data.reel.preview;
   function restoreURL() {
     if (dialog.open) { closingForHistory = true; dialog.close(); }
     const hash = location.hash;

@@ -24,13 +24,13 @@ Project links use `#project/<id>`. `#campaigns` and `#projects` select their gal
 
 Previews are real clips of up to three seconds followed by the same frames in reverse, encoded as silent MP4 loops of up to six seconds. The showreel's loop is its opening shot. They load only on hover or keyboard focus on a device with a fine pointer. They stop on exit, offscreen movement, opening a dialog, or hiding the page. Reduced-motion and data-saving preferences keep the original still image. Touch devices use static posters and tap-to-open projects.
 
-The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
+The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
 
 To prepare another clip from an approved local source, run `python3 scripts/media-boomerang.py /path/to/source.mp4 project-id --start 12`. Add `--seconds 2` when the shot is shorter than three seconds, so the loop never crosses a cut; the shortest allowed is half a second, which Fila Fusion's fast cuts need. Register the generated MP4 and matching still in `media.js`. This utility requires ffmpeg, ffprobe, and cwebp; no account credentials are used. Keep source masters outside the public repository.
 
 ## Self-hosted video
 
-The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, No Looking Back, and Not Ur Girl play from a public Google Cloud Storage bucket, `jmcshane-portfolio-media`, in the `somnora-dev-01` project. Anyone can fetch an object by its URL; the bucket's file list is not public.
+The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, and Not Ur Girl play from a public Google Cloud Storage bucket, `jmcshane-portfolio-media`, in the `somnora-dev-01` project. Anyone can fetch an object by its URL; the bucket's file list is not public.
 
 Each file is a 1080p H.264 MP4 encoded from the 4K master with metadata removed:
 

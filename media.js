@@ -12,6 +12,10 @@ window.PORTFOLIO_MEDIA = {
     image: 'assets/images/uspa-spring-preview.webp',
     preview: 'assets/media/uspa-spring.mp4'
   },
+  'pj-morton': {
+    image: 'assets/images/pj-morton-preview.webp',
+    preview: 'assets/media/pj-morton.mp4'
+  },
   'no-looking-back': {
     image: 'assets/images/no-looking-back-preview.webp',
     preview: 'assets/media/no-looking-back.mp4'
