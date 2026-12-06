@@ -20,6 +20,14 @@ window.PORTFOLIO_MEDIA = {
     image: 'assets/images/not-ur-girl-preview.webp',
     preview: 'assets/media/not-ur-girl.mp4'
   },
+  'fila-fusion': {
+    image: 'assets/images/fila-fusion-preview.webp',
+    preview: 'assets/media/fila-fusion.mp4'
+  },
+  'charlie-cheddars': {
+    image: 'assets/images/charlie-cheddars-preview.webp',
+    preview: 'assets/media/charlie-cheddars.mp4'
+  },
   'johnnie-walker': {
     image: 'assets/images/johnnie-walker-preview.webp',
     preview: 'assets/media/johnnie-walker.mp4'

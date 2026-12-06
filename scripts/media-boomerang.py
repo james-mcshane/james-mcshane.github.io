@@ -28,8 +28,8 @@ if not args.asset_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for
     parser.error('asset_id must contain only lowercase letters, digits and hyphens')
 if args.start < 0:
     parser.error('--start must not be negative')
-if not 1 <= args.seconds <= 3:
-    parser.error('--seconds must be between 1 and 3')
+if not 0.5 <= args.seconds <= 3:
+    parser.error('--seconds must be between 0.5 and 3')
 if not 480 <= args.width <= 1920 or args.width % 2:
     parser.error('--width must be an even number between 480 and 1920')
 if args.crop and (args.crop.count(':') != 3 or not args.crop.replace(':', '').isdigit()):

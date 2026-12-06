@@ -56,7 +56,7 @@
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
         description: "Commercial work for Fila Fusion.",
         image: "assets/images/fila-fusion.webp",
-        embed: vi("338366635"), url: "https://vimeo.com/338366635"
+        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "Demi Lovato", category: "Documentary",
@@ -124,7 +124,7 @@
         id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Commercial",
         description: "Commercial cinematography for Charlie Cheddar's.",
         image: "assets/images/charlie-cheddars.webp",
-        embed: vi("443901139"), url: "https://vimeo.com/443901139"
+        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "", category: "Documentary",
@@ -135,6 +135,11 @@
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
         description: "Documentary cinematography.",
         image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc")
+      }),
+      film({
+        id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
+        description: "Music video for The Code.",
+        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY")
       })
     ],
 
