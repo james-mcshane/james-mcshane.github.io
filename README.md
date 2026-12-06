@@ -10,7 +10,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 16 films, 11 campaigns, and 11 software projects.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 18 films, 11 campaigns, and 11 software projects.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - `index.html`: page structure, introduction, biography, and contact information.
 - `styles.css`: responsive typography, colors, layouts, and interaction states.

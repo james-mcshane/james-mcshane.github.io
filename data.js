@@ -19,6 +19,18 @@
 
     films: [
       film({
+        id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Ariana Grande", category: "Concert film / Documentary",
+        role: "Documentary Cinematographer",
+        description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",
+        image: "assets/images/eternal-sunshine-tour.webp", embed: yt("5i9ijB3s0nk"), url: ytLink("5i9ijB3s0nk")
+      }),
+      film({
+        id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
+        role: "Additional Cinematography",
+        description: "A Netflix documentary on Maria Bamford and the mental health journey behind her comedy.",
+        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k")
+      }),
+      film({
         id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
         role: "Creative Producer & VR Cinematographer",
         description: "Khalid's music brought into an immersive, spatial world.",
