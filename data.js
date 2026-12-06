@@ -70,6 +70,7 @@
       }),
       film({
         id: "pj-morton", title: "Bring It On Home to Me", client: "PJ Morton", category: "Music video",
+        role: "Director and Cinematographer",
         description: "Music video for PJ Morton.",
         image: "assets/images/pj-morton.webp",
         video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
