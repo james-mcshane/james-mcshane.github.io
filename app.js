@@ -202,9 +202,19 @@
     $('#dialog-role').textContent = item.role;
     $('#dialog-description').textContent = item.description;
     const container = $('#dialog-media');
-    container.replaceChildren();
+    clearMedia();
     container.classList.toggle('is-project', data.projects.includes(item));
-    if (item.embed) {
+    if (item.video) {
+      const video = node('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-label', `${label(item)} video`);
+      if (item.image) video.poster = item.image;
+      video.src = item.video;
+      container.append(video);
+      video.play().catch(() => {});
+    } else if (item.embed) {
       const iframe = node('iframe');
       iframe.title = `${label(item)} video player`;
       iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
@@ -260,11 +270,17 @@
     $('.dialog-close').focus({preventScroll:true});
     if (updateURL) history.pushState({portfolioProject: item.id}, '', `#project/${item.id}`);
   }
+  function clearMedia() {
+    const container = $('#dialog-media');
+    const video = container.querySelector('video');
+    if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+    container.replaceChildren();
+  }
   function closeProject() { dialog.close(); }
   $('.dialog-close').addEventListener('click', closeProject);
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeProject(); } });
   dialog.addEventListener('close', () => {
-    $('#dialog-media').replaceChildren();
+    clearMedia();
     document.body.classList.remove('dialog-open');
     if (!closingForHistory && location.hash.startsWith('#project/')) history.replaceState(null, '', dialogPreviousHash.startsWith('#project/') ? '#work' : dialogPreviousHash || location.pathname);
     closingForHistory = false;

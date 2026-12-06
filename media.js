@@ -1,5 +1,17 @@
 // Local media prepared from the original portfolio sources.
 window.PORTFOLIO_MEDIA = {
+  'showreel': {
+    image: 'assets/images/showreel-preview.webp',
+    preview: 'assets/media/showreel.mp4'
+  },
+  'the-green': {
+    image: 'assets/images/the-green-preview.webp',
+    preview: 'assets/media/the-green.mp4'
+  },
+  'uspa-spring': {
+    image: 'assets/images/uspa-spring-preview.webp',
+    preview: 'assets/media/uspa-spring.mp4'
+  },
   'johnnie-walker': {
     image: 'assets/images/johnnie-walker-preview.webp',
     preview: 'assets/media/johnnie-walker.mp4'
