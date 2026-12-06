@@ -12,6 +12,14 @@ window.PORTFOLIO_MEDIA = {
     image: 'assets/images/uspa-spring-preview.webp',
     preview: 'assets/media/uspa-spring.mp4'
   },
+  'no-looking-back': {
+    image: 'assets/images/no-looking-back-preview.webp',
+    preview: 'assets/media/no-looking-back.mp4'
+  },
+  'not-ur-girl': {
+    image: 'assets/images/not-ur-girl-preview.webp',
+    preview: 'assets/media/not-ur-girl.mp4'
+  },
   'johnnie-walker': {
     image: 'assets/images/johnnie-walker-preview.webp',
     preview: 'assets/media/johnnie-walker.mp4'

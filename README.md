@@ -10,23 +10,37 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 18 films, 11 campaigns, and 11 software projects.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 20 films, 11 campaigns, and 11 software projects.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
-- A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed.
+- A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information.
 - `styles.css`: responsive typography, colors, layouts, and interaction states.
 - `app.js`: gallery and index views, filters, shareable project dialogs, keyboard behavior, and optional motion previews.
 - `assets/`: locally hosted, optimized images, fonts and short media previews. Font licenses are included next to the font files.
 
-Project links use `#project/<id>`. `#campaigns` and `#projects` select their gallery directly. External video players are loaded only after a project or the reel is opened. Closing a dialog removes the player. The page otherwise makes no third-party requests and has no analytics or tracking scripts.
+Project links use `#project/<id>`. `#campaigns` and `#projects` select their gallery directly. Video, whether self-hosted or a YouTube or Vimeo player, is loaded only after a project or the reel is opened. Closing a dialog removes the player. The page otherwise makes no third-party requests and has no analytics or tracking scripts.
 
 ## Motion previews
 
 Previews are real clips of up to three seconds followed by the same frames in reverse, encoded as silent MP4 loops of up to six seconds. The showreel is the exception: its loop is the reel's own opening, played forward from cut to cut. They load only on hover or keyboard focus on a device with a fine pointer. They stop on exit, offscreen movement, opening a dialog, or hiding the page. Reduced-motion and data-saving preferences keep the original still image. Touch devices use static posters and tap-to-open projects.
 
-The showreel, The Green, USPA Spring, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
+The showreel, The Green, USPA Spring, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
 
 To prepare another clip from an approved local source, run `python3 scripts/media-boomerang.py /path/to/source.mp4 project-id --start 12`. Add `--seconds 2` when the shot is shorter than three seconds, so the loop never crosses a cut. Register the generated MP4 and matching still in `media.js`. This utility requires ffmpeg, ffprobe, and cwebp; no account credentials are used. Keep source masters outside the public repository.
+
+## Self-hosted video
+
+The showreel, The Green, USPA Spring, No Looking Back, and Not Ur Girl play from a public Google Cloud Storage bucket, `jmcshane-portfolio-media`, in the `somnora-dev-01` project. Anyone can fetch an object by its URL; the bucket's file list is not public.
+
+Each file is a 1080p H.264 MP4 encoded from the 4K master with metadata removed:
+
+`ffmpeg -i master.mp4 -vf scale=1920:-2:flags=lanczos -c:v libx264 -preset slow -crf 20 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a aac -b:a 160k -map_metadata -1 -movflags +faststart name-1080p-v1.mp4`
+
+Upload with a one-year cache, then set the entry's `video` in `data.js` with `hosted("name-1080p-v1.mp4")`:
+
+`gcloud storage cp name-1080p-v1.mp4 gs://jmcshane-portfolio-media/films/ --content-type=video/mp4 --cache-control="public, max-age=31536000, immutable"`
+
+Files are cached for a year, so a changed video needs a new name (`-v2`), never an overwrite. Masters and web encodes stay outside this repository.
 
 ## Provenance and project boundaries
 

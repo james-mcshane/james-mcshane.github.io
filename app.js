@@ -164,7 +164,7 @@
       }
       const action = node('span', 'card-action');
       action.setAttribute('aria-hidden', 'true');
-      action.appendChild(svgIcon(isProject || item.embed ? 'arrow-up-right' : 'plus'));
+      action.appendChild(svgIcon(isProject || item.embed || item.video ? 'arrow-up-right' : 'plus'));
       imageArea.append(action);
       if (item.preview) imageArea.append(node('span', 'motion-indicator', 'Motion preview'));
       const meta = node('div', 'card-meta');

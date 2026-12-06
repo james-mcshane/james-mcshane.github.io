@@ -5,6 +5,8 @@
   const yt = (id, start = 0) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1${start ? `&start=${start}` : ""}`;
   const vi = (id) => `https://player.vimeo.com/video/${id}?autoplay=1&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
   const ytLink = (id) => `https://www.youtube.com/watch?v=${id}`;
+  // Self-hosted masters, re-encoded for the web. See "Self-hosted video" in README.md.
+  const hosted = (file) => `https://storage.googleapis.com/jmcshane-portfolio-media/films/${file}`;
   const film = (data) => ({ role: "Cinematography", preview: null, ...data });
   const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
   const project = (data) => ({ role: "Design & development", details: [], stack: [], links: [], url: null, ...data });
@@ -14,7 +16,7 @@
       id: "showreel", title: "Cinematography Showreel", client: "James McShane", category: "Showreel",
       description: "A selection of moments from my work behind the camera.",
       image: "assets/images/showreel.webp",
-      embed: vi("658473014"), url: "https://vimeo.com/658473014"
+      video: hosted("showreel-1080p-v1.mp4"), embed: null, url: null
     }),
 
     films: [
@@ -72,16 +74,30 @@
         image: "assets/images/pj-morton.webp", embed: yt("lDiIKknNhWw"), url: ytLink("lDiIKknNhWw")
       }),
       film({
+        id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
+        role: "Director of Photography",
+        description: "Music video for Dos.",
+        image: "assets/images/no-looking-back-preview.webp",
+        video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "not-ur-girl", title: "Not Ur Girl", client: "G2G", category: "Music video",
+        role: "Director of Photography",
+        description: "Music video for G2G.",
+        image: "assets/images/not-ur-girl-preview.webp",
+        video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
         id: "the-green", title: "The Green", client: "", category: "Short film",
         description: "The official teaser for The Green.",
         image: "assets/images/the-green.webp",
-        embed: vi("603676670"), url: "https://vimeo.com/603676670"
+        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "uspa-spring", title: "Spring", client: "USPA", category: "Commercial",
         description: "A spring commercial for USPA.",
         image: "assets/images/uspa-spring.webp",
-        embed: vi("900645674"), url: "https://vimeo.com/900645674"
+        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "simply-complicated", title: "Simply Complicated", client: "Demi Lovato", category: "Documentary",
