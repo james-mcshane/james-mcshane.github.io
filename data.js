@@ -36,15 +36,13 @@
         id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
         role: "Creative Producer & VR Cinematographer",
         description: "Khalid's music brought into an immersive, spatial world.",
-        image: "assets/images/khalid-nah.webp", embed: null, url: ytLink("8RtgEpz_wa8"),
-        links: [{ label: "Watch on YouTube", url: ytLink("8RtgEpz_wa8") }]
+        image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
         role: "Behind-the-scenes cinematography",
         description: "Behind the scenes of Ariana Grande's music video.",
-        image: "assets/images/ariana-grande.webp", embed: null, url: ytLink("2ljp0qQiRKk"),
-        links: [{ label: "Watch on YouTube", url: ytLink("2ljp0qQiRKk") }]
+        image: "assets/images/ariana-grande.webp", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",

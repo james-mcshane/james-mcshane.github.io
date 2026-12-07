@@ -30,7 +30,7 @@ To prepare another clip from an approved local source, run `python3 scripts/medi
 
 ## Self-hosted video
 
-The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, and Not Ur Girl play from a public Google Cloud Storage bucket, `jmcshane-portfolio-media`, in the `somnora-dev-01` project. Anyone can fetch an object by its URL; the bucket's file list is not public.
+The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, Not Ur Girl, Nah, and hate that i made you love me play from a public Google Cloud Storage bucket, `jmcshane-portfolio-media`, in the `somnora-dev-01` project. Anyone can fetch an object by its URL; the bucket's file list is not public.
 
 Each file is a 1080p H.264 MP4 encoded from the 4K master with metadata removed:
 
@@ -40,7 +40,7 @@ Upload with a one-year cache, then set the entry's `video` in `data.js` with `ho
 
 `gcloud storage cp name-1080p-v1.mp4 gs://jmcshane-portfolio-media/films/ --content-type=video/mp4 --cache-control="public, max-age=31536000, immutable"`
 
-Files are cached for a year, so a changed video needs a new name (`-v2`), never an overwrite. Masters and web encodes stay outside this repository.
+Files are cached for a year, so a changed video needs a new name (`-v2`), never an overwrite. Nah and hate that i made you love me came from their official YouTube uploads (saved with yt-dlp and repackaged with `ffmpeg -c copy -movflags +faststart`, no re-encode), because their owners disabled playback outside YouTube. Masters and web encodes stay outside this repository.
 
 ## Provenance and project boundaries
 
