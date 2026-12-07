@@ -191,7 +191,8 @@
     renderWork();
     if (updateURL) history.replaceState(null, '', `#${next === 'films' ? 'work' : next}`);
   }
-  function openProject(item, opener, updateURL = true) {
+  // Only a click or tap starts playback with sound. Deep links and Back/Forward open the film paused.
+  function openProject(item, opener, updateURL = true, autoplay = updateURL) {
     stopPreview();
     dialogOpener = opener || document.activeElement;
     dialogPreviousHash = location.hash;
@@ -212,7 +213,8 @@
       if (item.image) video.poster = item.image;
       video.src = item.video;
       container.append(video);
-      video.play().catch(() => {});
+      dialogVideo = video;
+      if (autoplay) video.play().catch(() => {});
     } else if (item.embed) {
       const iframe = node('iframe');
       iframe.title = `${label(item)} video player`;
@@ -269,16 +271,22 @@
     $('.dialog-close').focus({preventScroll:true});
     if (updateURL) history.pushState({portfolioProject: item.id}, '', `#project/${item.id}`);
   }
+  // The dialog's video is tracked so it can never keep playing after it leaves the page.
+  let dialogVideo = null;
+  function silence(video) { video.pause(); video.removeAttribute('src'); video.load(); }
   function clearMedia() {
     const container = $('#dialog-media');
-    const video = container.querySelector('video');
-    if (video) { video.pause(); video.removeAttribute('src'); video.load(); }
+    if (dialogVideo) silence(dialogVideo);
+    container.querySelectorAll('video').forEach(silence);
+    dialogVideo = null;
     container.replaceChildren();
   }
   function closeProject() { dialog.close(); }
   $('.dialog-close').addEventListener('click', closeProject);
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeProject(); } });
   dialog.addEventListener('close', () => {
+    // Back/Forward can close this dialog and open the next project before this event arrives; leave that project playing.
+    if (dialog.open) { closingForHistory = false; return; }
     clearMedia();
     document.body.classList.remove('dialog-open');
     if (!closingForHistory && location.hash.startsWith('#project/')) history.replaceState(null, '', dialogPreviousHash.startsWith('#project/') ? '#work' : dialogPreviousHash || location.pathname);
@@ -304,7 +312,11 @@
     document.querySelectorAll('[data-layout]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     grid.classList.toggle('is-index', layout === 'index');
   }));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopPreview(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    stopPreview();
+    if (dialogVideo && !dialogVideo.paused && document.pictureInPictureElement !== dialogVideo) dialogVideo.pause();
+  });
   motion.addEventListener('change', stopPreview);
   finePointer.addEventListener('change', stopPreview);
   const reel = $('#reel-button');
