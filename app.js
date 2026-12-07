@@ -166,7 +166,6 @@
       action.setAttribute('aria-hidden', 'true');
       action.appendChild(svgIcon(isProject || item.embed || item.video ? 'arrow-up-right' : 'plus'));
       imageArea.append(action);
-      if (item.preview) imageArea.append(node('span', 'motion-indicator', 'Motion preview'));
       const meta = node('div', 'card-meta');
       meta.append(node('span', '', isProject ? item.category : item.client || item.category), node('span', '', isProject ? item.status : item.category));
       button.append(imageArea, meta, node('h3', 'card-title', item.title), node('p', 'card-role', item.role), node('p', 'card-description', item.description));
