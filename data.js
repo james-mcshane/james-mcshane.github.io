@@ -21,6 +21,12 @@
 
     films: [
       film({
+        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
+        role: "Cinematographer",
+        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
+      }),
+      film({
         id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Ariana Grande", category: "Concert film / Documentary",
         role: "Documentary Cinematographer",
         description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",

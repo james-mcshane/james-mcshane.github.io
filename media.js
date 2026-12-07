@@ -1,5 +1,10 @@
 // Local media prepared from the original portfolio sources.
 window.PORTFOLIO_MEDIA = {
+  // The poster is James's pick from 0:33.2 of the trailer; the loop opens on the blessing beside it.
+  'krishnas': {
+    image: 'assets/images/krishnas.webp',
+    preview: 'assets/media/krishnas.mp4'
+  },
   'showreel': {
     image: 'assets/images/showreel-preview.webp',
     preview: 'assets/media/showreel.mp4'

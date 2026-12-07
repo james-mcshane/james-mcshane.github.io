@@ -10,7 +10,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 20 films, 11 campaigns, and 11 software projects.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 21 films, 11 campaigns, and 11 software projects.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information.
@@ -24,7 +24,7 @@ Project links use `#project/<id>`. `#campaigns` and `#projects` select their gal
 
 Previews are real clips of up to three seconds followed by the same frames in reverse, encoded as silent MP4 loops of up to six seconds. The showreel's loop is its opening shot. They load only on hover or keyboard focus on a device with a fine pointer. They stop on exit, offscreen movement, opening a dialog, or hiding the page. Reduced-motion and data-saving preferences keep the original still image. Touch devices use static posters and tap-to-open projects.
 
-The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
+The showreel, Krishnas, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. The Krishnas loop and poster come from Peacock's official trailer (saved with yt-dlp), cropped above the title watermark burned into its lower left. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
 
 To prepare another clip from an approved local source, run `python3 scripts/media-boomerang.py /path/to/source.mp4 project-id --start 12`. Add `--seconds 2` when the shot is shorter than three seconds, so the loop never crosses a cut; the shortest allowed is half a second, which Fila Fusion's fast cuts need. Busy textures such as water spray compress poorly; `--crf 28` keeps such a loop near the size of the others (the default is 24). Register the generated MP4 and matching still in `media.js`. This utility requires ffmpeg, ffprobe, and cwebp; no account credentials are used. Keep source masters outside the public repository.
 
