@@ -54,38 +54,38 @@
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
-        description: "Commercial work for Fila Fusion.",
+        description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
         image: "assets/images/fila-fusion.webp",
         video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "Demi Lovato", category: "Documentary",
-        description: "Documentary work for Demi Lovato: Dancing with the Devil.",
+        description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
         image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
       }),
       film({
         id: "chasing-happiness", title: "Chasing Happiness", client: "Jonas Brothers", category: "Documentary",
-        description: "Documentary work for the Jonas Brothers' Chasing Happiness.",
+        description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
         image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
       }),
       film({
         id: "pj-morton", title: "Bring It On Home to Me", client: "PJ Morton", category: "Music video",
         role: "Director and Cinematographer",
-        description: "Music video for PJ Morton.",
+        description: "PJ Morton with BJ The Chicago Kid, Kenyon Dixon and Charlie Bereal, for Morton Records.",
         image: "assets/images/pj-morton.webp",
         video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
         role: "Director of Photography",
-        description: "Music video for Dos.",
+        description: "Music video for Dos, directed by Tabiyus.",
         image: "assets/images/no-looking-back-preview.webp",
         video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "not-ur-girl", title: "Not Ur Girl", client: "G2G", category: "Music video",
         role: "Director of Photography",
-        description: "Music video for G2G.",
+        description: "Music video for G2G, directed by Logan Shroyer.",
         image: "assets/images/not-ur-girl-preview.webp",
         video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
       }),
@@ -96,14 +96,14 @@
         video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
-        id: "uspa-spring", title: "Spring", client: "USPA", category: "Commercial",
-        description: "A spring commercial for USPA.",
+        id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
+        description: "A spring campaign spot for U.S. Polo Assn.",
         image: "assets/images/uspa-spring.webp",
         video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "simply-complicated", title: "Simply Complicated", client: "Demi Lovato", category: "Documentary",
-        description: "Documentary work for Demi Lovato: Simply Complicated.",
+        description: "Demi Lovato's 2017 YouTube Originals documentary.",
         image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
       }),
       film({
@@ -113,29 +113,31 @@
       }),
       film({
         id: "pike-county", title: "Pike County", client: "", category: "Short film",
-        description: "Narrative short film.",
+        role: "Director of Photography",
+        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
         image: "assets/images/pike-county.webp",
         embed: vi("263682306"), url: "https://vimeo.com/263682306"
       }),
       film({
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
-        description: "Ilan Rubin's session at Studio 606.",
+        description: "A Lauten Audio session film with Ilan Rubin at Studio 606, featuring Darrell Thorp and Johan Svala.",
         image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s"
       }),
       film({
-        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Commercial",
-        description: "Commercial cinematography for Charlie Cheddar's.",
+        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
+        role: "Director of Photography",
+        description: "A narrative short directed by Charles Taylor Goubeaud.",
         image: "assets/images/charlie-cheddars.webp",
         video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "", category: "Documentary",
-        description: "Documentary cinematography.",
+        description: "Peacock's documentary series on survivors of abuse in Amish communities.",
         image: "assets/images/sins-of-the-amish.webp", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
       }),
       film({
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
-        description: "Documentary cinematography.",
+        description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
         image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc")
       }),
       film({

@@ -16,3 +16,10 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 @media(max-width:420px){.section-note{display:none}}
 @media(max-width:380px){h1{font-size:74px}.about-title h2{font-size:41px}.discipline-tabs{gap:6px}.discipline-tabs button{font-size:10px}.discipline-tabs button:last-child{overflow-wrap:anywhere}.project-art{min-height:180px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.preview-video,.preview-hint,.motion-indicator{display:none!important}.card-open:hover .card-image>img,.reel:hover>img,.contact-arrow:hover,.text-link:hover span{transform:none}}
+/* Legibility floor: text people read is never set below 11px; card numbers and motion labels stay at 10px. */
+.eyebrow,.reel-top .eyebrow,.reel-bottom small,.reel-caption,.reel-caption>span:last-child,.discipline-tabs button>span,.view-switch button,.work-intro>span,.card-meta,.project-art .project-art-name small,.practice-list>div>span,.practice-list small,.footer-note,.site-footer>div,.stack-list span{font-size:11px}
+.card-number,.motion-indicator{font-size:10px}
+@media(max-width:1000px){.reel-bottom small,.filters button,.card-meta{font-size:11px}}
+@media(max-width:700px){.hero-copy>.eyebrow,.hero-link,.reel-caption,.discipline-line,.section-heading .eyebrow,.section-note,.discipline-tabs button>span,.filters button,.view-switch button,.work-intro,.work-intro>span,.card-meta,.card-role,.is-index .card-meta,.about-title .eyebrow,.contact-section .eyebrow,.site-footer .wordmark,.site-footer>div,.footer-note,.dialog-links a{font-size:11px}.card-number,.project-art .project-art-name small{font-size:10px}}
+@media(max-width:380px){.discipline-line,.discipline-tabs button{font-size:11px}}
+@media(min-width:701px){.card-meta{flex-wrap:wrap}.card-meta>span{white-space:nowrap}}
