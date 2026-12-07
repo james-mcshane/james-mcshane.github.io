@@ -15,6 +15,25 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 @media(max-width:700px){.project-art{align-items:center;justify-content:center}.project-art>img{width:60px;height:60px}.project-art .project-art-name{display:none}.project-art:not(:has(img)) .project-art-name{display:block;font-size:26px;padding:0}.section-heading h2{white-space:nowrap}.section-note{max-width:95px;flex-shrink:0}.work-toolbar,.work-intro,.work-panel,.about-copy{min-width:0}.work-intro p{min-width:0}.work-grid.is-index .card-image{min-height:0}}
 @media(max-width:420px){.section-note{display:none}}
 @media(max-width:380px){h1{font-size:74px}.about-title h2{font-size:41px}.discipline-tabs{gap:6px}.discipline-tabs button{font-size:10px}.discipline-tabs button:last-child{overflow-wrap:anywhere}.project-art{min-height:180px}}
+/* Final polish: keep the SVG geometry, with legible marks and clear input states. */
+.play-circle{padding-left:0}
+.play-circle .icon-play{width:24px;height:24px}
+.card-action .icon{width:1.25em;height:1.25em}
+.dialog-close{width:44px;height:44px;flex-shrink:0;border-radius:50%}
+.work-panel:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.reel:focus-visible .play-circle,.reel:active .play-circle{background:#fff;color:var(--ink)}
+.card-open:focus-visible .card-action,.card-open:active .card-action{background:#fff;color:var(--ink)}
+.card-open:focus-visible .card-title,.card-open:active .card-title{color:var(--accent)}
+.view-switch button:hover,.site-header nav>a:active{color:var(--accent)}
+.filters button:active,.view-switch button:active,.dialog-close:active{background:#2526200a;color:var(--accent)}
+@media(max-width:700px){
+  .play-circle .icon-play{width:22px;height:22px}
+  .site-header nav{gap:14px}
+  .site-header nav>a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .filters button,.view-switch button{min-width:44px;min-height:44px}
+  .work-toolbar{padding-block:12px;gap:6px}
+}
+@media(max-width:380px){.site-header nav{gap:6px}.project-art{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.preview-video,.preview-hint,.motion-indicator{display:none!important}.card-open:hover .card-image>img,.reel:hover>img,.contact-arrow:hover,.text-link:hover span{transform:none}}
 /* Legibility floor: text people read is never set below 11px; card numbers and motion labels stay at 10px. */
 .eyebrow,.reel-top .eyebrow,.reel-bottom small,.reel-caption,.reel-caption>span:last-child,.discipline-tabs button>span,.view-switch button,.work-intro>span,.card-meta,.project-art .project-art-name small,.practice-list>div>span,.practice-list small,.footer-note,.site-footer>div,.stack-list span{font-size:11px}
