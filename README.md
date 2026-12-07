@@ -26,7 +26,7 @@ Previews are real clips of up to three seconds followed by the same frames in re
 
 The showreel, The Green, USPA Spring, Fila Fusion, Charlie Cheddar's, Bring It On Home to Me, No Looking Back, Not Ur Girl, Johnnie Walker, Don Julio, and Vans have verified previews. Not every source video can be downloaded publicly. A working YouTube or Vimeo embed does not necessarily provide an accessible source file. Available source clips and unavailable previews are documented in local verification records.
 
-To prepare another clip from an approved local source, run `python3 scripts/media-boomerang.py /path/to/source.mp4 project-id --start 12`. Add `--seconds 2` when the shot is shorter than three seconds, so the loop never crosses a cut; the shortest allowed is half a second, which Fila Fusion's fast cuts need. Register the generated MP4 and matching still in `media.js`. This utility requires ffmpeg, ffprobe, and cwebp; no account credentials are used. Keep source masters outside the public repository.
+To prepare another clip from an approved local source, run `python3 scripts/media-boomerang.py /path/to/source.mp4 project-id --start 12`. Add `--seconds 2` when the shot is shorter than three seconds, so the loop never crosses a cut; the shortest allowed is half a second, which Fila Fusion's fast cuts need. Busy textures such as water spray compress poorly; `--crf 28` keeps such a loop near the size of the others (the default is 24). Register the generated MP4 and matching still in `media.js`. This utility requires ffmpeg, ffprobe, and cwebp; no account credentials are used. Keep source masters outside the public repository.
 
 ## Self-hosted video
 

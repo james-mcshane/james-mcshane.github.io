@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make an authentic forward + reverse silent MP4 preview (3 seconds each way by default).
 
-Usage: python3 scripts/media-boomerang.py SOURCE_FILE ASSET_ID [--start SECONDS] [--seconds LENGTH] [--width PIXELS] [--crop W:H:X:Y] [--reverse-first]
+Usage: python3 scripts/media-boomerang.py SOURCE_FILE ASSET_ID [--start SECONDS] [--seconds LENGTH] [--width PIXELS] [--crop W:H:X:Y] [--reverse-first] [--crf 18-32]
 Use --seconds for a shot shorter than three seconds, so the loop never crosses a cut.
 Use --crop (source pixels, ffmpeg crop order) to trim letterbox bars baked into the source.
 Use --reverse-first to open on the clip's last frame, when that is the better still.
@@ -23,6 +23,7 @@ parser.add_argument('--seconds', type=float, default=3)
 parser.add_argument('--width', type=int, default=960)
 parser.add_argument('--crop', default='')
 parser.add_argument('--reverse-first', action='store_true')
+parser.add_argument('--crf', type=int, default=24)
 args = parser.parse_args()
 if not args.asset_id or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in args.asset_id):
     parser.error('asset_id must contain only lowercase letters, digits and hyphens')
@@ -30,6 +31,8 @@ if args.start < 0:
     parser.error('--start must not be negative')
 if not 0.5 <= args.seconds <= 3:
     parser.error('--seconds must be between 0.5 and 3')
+if not 18 <= args.crf <= 32:
+    parser.error('--crf must be between 18 and 32')
 if not 480 <= args.width <= 1920 or args.width % 2:
     parser.error('--width must be an even number between 480 and 1920')
 if args.crop and (args.crop.count(':') != 3 or not args.crop.replace(':', '').isdigit()):
@@ -51,7 +54,7 @@ filters = (f'[0:v]fps=24,trim=end_frame={frames},setpts=PTS-STARTPTS,{crop}scale
            f'{order}concat=n=2:v=1:a=0,format=yuv420p[v]')
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(args.start),
     '-i',str(args.source),'-filter_complex',filters,'-map','[v]','-an','-c:v','libx264',
-    '-crf','24','-preset','slow','-movflags','+faststart',str(output)],check=True)
+    '-crf',str(args.crf),'-preset','slow','-movflags','+faststart',str(output)],check=True)
 with tempfile.TemporaryDirectory(prefix='portfolio-poster-') as temp:
     frame = Path(temp) / 'first-frame.png'
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(output),
