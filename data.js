@@ -54,17 +54,20 @@
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
+        role: "Cinematographer",
         description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
         image: "assets/images/fila-fusion.webp",
         video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "Demi Lovato", category: "Documentary",
+        role: "Additional Cinematography",
         description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
         image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
       }),
       film({
         id: "chasing-happiness", title: "Chasing Happiness", client: "Jonas Brothers", category: "Documentary",
+        role: "Additional Cinematography",
         description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
         image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
       }),
@@ -91,25 +94,23 @@
       }),
       film({
         id: "the-green", title: "The Green", client: "", category: "Short film",
+        role: "Cinematographer",
         description: "The official teaser for The Green.",
         image: "assets/images/the-green.webp",
         video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
+        role: "Cinematographer",
         description: "A spring campaign spot for U.S. Polo Assn.",
         image: "assets/images/uspa-spring.webp",
         video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "simply-complicated", title: "Simply Complicated", client: "Demi Lovato", category: "Documentary",
+        role: "Additional Cinematography",
         description: "Demi Lovato's 2017 YouTube Originals documentary.",
         image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
-      }),
-      film({
-        id: "chet-faker", title: "Feel Good", client: "Chet Faker", category: "Music video",
-        description: "Music video for Chet Faker.",
-        image: "assets/images/chet-faker.webp", embed: yt("YyODHqG2Tz0"), url: ytLink("YyODHqG2Tz0")
       }),
       film({
         id: "pike-county", title: "Pike County", client: "", category: "Short film",
@@ -120,6 +121,7 @@
       }),
       film({
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
+        role: "Cinematographer",
         description: "A Lauten Audio session film with Ilan Rubin at Studio 606, featuring Darrell Thorp and Johan Svala.",
         image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s"
       }),
@@ -132,16 +134,19 @@
       }),
       film({
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "", category: "Documentary",
+        role: "Additional Cinematography",
         description: "Peacock's documentary series on survivors of abuse in Amish communities.",
         image: "assets/images/sins-of-the-amish.webp", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
       }),
       film({
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
+        role: "Cinematographer",
         description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
         image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc")
       }),
       film({
         id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
+        role: "Cinematographer",
         description: "Music video for The Code.",
         image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY")
       })
