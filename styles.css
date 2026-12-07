@@ -42,3 +42,5 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 @media(max-width:700px){.hero-copy>.eyebrow,.hero-link,.reel-caption,.discipline-line,.section-heading .eyebrow,.section-note,.discipline-tabs button>span,.filters button,.view-switch button,.work-intro,.work-intro>span,.card-meta,.card-role,.is-index .card-meta,.about-title .eyebrow,.contact-section .eyebrow,.site-footer .wordmark,.site-footer>div,.footer-note,.dialog-links a{font-size:11px}.card-number,.project-art .project-art-name small{font-size:10px}}
 @media(max-width:380px){.discipline-line,.discipline-tabs button{font-size:11px}}
 @media(min-width:701px){.card-meta{flex-wrap:wrap}.card-meta>span{white-space:nowrap}}
+/* Credits line under the hero intro: the same measure as the intro, in full ink so the outlets read first. */
+.hero-credits{margin:10px 0 0;font-size:clamp(13px,1.1vw,17px);line-height:1.65;color:var(--ink);letter-spacing:-.015em;max-width:34em}
