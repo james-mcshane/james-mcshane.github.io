@@ -10,7 +10,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 21 films, 11 campaigns, and 11 software projects.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 22 films, 11 campaigns, and 11 software projects.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information.

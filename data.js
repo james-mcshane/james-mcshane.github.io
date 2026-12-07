@@ -21,12 +21,6 @@
 
     films: [
       film({
-        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
-        role: "Cinematographer",
-        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
-        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
-      }),
-      film({
         id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Ariana Grande", category: "Concert film / Documentary",
         role: "Documentary Cinematographer",
         description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",
@@ -81,6 +75,12 @@
         description: "PJ Morton with BJ The Chicago Kid, Kenyon Dixon and Charlie Bereal, for Morton Records.",
         image: "assets/images/pj-morton.webp",
         video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
+        role: "Cinematographer",
+        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
       }),
       film({
         id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
@@ -153,6 +153,12 @@
         role: "Cinematographer",
         description: "Music video for The Code.",
         image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY")
+      }),
+      film({
+        id: "with-interest", title: "With Interest", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "A comedy short written and directed by Aaron Dominguez, about a small-time mob debt collector who wants to do stand-up.",
+        image: "assets/images/with-interest.webp"
       })
     ],
 
