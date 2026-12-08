@@ -73,5 +73,11 @@ window.PORTFOLIO_MEDIA = {
   'paralyzed-by-hope': {
     image: 'assets/images/paralyzed-by-hope-preview.webp',
     preview: 'assets/media/paralyzed-by-hope.mp4'
+  },
+  // James's pick: the blue silhouette. The loop opens on the frame of his own still (2:15.55 of the music
+  // video), runs back to the brighter start of the shot, and returns; the shot is dimming at that frame.
+  'the-code-moments': {
+    image: 'assets/images/the-code-moments-preview.webp',
+    preview: 'assets/media/the-code-moments.mp4'
   }
 };
