@@ -26,7 +26,7 @@ Previews are real clips of up to three seconds followed by the same frames in re
 
 The hero frame is 2:1 at every width, the shape the reel was shot in, so its still and loop are never cropped; under 1000 pixels wide it sits full width below the headline. A hero loop must be 2:1 for that reason.
 
-Loops are tagged with an sRGB transfer (`-color_trc iec61966-2-1`), which the script now sets. Browsers on macOS show video tagged BT.709 about seven levels brighter than the matching still, so an untagged loop visibly brightens as it fades in over its still. The eleven loops made before this were retagged in place with `ffmpeg -c copy -bsf:v h264_metadata=transfer_characteristics=13`, which leaves every decoded frame unchanged.
+Loops are tagged with an sRGB transfer, which the script sets inside its filter graph (`setparams=color_trc=iec61966-2-1`) and then checks; ffmpeg lets the frames override a plain `-color_trc` option. Browsers on macOS show video tagged BT.709 about seven levels brighter than the matching still, so an untagged loop visibly brightens as it fades in over its still. The eleven loops made before this were retagged in place with `ffmpeg -c copy -bsf:v h264_metadata=transfer_characteristics=13`, which leaves every decoded frame unchanged.
 
 When a preview or its still is replaced under the same name, change its `?v=` in `media.js` (and, for the reel still, the matching `src` in `index.html`), or browsers keep the cached older file.
 

@@ -51,24 +51,26 @@ if float(source_info['format']['duration']) < args.start + args.seconds:
     parser.error('source must contain the full clip length from the chosen offset')
 filters = (f'[0:v]fps=24,trim=end_frame={frames},setpts=PTS-STARTPTS,{crop}scale={args.width}:-2,setsar=1,'
            'split=2[f][r];[r]reverse,setpts=PTS-STARTPTS[back];'
-           f'{order}concat=n=2:v=1:a=0,format=yuv420p[v]')
-# The transfer is tagged sRGB, not BT.709: macOS browsers lift BT.709 video about seven levels
-# brighter than the matching still, so an untagged loop visibly brightens as it fades in over it.
+           f'{order}concat=n=2:v=1:a=0,format=yuv420p,'
+           'setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709[v]')
+# The filter graph tags the transfer sRGB, not BT.709: macOS browsers lift BT.709 video about seven
+# levels brighter than the matching still, so an untagged loop visibly brightens as it fades in over
+# it. The tag has to be set in the graph (setparams); ffmpeg lets the frames override -color_trc.
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(args.start),
     '-i',str(args.source),'-filter_complex',filters,'-map','[v]','-an','-c:v','libx264',
-    '-crf',str(args.crf),'-preset','slow','-color_primaries','bt709','-color_trc','iec61966-2-1',
-    '-colorspace','bt709','-movflags','+faststart',str(output)],check=True)
+    '-crf',str(args.crf),'-preset','slow','-movflags','+faststart',str(output)],check=True)
 with tempfile.TemporaryDirectory(prefix='portfolio-poster-') as temp:
     frame = Path(temp) / 'first-frame.png'
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(output),
         '-frames:v','1',str(frame)],check=True)
     subprocess.run(['cwebp','-quiet','-q','88',str(frame),'-o',str(poster)],check=True)
 info = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries',
-    'format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_frames',
+    'format=duration,size:stream=codec_name,codec_type,width,height,r_frame_rate,nb_frames,color_transfer',
     '-of','json',str(output)]))
 assert abs(float(info['format']['duration']) - frames / 12) < 0.05
 assert len(info['streams']) == 1 and info['streams'][0]['codec_type'] == 'video'
 assert info['streams'][0]['nb_frames'] == str(frames * 2)
+assert info['streams'][0].get('color_transfer') == 'iec61966-2-1', 'loop is not tagged sRGB'
 info.update(preview=str(output.relative_to(root)), poster=str(poster.relative_to(root)),
             source_file=args.source.name, source_offset=args.start,
             forward_seconds=frames / 24,reverse_seconds=frames / 24,
