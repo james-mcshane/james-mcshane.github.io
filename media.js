@@ -57,5 +57,11 @@ window.PORTFOLIO_MEDIA = {
   'ariana-grande': {
     image: 'assets/images/ariana-grande-preview.webp',
     preview: 'assets/media/ariana-grande.mp4'
+  },
+  // James's pick: the diner moment at 1:00.16 of the Peacock trailer the card plays, cropped clear of the
+  // trailer's letterbox, its ET logo and its title; the loop's first frame replaces his earlier diner screenshot.
+  'eternal-sunshine-tour': {
+    image: 'assets/images/eternal-sunshine-tour-preview.webp',
+    preview: 'assets/media/eternal-sunshine-tour.mp4'
   }
 };
