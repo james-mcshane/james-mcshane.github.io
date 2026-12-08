@@ -1,8 +1,9 @@
 // Local media prepared from the original portfolio sources.
 window.PORTFOLIO_MEDIA = {
-  // The poster is James's pick from 0:33.2 of the trailer; the loop opens on the blessing beside it.
+  // The poster is the frame at 0:33.49 of the trailer, the first after the dissolve from the prayer beads
+  // (James asked for it to move forward from his 0:33.2 pick, which sat mid-dissolve); the loop opens at 0:33.87.
   'krishnas': {
-    image: 'assets/images/krishnas.webp',
+    image: 'assets/images/krishnas.webp?v=20261207h',
     preview: 'assets/media/krishnas.mp4?v=20261207f'
   },
   // A file that is replaced in place takes a new ?v= here (and in index.html for the reel still), so no browser keeps playing an older cut.

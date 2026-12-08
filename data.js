@@ -83,13 +83,6 @@
         image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
       }),
       film({
-        id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
-        role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
-        description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
-        image: "assets/images/king-of-the-con.webp",
-        links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
-      }),
-      film({
         id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
         role: "Director of Photography",
         description: "Music video for Dos, directed by Tabiyus.",
@@ -166,6 +159,13 @@
         role: "Cinematographer",
         description: "A comedy short written and directed by Aaron Dominguez, about a small-time mob debt collector who wants to do stand-up.",
         image: "assets/images/with-interest.webp"
+      }),
+      film({
+        id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
+        role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
+        description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
+        image: "assets/images/king-of-the-con.webp",
+        links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
       })
     ],
 
