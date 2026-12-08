@@ -79,5 +79,11 @@ window.PORTFOLIO_MEDIA = {
   'the-code-moments': {
     image: 'assets/images/the-code-moments-preview.webp',
     preview: 'assets/media/the-code-moments.mp4'
+  },
+  // James's pick: the shot of his own Studio 606 still. The loop opens on that frame (6:29.39 of the session
+  // film), Ilan laughing at the kit, runs on, back through the lead-up, and forward to the laugh again.
+  'ilan-rubin': {
+    image: 'assets/images/ilan-rubin-preview.webp',
+    preview: 'assets/media/ilan-rubin.mp4'
   }
 };
