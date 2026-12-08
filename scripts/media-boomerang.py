@@ -52,9 +52,12 @@ if float(source_info['format']['duration']) < args.start + args.seconds:
 filters = (f'[0:v]fps=24,trim=end_frame={frames},setpts=PTS-STARTPTS,{crop}scale={args.width}:-2,setsar=1,'
            'split=2[f][r];[r]reverse,setpts=PTS-STARTPTS[back];'
            f'{order}concat=n=2:v=1:a=0,format=yuv420p[v]')
+# The transfer is tagged sRGB, not BT.709: macOS browsers lift BT.709 video about seven levels
+# brighter than the matching still, so an untagged loop visibly brightens as it fades in over it.
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-ss',str(args.start),
     '-i',str(args.source),'-filter_complex',filters,'-map','[v]','-an','-c:v','libx264',
-    '-crf',str(args.crf),'-preset','slow','-movflags','+faststart',str(output)],check=True)
+    '-crf',str(args.crf),'-preset','slow','-color_primaries','bt709','-color_trc','iec61966-2-1',
+    '-colorspace','bt709','-movflags','+faststart',str(output)],check=True)
 with tempfile.TemporaryDirectory(prefix='portfolio-poster-') as temp:
     frame = Path(temp) / 'first-frame.png'
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(output),

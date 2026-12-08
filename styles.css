@@ -44,3 +44,8 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 @media(min-width:701px){.card-meta{flex-wrap:wrap}.card-meta>span{white-space:nowrap}}
 /* Credits line under the hero intro: the same measure as the intro, in full ink so the outlets read first. */
 .hero-credits{margin:10px 0 0;font-size:clamp(13px,1.1vw,17px);line-height:1.65;color:var(--ink);letter-spacing:-.015em;max-width:34em}
+/* Hero reel: the whole frame as shot (2:1) at every size, never cropped, with the still and the hover loop in one framing. */
+.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:4.5%}
+.reel{aspect-ratio:2}
+.reel>img{top:0;height:100%}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;gap:32px}}
