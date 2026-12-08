@@ -42,7 +42,7 @@
         id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
         role: "Behind-the-scenes cinematography",
         description: "Behind the scenes of Ariana Grande's music video.",
-        image: "assets/images/ariana-grande.webp", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
+        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
