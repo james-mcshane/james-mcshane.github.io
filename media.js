@@ -85,5 +85,21 @@ window.PORTFOLIO_MEDIA = {
   'ilan-rubin': {
     image: 'assets/images/ilan-rubin-preview.webp',
     preview: 'assets/media/ilan-rubin.mp4'
+  },
+  // James's pick: the shot of his own still, the interview by the arched window (4.00 s into the official
+  // trailer the card plays), cropped above the trailer's YouTube Originals mark. She barely moves in it.
+  'dancing-with-the-devil': {
+    image: 'assets/images/dancing-with-the-devil-preview.webp',
+    preview: 'assets/media/dancing-with-the-devil.mp4'
+  },
+  // James's pick: the shot of his own still, riders and cattle at sunset through the fence (22:48.95 of the film).
+  'the-big-empty': {
+    image: 'assets/images/the-big-empty-preview.webp',
+    preview: 'assets/media/the-big-empty.mp4'
+  },
+  // James's pick: Demi recording under a big warm light at 71:15 of the documentary; its first frame is the still.
+  'simply-complicated': {
+    image: 'assets/images/simply-complicated-preview.webp',
+    preview: 'assets/media/simply-complicated.mp4'
   }
 };
