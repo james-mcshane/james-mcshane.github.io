@@ -51,5 +51,11 @@ window.PORTFOLIO_MEDIA = {
   'vans-off-the-wall': {
     image: 'assets/images/vans-off-the-wall-preview.webp',
     preview: 'assets/media/vans-off-the-wall.mp4?v=20261207f'
+  },
+  // James's picks: the poster is the twirl in the fog at 4:09.17 of the behind-the-scenes video, and the loop
+  // opens on that frame, runs on as she drifts left, back to her standing still, and forward to it again.
+  'ariana-grande': {
+    image: 'assets/images/ariana-grande-preview.webp',
+    preview: 'assets/media/ariana-grande.mp4'
   }
 };
