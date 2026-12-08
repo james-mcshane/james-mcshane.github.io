@@ -84,14 +84,14 @@
       }),
       film({
         id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
-        role: "Director of Photography",
+        role: "Cinematographer",
         description: "Music video for Dos, directed by Tabiyus.",
         image: "assets/images/no-looking-back-preview.webp",
         video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "not-ur-girl", title: "Not Ur Girl", client: "G2G", category: "Music video",
-        role: "Director of Photography",
+        role: "Cinematographer",
         description: "Music video for G2G, directed by Logan Shroyer.",
         image: "assets/images/not-ur-girl-preview.webp",
         video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
@@ -118,7 +118,7 @@
       }),
       film({
         id: "pike-county", title: "Pike County", client: "", category: "Short film",
-        role: "Director of Photography",
+        role: "Cinematographer",
         description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
         image: "assets/images/pike-county.webp",
         embed: vi("263682306"), url: "https://vimeo.com/263682306"
@@ -131,7 +131,7 @@
       }),
       film({
         id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
-        role: "Director of Photography",
+        role: "Cinematographer",
         description: "A narrative short directed by Charles Taylor Goubeaud.",
         image: "assets/images/charlie-cheddars.webp",
         video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
