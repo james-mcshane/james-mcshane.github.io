@@ -101,5 +101,16 @@ window.PORTFOLIO_MEDIA = {
   'simply-complicated': {
     image: 'assets/images/simply-complicated-preview.webp',
     preview: 'assets/media/simply-complicated.mp4'
+  },
+  // James's pick: the jump, opening on the frame of his own still (3:42.39 of LA28's upload) as Tom Cruise falls away
+  // beneath the plane; the loop follows him down and back.
+  'paris-2024': {
+    image: 'assets/images/paris-2024-preview.webp',
+    preview: 'assets/media/paris-2024.mp4'
+  },
+  // James's pick: the shot of his own still, the three brothers in the convertible at night in Cuba (4:53.38 of the clip).
+  'chasing-happiness': {
+    image: 'assets/images/chasing-happiness-preview.webp',
+    preview: 'assets/media/chasing-happiness.mp4'
   }
 };
