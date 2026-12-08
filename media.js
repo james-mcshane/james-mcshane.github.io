@@ -6,9 +6,10 @@ window.PORTFOLIO_MEDIA = {
     preview: 'assets/media/krishnas.mp4?v=20261207f'
   },
   // A file that is replaced in place takes a new ?v= here (and in index.html for the reel still), so no browser keeps playing an older cut.
+  // The hero loop is James's pick: the dusk road seen from above, 0:53 into the reel.
   'showreel': {
-    image: 'assets/images/showreel-preview.webp?v=20261207f',
-    preview: 'assets/media/showreel.mp4?v=20261207f'
+    image: 'assets/images/showreel-preview.webp?v=20261207g',
+    preview: 'assets/media/showreel.mp4?v=20261207g'
   },
   'the-green': {
     image: 'assets/images/the-green-preview.webp',
