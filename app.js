@@ -221,7 +221,8 @@
       iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.src = item.embed;
+      // The embed URLs ask the player to start at once; without a click it has to wait for one.
+      iframe.src = autoplay ? item.embed : item.embed.replace('autoplay=1', 'autoplay=0');
       container.append(iframe);
     } else if (item.image) {
       const image = node('img');
