@@ -120,7 +120,7 @@
         id: "pike-county", title: "Pike County", client: "", category: "Short film",
         role: "Cinematographer",
         description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
-        image: "assets/images/pike-county.webp",
+        image: "assets/images/pike-county.webp?v=20261208h",
         embed: vi("263682306"), url: "https://vimeo.com/263682306"
       }),
       film({
