@@ -63,5 +63,15 @@ window.PORTFOLIO_MEDIA = {
   'eternal-sunshine-tour': {
     image: 'assets/images/eternal-sunshine-tour-preview.webp',
     preview: 'assets/media/eternal-sunshine-tour.mp4'
+  },
+  // James's pick: 1:02 of the music video, pointing at the camera with the dancers behind him.
+  'khalid-nah': {
+    image: 'assets/images/khalid-nah-preview.webp',
+    preview: 'assets/media/khalid-nah.mp4'
+  },
+  // James's pick: the couch scene at 0:07 of the Netflix trailer the card plays, cropped below the Netflix mark.
+  'paralyzed-by-hope': {
+    image: 'assets/images/paralyzed-by-hope-preview.webp',
+    preview: 'assets/media/paralyzed-by-hope.mp4'
   }
 };
