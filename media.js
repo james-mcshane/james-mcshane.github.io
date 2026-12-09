@@ -122,5 +122,15 @@ window.PORTFOLIO_MEDIA = {
   'pike-county': {
     image: 'assets/images/pike-county-preview.webp?v=20261208n',
     preview: 'assets/media/pike-county.mp4?v=20261208n'
+  },
+  // James's pick: Joey by the mixing desk, hands moving, at 5:07 of the interview (Lauten Audio's YouTube upload).
+  'joey-waronker': {
+    image: 'assets/images/joey-waronker-preview.webp?v=20261209h',
+    preview: 'assets/media/joey-waronker.mp4?v=20261209h'
+  },
+  // James's pick: on the field in the empty stadium, at 2:16 of NFL Network's YouTube upload.
+  'nfl-huddle-for-100': {
+    image: 'assets/images/nfl-huddle-for-100-preview.webp?v=20261209h',
+    preview: 'assets/media/nfl-huddle-for-100.mp4?v=20261209h'
   }
 };

@@ -173,6 +173,26 @@
         description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
         image: "assets/images/king-of-the-con.webp?v=20261208l",
         links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
+      }),
+      film({
+        id: "joey-waronker", title: "At Home with Joey Waronker", client: "Lauten Audio", category: "Session film",
+        role: "Cinematographer",
+        description: "Lauten Audio at home with Joey Waronker, drummer for Beck, Roger Waters and R.E.M., tracking drums in his Los Angeles home studio.",
+        image: "assets/images/joey-waronker-preview.webp?v=20261209h", embed: yt("H1oho38jmGk"), url: ytLink("H1oho38jmGk")
+      }),
+      film({
+        id: "nfl-huddle-for-100", title: "NFL Huddle for 100", client: "NFL Network", category: "Documentary",
+        role: "Cinematographer",
+        description: "NFL legends, players and rookies give back across Nashville during the 2019 NFL Draft, from packing meals to visiting schools.",
+        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo")
+      }),
+      film({
+        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Branded series",
+        role: "Cinematographer",
+        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
+        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
+        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
+        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
       })
     ],
 
