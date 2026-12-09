@@ -193,6 +193,13 @@
         details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
         image: "assets/images/behr-to-diy-for.webp?v=20261209h",
         links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
+      }),
+      film({
+        id: "esc", title: "ESC", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "With only 24 hours to prevent a mass shooting from happening, a woman fights for redemption and survival against the notorious hate group she accidentally created.",
+        image: "assets/images/esc.webp?v=20261209i",
+        links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt29844510/" }]
       })
     ],
 
