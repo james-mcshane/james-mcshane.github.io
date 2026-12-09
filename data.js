@@ -39,16 +39,18 @@
         image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
-        id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
-        role: "Behind-the-scenes cinematography",
-        description: "Behind the scenes of Ariana Grande's music video.",
-        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
+        id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
+        role: "Cinematographer",
+        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
+        image: "assets/images/pike-county.webp?v=20261208l",
+        embed: vi("263682306"), url: "https://vimeo.com/263682306"
       }),
       film({
-        id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
-        role: "Aerial & Action Cinematographer / Technical Producer",
-        description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
-        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4")
+        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "A narrative short directed by Charles Taylor Goubeaud.",
+        image: "assets/images/charlie-cheddars.webp",
+        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
@@ -77,6 +79,25 @@
         video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
+        id: "the-green", title: "The Green", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "The official teaser for The Green.",
+        image: "assets/images/the-green.webp",
+        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
+        role: "Aerial & Action Cinematographer / Technical Producer",
+        description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
+        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4")
+      }),
+      film({
+        id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
+        role: "Behind-the-scenes cinematography",
+        description: "Behind the scenes of Ariana Grande's music video.",
+        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
         id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
         role: "Cinematographer",
         description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
@@ -95,13 +116,6 @@
         description: "Music video for G2G, directed by Logan Shroyer.",
         image: "assets/images/not-ur-girl-preview.webp",
         video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
-      }),
-      film({
-        id: "the-green", title: "The Green", client: "", category: "Short film",
-        role: "Cinematographer",
-        description: "The official teaser for The Green.",
-        image: "assets/images/the-green.webp",
-        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
@@ -124,24 +138,10 @@
         links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
       }),
       film({
-        id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
-        role: "Cinematographer",
-        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
-        image: "assets/images/pike-county.webp?v=20261208l",
-        embed: vi("263682306"), url: "https://vimeo.com/263682306"
-      }),
-      film({
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
         role: "Cinematographer",
         description: "A Lauten Audio session film with Ilan Rubin at Studio 606, featuring Darrell Thorp and Johan Svala.",
         image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s"
-      }),
-      film({
-        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
-        role: "Cinematographer",
-        description: "A narrative short directed by Charles Taylor Goubeaud.",
-        image: "assets/images/charlie-cheddars.webp",
-        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
