@@ -206,6 +206,12 @@
         description: "With only 24 hours to prevent a mass shooting from happening, a woman fights for redemption and survival against the notorious hate group she accidentally created.",
         image: "assets/images/esc.webp?v=20261209i",
         links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt29844510/" }]
+      }),
+      film({
+        id: "nick-jonas-last-year-was-complicated", title: "Last Year Was Complicated", client: "Nick Jonas", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
+        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw")
       })
     ],
 

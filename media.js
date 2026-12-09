@@ -132,5 +132,10 @@ window.PORTFOLIO_MEDIA = {
   'nfl-huddle-for-100': {
     image: 'assets/images/nfl-huddle-for-100-preview.webp?v=20261209h',
     preview: 'assets/media/nfl-huddle-for-100.mp4?v=20261209h'
+  },
+  // James's pick: from 9:36 of the episode, Nick in sunglasses in the desert (the Vevo upload on his YouTube channel).
+  'nick-jonas-last-year-was-complicated': {
+    image: 'assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u',
+    preview: 'assets/media/nick-jonas-last-year-was-complicated.mp4?v=20261209u'
   }
 };
