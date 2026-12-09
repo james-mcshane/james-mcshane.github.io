@@ -33,9 +33,10 @@ window.PORTFOLIO_MEDIA = {
     image: 'assets/images/not-ur-girl-preview.webp?v=20261208l',
     preview: 'assets/media/not-ur-girl.mp4?v=20261208l'
   },
+  // James's pick: the low angle in blue light at 0:19.68 of the film; the bars of light on the wall are the film's own.
   'fila-fusion': {
-    image: 'assets/images/fila-fusion-preview.webp',
-    preview: 'assets/media/fila-fusion.mp4?v=20261207f'
+    image: 'assets/images/fila-fusion-preview.webp?v=20261209f',
+    preview: 'assets/media/fila-fusion.mp4?v=20261209f'
   },
   'charlie-cheddars': {
     image: 'assets/images/charlie-cheddars-preview.webp',
