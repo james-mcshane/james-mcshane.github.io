@@ -144,7 +144,7 @@
         video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
-        id: "sins-of-the-amish", title: "Sins of the Amish", client: "", category: "Documentary",
+        id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
         role: "Additional Cinematography",
         description: "Peacock's documentary series on survivors of abuse in Amish communities.",
         image: "assets/images/sins-of-the-amish.webp?v=20261208l", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
