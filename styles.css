@@ -77,3 +77,15 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 #dialog-media .vr-player.is-fill .vr-controls{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000d);padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 #dialog-media .vr-player.is-fill::before{inset:0;aspect-ratio:auto}
 dialog.vr-fill{overflow:hidden}
+
+/* The name beside the jm. monogram, set like an end-credit card: spaced capitals after a hairline (James chose W4 on 2026-12-09).
+   The c of Mc stays lower case and small. The negative right margin cancels the tracking after the last letter.
+   Between 381px and 410px it tightens a little so the menu keeps its margin, and on the narrowest phones (350px and under)
+   the header name stacks JAMES over McSHANE. */
+.wordmark-name{font-size:11.5px;font-weight:600;line-height:1;white-space:nowrap;letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em;border-left:1px solid var(--line);padding:9px 0 9px 18px}
+.wordmark-name>span{text-transform:none;font-size:.78em}
+.site-footer .wordmark-name{font-size:10px;letter-spacing:.28em;margin-right:-.28em;padding:7px 0 7px 14px}
+@media(max-width:700px){.wordmark-name,.site-footer .wordmark-name{font-size:9.5px;letter-spacing:.2em;margin-right:-.2em;padding:7px 0 7px 11px}}
+@media(max-width:380px){.wordmark-name,.site-footer .wordmark-name{font-size:9px;letter-spacing:.17em;margin-right:-.17em;padding:6px 0 6px 9px}}
+@media(min-width:381px) and (max-width:410px){.site-header{gap:12px}.site-header .wordmark{gap:8px}.site-header .wordmark-name{font-size:9px;letter-spacing:.16em;margin-right:-.16em;padding-left:9px}}
+@media(max-width:350px){.site-header .wordmark-name{white-space:normal;width:min-content;line-height:1.35;padding-block:3px}}
