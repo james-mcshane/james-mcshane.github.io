@@ -21,7 +21,7 @@
 
     films: [
       film({
-        id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Ariana Grande", category: "Concert film / Documentary",
+        id: "eternal-sunshine-tour", title: "The Eternal Sunshine Tour", client: "Peacock", category: "Concert film / Documentary",
         role: "Documentary Cinematographer",
         description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",
         image: "assets/images/eternal-sunshine-tour.webp", embed: yt("5i9ijB3s0nk"), url: ytLink("5i9ijB3s0nk")
