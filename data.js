@@ -63,14 +63,14 @@
         video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
-        id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "Demi Lovato", category: "Documentary",
-        role: "Additional Cinematography",
+        id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
         description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
         image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
       }),
       film({
         id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
-        role: "Additional Cinematography",
+        role: "Additional Cinematography / Camera Operator",
         description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
         image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
       }),
@@ -128,8 +128,8 @@
         video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
       }),
       film({
-        id: "simply-complicated", title: "Simply Complicated", client: "Demi Lovato", category: "Documentary",
-        role: "Additional Cinematography",
+        id: "simply-complicated", title: "Simply Complicated", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
         description: "Demi Lovato's 2017 YouTube Originals documentary.",
         image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
       }),
