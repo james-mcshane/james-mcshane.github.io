@@ -64,7 +64,7 @@
         image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
       }),
       film({
-        id: "chasing-happiness", title: "Chasing Happiness", client: "Jonas Brothers", category: "Documentary",
+        id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
         role: "Additional Cinematography",
         description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
         image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
