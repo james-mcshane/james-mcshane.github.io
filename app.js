@@ -330,10 +330,11 @@
     const [uA, uR, uF, uReady] = ['a', 'r', 'f', 'ready'].map(uniform);
     gl.uniform2f(uF, fovX, fovY);
     let hasFrame = false, newFrame = false, dirty = true, frame = 0, alive = true;
+    // The zoom (view.fov) spans the screen's shorter side, so a tall phone screen shows as much as a wide one.
+    const spans = (w, h) => { const t = Math.tan(view.fov / 2); return w >= h ? [t * w / Math.max(1, h), t] : [t, t * h / Math.max(1, w)]; };
     const limits = () => {
-      const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      const halfX = Math.atan(Math.tan(view.fov / 2) * aspect);
-      return {yaw: Math.max(0, fovX / 2 - halfX + 20 * deg), pitch: Math.max(0, fovY / 2 - view.fov / 2 + 10 * deg)};
+      const [tx, ty] = spans(canvas.clientWidth, canvas.clientHeight);
+      return {yaw: Math.max(0, fovX / 2 - Math.atan(tx) + 20 * deg), pitch: Math.max(0, fovY / 2 - Math.atan(ty) + 10 * deg)};
     };
     const clampView = () => {
       view.fov = Math.min(90 * deg, Math.max(40 * deg, view.fov));
@@ -362,8 +363,7 @@
       if (!dirty) return;
       dirty = false;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      const tanY = Math.tan(view.fov / 2);
-      gl.uniform2f(uA, tanY * canvas.width / Math.max(1, canvas.height), tanY);
+      gl.uniform2f(uA, ...spans(canvas.width, canvas.height));
       gl.uniform2f(uR, view.yaw, view.pitch);
       gl.uniform1f(uReady, hasFrame ? 1 : 0);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -395,7 +395,7 @@
         if (pinch) view.fov *= pinch / Math.max(1, distance);
         pinch = distance;
       } else {
-        const perPixel = view.fov / Math.max(1, canvas.clientHeight);
+        const perPixel = view.fov / Math.max(1, Math.min(canvas.clientWidth, canvas.clientHeight));
         view.yaw -= (event.clientX - last[0]) * perPixel;
         view.pitch += (event.clientY - last[1]) * perPixel;
         pointers.set(event.pointerId, [event.clientX, event.clientY]);
@@ -465,16 +465,25 @@
       bar.append(motionButton);
       hint.textContent = 'Drag, or tap Motion and move your phone, to look around';
     }
+    // Full screen uses the browser's own where it can. An iPhone can only show a bare video full screen, so there the
+    // player fills the screen itself, and Escape or the button brings it back.
     const full = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
-    let fullButton = null;
-    if (full) {
-      fullButton = button('vr-full', 'Full screen', 'Full screen');
-      fullButton.addEventListener('click', () => {
-        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        else full.call(wrap);
-      });
-      bar.append(fullButton);
-    }
+    const fullButton = button('vr-full', 'Full screen', 'Full screen');
+    const nativeFull = () => document.fullscreenElement === wrap || document.webkitFullscreenElement === wrap;
+    const showFull = on => { fullButton.textContent = on ? 'Exit full screen' : 'Full screen'; fullButton.setAttribute('aria-label', fullButton.textContent); };
+    const setFill = on => { wrap.classList.toggle('is-fill', on); dialog.classList.toggle('vr-fill', on); showFull(on); resize(); };
+    fullButton.addEventListener('click', () => {
+      if (nativeFull()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else if (wrap.classList.contains('is-fill')) setFill(false);
+      else if (full) Promise.resolve(full.call(wrap)).catch(() => setFill(true));
+      else setFill(true);
+    });
+    const onFullChange = () => showFull(nativeFull());
+    document.addEventListener('fullscreenchange', onFullChange);
+    document.addEventListener('webkitfullscreenchange', onFullChange);
+    const onCancel = event => { if (wrap.classList.contains('is-fill')) { event.preventDefault(); setFill(false); } };
+    dialog.addEventListener('cancel', onCancel);
+    bar.append(fullButton);
     const clock = seconds => { const s = Math.max(0, Math.floor(seconds || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
     const sync = () => {
       play.textContent = video.paused ? 'Play' : 'Pause';
@@ -504,6 +513,10 @@
         cancelAnimationFrame(frame);
         sizer.disconnect();
         window.removeEventListener('deviceorientation', onOrientation);
+        document.removeEventListener('fullscreenchange', onFullChange);
+        document.removeEventListener('webkitfullscreenchange', onFullChange);
+        dialog.removeEventListener('cancel', onCancel);
+        dialog.classList.remove('vr-fill');
         if (document.fullscreenElement === wrap) document.exitFullscreen().catch(() => {});
         silence(video);
         const lose = gl.getExtension('WEBGL_lose_context');

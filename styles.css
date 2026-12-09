@@ -71,3 +71,9 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 @media(min-width:701px){.dialog-media:not(.is-project) .vr-player{--media-max-h:min(480px,44vh);--media-max-w:calc(var(--media-max-h)*16/9);width:min(100%,var(--media-max-w));max-height:var(--media-max-h)}}
 @media(max-width:700px){.dialog-media:has(.vr-player){aspect-ratio:auto;height:auto;background:#111}.vr-player{aspect-ratio:auto;display:flex;flex-direction:column}.vr-canvas{position:relative;inset:auto;height:auto;aspect-ratio:16/9}.vr-controls{position:static;background:#111;flex-wrap:wrap;gap:6px;padding:8px 10px 10px}.vr-seek{order:-1;flex-basis:100%}.vr-button{min-height:40px}.vr-hint{white-space:normal;text-align:center;width:max-content;max-width:86%}.vr-player:not(.is-ready)::before{inset:0 0 auto 0;aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.vr-hint{transition:none}}
+/* Full screen on phones that cannot put the player itself full screen (iPhone): the player fills the screen. */
+#dialog-media .vr-player.is-fill{position:fixed;inset:0;z-index:30;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;display:block}
+#dialog-media .vr-player.is-fill .vr-canvas{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+#dialog-media .vr-player.is-fill .vr-controls{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,#000d);padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+#dialog-media .vr-player.is-fill::before{inset:0;aspect-ratio:auto}
+dialog.vr-fill{overflow:hidden}
