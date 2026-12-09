@@ -13,17 +13,19 @@ window.PORTFOLIO_MEDIA = {
     image: 'assets/images/showreel-preview.webp?v=20261207g',
     preview: 'assets/media/showreel.mp4?v=20261207g'
   },
+  // James's pick: the vest, moving through the panelled room (0:29.57 of the teaser), cropped inside its letterbox.
   'the-green': {
-    image: 'assets/images/the-green-preview.webp',
-    preview: 'assets/media/the-green.mp4?v=20261207f'
+    image: 'assets/images/the-green-preview.webp?v=20261209g',
+    preview: 'assets/media/the-green.mp4?v=20261209g'
   },
   'uspa-spring': {
     image: 'assets/images/uspa-spring-preview.webp',
     preview: 'assets/media/uspa-spring.mp4?v=20261207f'
   },
+  // James's pick: the maroon suit by the bed (0:25.02 of the video), cropped inside its rounded frame edges.
   'pj-morton': {
-    image: 'assets/images/pj-morton-preview.webp',
-    preview: 'assets/media/pj-morton.mp4?v=20261207f'
+    image: 'assets/images/pj-morton-preview.webp?v=20261209g',
+    preview: 'assets/media/pj-morton.mp4?v=20261209g'
   },
   'no-looking-back': {
     image: 'assets/images/no-looking-back-preview.webp',
