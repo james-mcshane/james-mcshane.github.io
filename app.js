@@ -235,7 +235,7 @@
       image.alt = label(item);
       container.append(image);
     }
-    // A password-protected embed asks for its password inside the player, so the password sits just below it.
+    // A film whose Vimeo cut is password protected shows that password on a line under its picture, with a copy button.
     $('#dialog-access').hidden = !item.password;
     $('#dialog-password').textContent = item.password || '';
     $('#dialog-copy-password').textContent = 'Copy password';
