@@ -212,6 +212,13 @@
         role: "Additional Cinematography / Camera Operator",
         description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
         image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw")
+      }),
+      film({
+        id: "prps-autumn", title: "PRPS Autumn: Director's Cut", client: "PRPS", category: "Commercial",
+        role: "Cinematographer / Editor",
+        description: "PRPS's autumn campaign film, shot around New York, with creative direction by Tim Georgeson.",
+        image: "assets/images/prps-autumn-preview.webp?v=20261209w",
+        video: hosted("prps-autumn-1080p-v1.mp4"), embed: null, url: null
       })
     ],
 

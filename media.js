@@ -137,5 +137,10 @@ window.PORTFOLIO_MEDIA = {
   'nick-jonas-last-year-was-complicated': {
     image: 'assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u',
     preview: 'assets/media/nick-jonas-last-year-was-complicated.mp4?v=20261209u'
+  },
+  // James's pick R8: curly hair at dusk, a light flaring behind, at 0:32 of his director's cut.
+  'prps-autumn': {
+    image: 'assets/images/prps-autumn-preview.webp?v=20261209w',
+    preview: 'assets/media/prps-autumn.mp4?v=20261209w'
   }
 };
