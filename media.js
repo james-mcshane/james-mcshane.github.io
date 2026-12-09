@@ -113,5 +113,11 @@ window.PORTFOLIO_MEDIA = {
   'chasing-happiness': {
     image: 'assets/images/chasing-happiness-preview.webp?v=20261208l',
     preview: 'assets/media/chasing-happiness.mp4?v=20261208l'
+  },
+  // James's pick: the shot of his own still, at sunset by the truck. The loop opens on that frame (10:02.10 of his
+  // master file of the film, frame 14436), runs on to just before the cut, back, and forward to it again.
+  'pike-county': {
+    image: 'assets/images/pike-county-preview.webp?v=20261208n',
+    preview: 'assets/media/pike-county.mp4?v=20261208n'
   }
 };
