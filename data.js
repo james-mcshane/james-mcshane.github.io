@@ -57,7 +57,7 @@
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
-        role: "Cinematographer",
+        role: "Cinematographer / Editor",
         description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
         image: "assets/images/fila-fusion.webp",
         video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
