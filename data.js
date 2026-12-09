@@ -36,7 +36,10 @@
         id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
         role: "Creative Producer & VR Cinematographer",
         description: "Khalid's music brought into an immersive, spatial world.",
-        image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null
+        image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null,
+        // The VR180 cut plays in a look-around player; the flat video above is its fallback without WebGL.
+        vr: { src: hosted("khalid-nah-vr180-v1.mp4"), fov: [180, 180] },
+        links: [{ label: "Watch in VR on YouTube", url: ytLink("8RtgEpz_wa8") }]
       }),
       film({
         id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",

@@ -204,7 +204,12 @@
     const container = $('#dialog-media');
     clearMedia();
     container.classList.toggle('is-project', data.projects.includes(item));
-    if (item.video) {
+    const vr = item.vr ? vrPlayer(item, autoplay) : null;
+    if (vr) {
+      container.append(vr.element);
+      dialogVideo = vr.video;
+      dialogVR = vr;
+    } else if (item.video) {
       const video = node('video');
       video.controls = true;
       video.playsInline = true;
@@ -274,13 +279,237 @@
   }
   // The dialog's video is tracked so it can never keep playing after it leaves the page.
   let dialogVideo = null;
+  let dialogVR = null;
   function silence(video) { video.pause(); video.removeAttribute('src'); video.load(); }
   function clearMedia() {
     const container = $('#dialog-media');
+    if (dialogVR) dialogVR.destroy();
+    dialogVR = null;
     if (dialogVideo) silence(dialogVideo);
     container.querySelectorAll('video').forEach(silence);
     dialogVideo = null;
     container.replaceChildren();
+  }
+  // VR180 films get a look-around player: one eye of the 180-degree frame drawn on a WebGL canvas, turned by
+  // dragging, the arrow keys, or (on a phone, once allowed) the phone's own motion. Without WebGL the flat video plays.
+  function vrPlayer(item, autoplay) {
+    const canvas = node('canvas', 'vr-canvas');
+    const gl = canvas.getContext('webgl', {antialias: false, alpha: false});
+    if (!gl) return null;
+    const deg = Math.PI / 180;
+    const [fovX, fovY] = (item.vr.fov || [180, 180]).map(value => value * deg);
+    const view = {yaw: 0, pitch: 0, fov: 70 * deg};
+    const wrap = node('div', 'vr-player');
+    const video = node('video', 'vr-source');
+    video.crossOrigin = 'anonymous';
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.setAttribute('aria-hidden', 'true');
+    video.tabIndex = -1;
+    video.src = item.vr.src;
+    canvas.tabIndex = 0;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', `${label(item)}, a 180-degree film. Drag or use the arrow keys to look around.`);
+    const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
+    const program = gl.createProgram();
+    gl.attachShader(program, shader(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(program, shader(gl.FRAGMENT_SHADER, `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 a;uniform vec2 r;uniform vec2 f;uniform float ready;
+      void main(){vec3 d=normalize(vec3(v.x*a.x,v.y*a.y,-1.));float cp=cos(r.y),sp=sin(r.y);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);
+      float cy=cos(r.x),sy=sin(r.x);d=vec3(d.x*cy-d.z*sy,d.y,d.x*sy+d.z*cy);vec2 uv=vec2(.5+atan(d.x,-d.z)/f.x,.5-asin(clamp(d.y,-1.,1.))/f.y);
+      if(ready<.5||uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.){gl_FragColor=vec4(0.,0.,0.,1.);return;}gl_FragColor=vec4(texture2D(t,uv).rgb,1.);}`));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const position = gl.getAttribLocation(program, 'p');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([key, value]) => gl.texParameteri(gl.TEXTURE_2D, key, value));
+    const uniform = name => gl.getUniformLocation(program, name);
+    const [uA, uR, uF, uReady] = ['a', 'r', 'f', 'ready'].map(uniform);
+    gl.uniform2f(uF, fovX, fovY);
+    let hasFrame = false, newFrame = false, dirty = true, frame = 0, alive = true;
+    const limits = () => {
+      const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+      const halfX = Math.atan(Math.tan(view.fov / 2) * aspect);
+      return {yaw: Math.max(0, fovX / 2 - halfX + 20 * deg), pitch: Math.max(0, fovY / 2 - view.fov / 2 + 10 * deg)};
+    };
+    const clampView = () => {
+      view.fov = Math.min(90 * deg, Math.max(40 * deg, view.fov));
+      const l = limits();
+      view.yaw = Math.min(l.yaw, Math.max(-l.yaw, view.yaw));
+      view.pitch = Math.min(l.pitch, Math.max(-l.pitch, view.pitch));
+      wrap.dataset.yaw = (view.yaw / deg).toFixed(1);
+      wrap.dataset.pitch = (view.pitch / deg).toFixed(1);
+      dirty = true;
+    };
+    const resize = () => {
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(canvas.clientWidth * ratio);
+      canvas.height = Math.round(canvas.clientHeight * ratio);
+      clampView();
+    };
+    const sizer = new ResizeObserver(resize);
+    sizer.observe(canvas);
+    const draw = () => {
+      if (!alive) return;
+      frame = requestAnimationFrame(draw);
+      if (video.readyState >= 2 && (newFrame || (!hasFrame) || (!video.paused && !('requestVideoFrameCallback' in video)))) {
+        try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); hasFrame = true; dirty = true; } catch (error) { /* the frame is not ready yet */ }
+        newFrame = false;
+      }
+      if (!dirty) return;
+      dirty = false;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      const tanY = Math.tan(view.fov / 2);
+      gl.uniform2f(uA, tanY * canvas.width / Math.max(1, canvas.height), tanY);
+      gl.uniform2f(uR, view.yaw, view.pitch);
+      gl.uniform1f(uReady, hasFrame ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      wrap.classList.toggle('is-ready', hasFrame);
+    };
+    if ('requestVideoFrameCallback' in video) {
+      const onFrame = () => { newFrame = true; if (alive) video.requestVideoFrameCallback(onFrame); };
+      video.requestVideoFrameCallback(onFrame);
+    }
+    video.addEventListener('seeked', () => { newFrame = true; });
+    video.addEventListener('loadeddata', () => { newFrame = true; });
+    // Looking around: drag with one pointer, pinch or scroll to zoom, arrow keys, or the phone's motion.
+    const hint = node('p', 'vr-hint', 'Drag to look around');
+    const touched = () => { if (!wrap.classList.contains('was-moved')) wrap.classList.add('was-moved'); };
+    const pointers = new Map();
+    let pinch = 0;
+    canvas.addEventListener('pointerdown', event => {
+      pointers.set(event.pointerId, [event.clientX, event.clientY]);
+      canvas.setPointerCapture(event.pointerId);
+      if (pointers.size === 2) { const [p, q] = [...pointers.values()]; pinch = Math.hypot(p[0] - q[0], p[1] - q[1]); }
+    });
+    canvas.addEventListener('pointermove', event => {
+      const last = pointers.get(event.pointerId);
+      if (!last) return;
+      if (pointers.size === 2) {
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        const [p, q] = [...pointers.values()];
+        const distance = Math.hypot(p[0] - q[0], p[1] - q[1]);
+        if (pinch) view.fov *= pinch / Math.max(1, distance);
+        pinch = distance;
+      } else {
+        const perPixel = view.fov / Math.max(1, canvas.clientHeight);
+        view.yaw -= (event.clientX - last[0]) * perPixel;
+        view.pitch += (event.clientY - last[1]) * perPixel;
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+      }
+      touched();
+      clampView();
+    });
+    const release = event => { pointers.delete(event.pointerId); pinch = 0; };
+    canvas.addEventListener('pointerup', release);
+    canvas.addEventListener('pointercancel', release);
+    canvas.addEventListener('wheel', event => { event.preventDefault(); view.fov *= Math.exp(event.deltaY * 0.001); touched(); clampView(); }, {passive: false});
+    canvas.addEventListener('keydown', event => {
+      const step = 5 * deg;
+      const moves = {ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step]}[event.key];
+      if (moves) { event.preventDefault(); view.yaw += moves[0]; view.pitch += moves[1]; touched(); clampView(); }
+      else if (event.key === ' ' || event.key === 'k') { event.preventDefault(); togglePlay(); }
+    });
+    let motionOn = false, motionBase = null;
+    const multiply = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+    const facing = event => {
+      // The phone's orientation as a direction to look in, as three.js's DeviceOrientationControls does it.
+      const x = event.beta * deg / 2, y = event.alpha * deg / 2, z = -event.gamma * deg / 2;
+      const [c1, c2, c3, s1, s2, s3] = [Math.cos(x), Math.cos(y), Math.cos(z), Math.sin(x), Math.sin(y), Math.sin(z)];
+      let q = [s1 * c2 * c3 + c1 * s2 * s3, c1 * s2 * c3 - s1 * c2 * s3, c1 * c2 * s3 - s1 * s2 * c3, c1 * c2 * c3 + s1 * s2 * s3];
+      q = multiply(q, [-Math.SQRT1_2, 0, 0, Math.SQRT1_2]);
+      const screenAngle = -((screen.orientation && screen.orientation.angle) || window.orientation || 0) * deg / 2;
+      q = multiply(q, [0, 0, Math.sin(screenAngle), Math.cos(screenAngle)]);
+      const [qx, qy, qz, qw] = q;
+      const forward = [-2 * (qx * qz + qw * qy), -2 * (qy * qz - qw * qx), -(1 - 2 * (qx * qx + qy * qy))];
+      return {yaw: Math.atan2(forward[0], -forward[2]), pitch: Math.asin(Math.max(-1, Math.min(1, forward[1])))};
+    };
+    const onOrientation = event => {
+      if (!motionOn || event.alpha === null) return;
+      const now = facing(event);
+      if (!motionBase) motionBase = {yaw: now.yaw - view.yaw};
+      let yaw = now.yaw - motionBase.yaw;
+      yaw = Math.atan2(Math.sin(yaw), Math.cos(yaw));
+      view.yaw = yaw;
+      view.pitch = now.pitch;
+      clampView();
+    };
+    window.addEventListener('deviceorientation', onOrientation);
+    // Controls
+    const bar = node('div', 'vr-controls');
+    const button = (className, text, labelText) => { const b = node('button', `vr-button ${className}`, text); b.type = 'button'; b.setAttribute('aria-label', labelText); return b; };
+    const play = button('vr-play', 'Play', 'Play');
+    const time = node('span', 'vr-time', '0:00');
+    const seek = node('input', 'vr-seek');
+    Object.assign(seek, {type: 'range', min: 0, max: 1000, value: 0, step: 1});
+    seek.setAttribute('aria-label', 'Seek');
+    const mute = button('vr-mute', 'Sound on', 'Turn sound on');
+    const center = button('vr-center', 'Recenter', 'Look straight ahead');
+    bar.append(play, time, seek, mute, center);
+    let motionButton = null;
+    if ('DeviceOrientationEvent' in window && matchMedia('(pointer: coarse)').matches) {
+      motionButton = button('vr-motion', 'Motion', 'Look around by moving your phone');
+      motionButton.setAttribute('aria-pressed', 'false');
+      motionButton.addEventListener('click', async () => {
+        if (!motionOn && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') return; } catch (error) { return; }
+        }
+        motionOn = !motionOn;
+        motionBase = null;
+        motionButton.setAttribute('aria-pressed', String(motionOn));
+        touched();
+      });
+      bar.append(motionButton);
+      hint.textContent = 'Drag, or tap Motion and move your phone, to look around';
+    }
+    const full = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    let fullButton = null;
+    if (full) {
+      fullButton = button('vr-full', 'Full screen', 'Full screen');
+      fullButton.addEventListener('click', () => {
+        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else full.call(wrap);
+      });
+      bar.append(fullButton);
+    }
+    const clock = seconds => { const s = Math.max(0, Math.floor(seconds || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const sync = () => {
+      play.textContent = video.paused ? 'Play' : 'Pause';
+      play.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+      mute.textContent = video.muted ? 'Sound on' : 'Mute';
+      mute.setAttribute('aria-label', video.muted ? 'Turn sound on' : 'Mute');
+      time.textContent = `${clock(video.currentTime)} / ${clock(video.duration)}`;
+      if (video.duration && document.activeElement !== seek) seek.value = Math.round(video.currentTime / video.duration * 1000);
+      wrap.classList.toggle('is-playing', !video.paused);
+    };
+    ['play', 'pause', 'timeupdate', 'durationchange', 'volumechange', 'ended'].forEach(type => video.addEventListener(type, sync));
+    const togglePlay = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+    play.addEventListener('click', togglePlay);
+    seek.addEventListener('input', () => { if (video.duration) video.currentTime = seek.value / 1000 * video.duration; });
+    mute.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused) video.play().catch(() => {}); });
+    center.addEventListener('click', () => { view.yaw = 0; view.pitch = 0; view.fov = 70 * deg; motionBase = null; clampView(); });
+    canvas.addEventListener('webglcontextlost', event => event.preventDefault());
+    wrap.append(canvas, video, hint, bar);
+    frame = requestAnimationFrame(draw);
+    sync();
+    if (autoplay) video.play().catch(() => {});
+    return {
+      element: wrap,
+      video,
+      destroy() {
+        alive = false;
+        cancelAnimationFrame(frame);
+        sizer.disconnect();
+        window.removeEventListener('deviceorientation', onOrientation);
+        if (document.fullscreenElement === wrap) document.exitFullscreen().catch(() => {});
+        silence(video);
+        const lose = gl.getExtension('WEBGL_lose_context');
+        if (lose) lose.loseContext();
+      }
+    };
   }
   function closeProject() { dialog.close(); }
   $('.dialog-close').addEventListener('click', closeProject);

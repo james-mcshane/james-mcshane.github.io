@@ -52,3 +52,22 @@ h1 em{margin-left:.045em}.section-heading h2 em{margin-left:.08em}.reel>img{top:
 .reel{aspect-ratio:2}
 .reel>img{top:0;height:100%}
 @media(max-width:1000px){.hero{grid-template-columns:1fr;gap:32px}}
+/* VR180 player in the project window (Nah): a canvas you drag to look around, with its own controls. */
+.vr-player{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.vr-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.vr-canvas:active{cursor:grabbing}
+.vr-canvas:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.vr-source{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.vr-player:not(.is-ready)::before{content:'Loading the 180\00B0  film';position:absolute;inset:0;display:grid;place-items:center;color:#fffa;font-size:12px;pointer-events:none;z-index:1}
+.vr-hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:999px;background:#000a;color:#fff;font-size:12px;line-height:1.4;pointer-events:none;transition:opacity .4s;white-space:nowrap;z-index:2}
+.vr-player.was-moved .vr-hint{opacity:0}
+.vr-controls{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(transparent,#000c);color:#fff;font-size:12px}
+.vr-button{min-height:34px;padding:0 12px;border:1px solid #fff7;border-radius:999px;background:#0007;color:#fff;font-size:12px;white-space:nowrap}
+.vr-button:hover,.vr-button[aria-pressed=true]{background:#fff;color:#111}
+.vr-button:focus-visible,.vr-seek:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.vr-time{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fffd}
+.vr-seek{flex:1;min-width:60px;accent-color:#fff}
+.vr-player:fullscreen,.vr-player:-webkit-full-screen{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+@media(min-width:701px){.dialog-media:not(.is-project) .vr-player{--media-max-h:min(480px,44vh);--media-max-w:calc(var(--media-max-h)*16/9);width:min(100%,var(--media-max-w));max-height:var(--media-max-h)}}
+@media(max-width:700px){.dialog-media:has(.vr-player){aspect-ratio:auto;height:auto;background:#111}.vr-player{aspect-ratio:auto;display:flex;flex-direction:column}.vr-canvas{position:relative;inset:auto;height:auto;aspect-ratio:16/9}.vr-controls{position:static;background:#111;flex-wrap:wrap;gap:6px;padding:8px 10px 10px}.vr-seek{order:-1;flex-basis:100%}.vr-button{min-height:40px}.vr-hint{white-space:normal;text-align:center;width:max-content;max-width:86%}.vr-player:not(.is-ready)::before{inset:0 0 auto 0;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.vr-hint{transition:none}}
