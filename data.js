@@ -137,7 +137,7 @@
         id: "a-matter-of-time", title: "A Matter of Time", client: "BRKLY Media", category: "Documentary",
         role: "Cinematographer",
         description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
-        image: "assets/images/a-matter-of-time.webp?v=20261208l",
+        image: "assets/images/a-matter-of-time.webp?v=20261209p",
         links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
       }),
       film({
