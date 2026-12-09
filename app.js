@@ -235,6 +235,10 @@
       image.alt = label(item);
       container.append(image);
     }
+    // A password-protected embed asks for its password inside the player, so the password sits just below it.
+    $('#dialog-access').hidden = !item.password;
+    $('#dialog-password').textContent = item.password || '';
+    $('#dialog-copy-password').textContent = 'Copy password';
     const details = $('#dialog-details');
     details.replaceChildren();
     if (item.details?.length) {
@@ -526,6 +530,20 @@
   }
   function closeProject() { dialog.close(); }
   $('.dialog-close').addEventListener('click', closeProject);
+  const copyPassword = $('#dialog-copy-password');
+  copyPassword.addEventListener('click', async () => {
+    const password = $('#dialog-password');
+    try {
+      await navigator.clipboard.writeText(password.textContent);
+      copyPassword.textContent = 'Copied';
+    } catch (error) {
+      const range = document.createRange();
+      range.selectNodeContents(password);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copyPassword.textContent = 'Selected';
+    }
+  });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closeProject(); } });
   dialog.addEventListener('close', () => {
     // Back/Forward can close this dialog and open the next project before this event arrives; leave that project playing.

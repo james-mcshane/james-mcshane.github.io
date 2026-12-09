@@ -91,3 +91,12 @@ dialog.vr-fill{overflow:hidden}
 @media(max-width:350px){.site-header .wordmark-name{white-space:normal;width:min-content;line-height:1.35;padding-block:3px}}
 /* Phones: the contact arrow sits right after the email address (James, 2026-12-09); a little smaller on the narrowest screens so both stay on one line. */
 @media(max-width:380px){.contact-details{gap:14px}.contact-arrow{width:48px;height:48px;font-size:24px}}
+
+/* The password line under a password-protected player: same ground as the player, text lined up with the body below. */
+.dialog-access{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding:12px 42px;background:#171b16;color:#e9e7df;font-size:12px}
+.dialog-access[hidden]{display:none}
+.dialog-access strong{font-weight:600;letter-spacing:.04em;user-select:all}
+.dialog-access button{min-height:36px;padding:0 16px;border:1px solid #e9e7df66;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+.dialog-access button:hover{background:var(--accent);border-color:var(--accent)}
+.dialog-access button:focus-visible{outline:2px solid #e9e7df;outline-offset:2px}
+@media(max-width:700px){.dialog-access{padding:10px 22px;font-size:11px}.dialog-access button{min-height:40px}}

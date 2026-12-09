@@ -138,7 +138,9 @@
         role: "Cinematographer",
         description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
         image: "assets/images/a-matter-of-time.webp?v=20261209p",
-        links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
+        // The Vimeo cut is password protected; James chose to show the password beside the player (2026-12-09).
+        embed: vi("953188540"), url: "https://vimeo.com/953188540", password: "AMOT2025",
+        links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }, { label: "Watch on Vimeo", url: "https://vimeo.com/953188540" }]
       }),
       film({
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
