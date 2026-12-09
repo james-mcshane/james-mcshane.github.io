@@ -142,5 +142,15 @@ window.PORTFOLIO_MEDIA = {
   'prps-autumn': {
     image: 'assets/images/prps-autumn-preview.webp?v=20261209w',
     preview: 'assets/media/prps-autumn.mp4?v=20261209w'
+  },
+  // James's pick B10: two at the iMac with Google Home, at 0:20 of the spot.
+  'bh-x-google': {
+    image: 'assets/images/bh-x-google-preview.webp?v=20261209x',
+    preview: 'assets/media/bh-x-google.mp4?v=20261209x'
+  },
+  // James's pick: from 1:47 of the video, the couple under the casino lights (Spinnin' Records' YouTube upload).
+  'cade-warning-sign': {
+    image: 'assets/images/cade-warning-sign-preview.webp?v=20261209x',
+    preview: 'assets/media/cade-warning-sign.mp4?v=20261209x'
   }
 };

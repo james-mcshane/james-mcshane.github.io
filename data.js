@@ -201,6 +201,13 @@
         links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
       }),
       film({
+        id: "bh-x-google", title: "B&H x Google", client: "Google", category: "Commercial",
+        role: "Cinematographer",
+        description: "A 30-second B&H spot for Google Home and the Google Assistant, with photographer Peter Hurley.",
+        image: "assets/images/bh-x-google-preview.webp?v=20261209x",
+        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
         id: "esc", title: "ESC", client: "", category: "Short film",
         role: "Cinematographer",
         description: "With only 24 hours to prevent a mass shooting from happening, a woman fights for redemption and survival against the notorious hate group she accidentally created.",
@@ -219,6 +226,12 @@
         description: "PRPS's autumn campaign film, shot around New York, with creative direction by Tim Georgeson.",
         image: "assets/images/prps-autumn-preview.webp?v=20261209w",
         video: hosted("prps-autumn-1080p-v1.mp4"), embed: null, url: null
+      }),
+      film({
+        id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
+        role: "Cinematographer",
+        description: "CADE's official music video for Warning Sign, released by Spinnin' Records in 2018.",
+        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk")
       })
     ],
 
