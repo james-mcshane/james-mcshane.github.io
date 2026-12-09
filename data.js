@@ -187,6 +187,14 @@
         image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo")
       }),
       film({
+        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Commercial / Branded series",
+        role: "Cinematographer",
+        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
+        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
+        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
+        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
+      }),
+      film({
         id: "esc", title: "ESC", client: "", category: "Short film",
         role: "Cinematographer",
         description: "With only 24 hours to prevent a mass shooting from happening, a woman fights for redemption and survival against the notorious hate group she accidentally created.",
@@ -273,14 +281,6 @@
         description: "Action photography and technical production for the Olympic handover featuring Tom Cruise.",
         image: "assets/images/olympic-handover.webp", url: ytLink("REVLVw3L5B4"),
         details: ["Paris 2024 Closing Ceremony", "Aerial and action camera work", "Technical production"]
-      }),
-      campaign({
-        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Branded series",
-        role: "Cinematographer",
-        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
-        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
-        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
-        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
       })
     ],
 
