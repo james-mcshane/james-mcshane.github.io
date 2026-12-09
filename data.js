@@ -120,14 +120,14 @@
         id: "a-matter-of-time", title: "A Matter of Time", client: "", category: "Documentary",
         role: "Cinematographer",
         description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
-        image: "assets/images/a-matter-of-time.webp",
+        image: "assets/images/a-matter-of-time.webp?v=20261208l",
         links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
       }),
       film({
         id: "pike-county", title: "Pike County", client: "", category: "Short film",
         role: "Cinematographer",
         description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
-        image: "assets/images/pike-county.webp?v=20261208h",
+        image: "assets/images/pike-county.webp?v=20261208l",
         embed: vi("263682306"), url: "https://vimeo.com/263682306"
       }),
       film({
@@ -147,7 +147,7 @@
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "", category: "Documentary",
         role: "Additional Cinematography",
         description: "Peacock's documentary series on survivors of abuse in Amish communities.",
-        image: "assets/images/sins-of-the-amish.webp", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
+        image: "assets/images/sins-of-the-amish.webp?v=20261208l", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
       }),
       film({
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
@@ -171,7 +171,7 @@
         id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
         role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
         description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
-        image: "assets/images/king-of-the-con.webp",
+        image: "assets/images/king-of-the-con.webp?v=20261208l",
         links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
       })
     ],

@@ -3,10 +3,11 @@ window.PORTFOLIO_MEDIA = {
   // The poster is the frame at 0:33.49 of the trailer, the first after the dissolve from the prayer beads
   // (James asked for it to move forward from his 0:33.2 pick, which sat mid-dissolve); the loop opens at 0:33.87.
   'krishnas': {
-    image: 'assets/images/krishnas.webp?v=20261207h',
-    preview: 'assets/media/krishnas.mp4?v=20261207f'
+    image: 'assets/images/krishnas.webp?v=20261208l',
+    preview: 'assets/media/krishnas.mp4?v=20261208l'
   },
   // A file that is replaced in place takes a new ?v= here (and in index.html for the reel still), so no browser keeps playing an older cut.
+  // Card stills and loops are cut 16:9, the card's shape on screens wider than 700 pixels; phones crop them to their own shape.
   // The hero loop is James's pick: the dusk road seen from above, 0:53 into the reel.
   'showreel': {
     image: 'assets/images/showreel-preview.webp?v=20261207g',
@@ -29,8 +30,8 @@ window.PORTFOLIO_MEDIA = {
     preview: 'assets/media/no-looking-back.mp4?v=20261207f'
   },
   'not-ur-girl': {
-    image: 'assets/images/not-ur-girl-preview.webp',
-    preview: 'assets/media/not-ur-girl.mp4?v=20261207f'
+    image: 'assets/images/not-ur-girl-preview.webp?v=20261208l',
+    preview: 'assets/media/not-ur-girl.mp4?v=20261208l'
   },
   'fila-fusion': {
     image: 'assets/images/fila-fusion-preview.webp',
@@ -55,62 +56,62 @@ window.PORTFOLIO_MEDIA = {
   // James's picks: the poster is the twirl in the fog at 4:09.17 of the behind-the-scenes video, and the loop
   // opens on that frame, runs on as she drifts left, back to her standing still, and forward to it again.
   'ariana-grande': {
-    image: 'assets/images/ariana-grande-preview.webp',
-    preview: 'assets/media/ariana-grande.mp4'
+    image: 'assets/images/ariana-grande-preview.webp?v=20261208l',
+    preview: 'assets/media/ariana-grande.mp4?v=20261208l'
   },
   // James's pick: the diner moment at 1:00.16 of the Peacock trailer the card plays, cropped clear of the
   // trailer's letterbox, its ET logo and its title; the loop's first frame replaces his earlier diner screenshot.
   'eternal-sunshine-tour': {
-    image: 'assets/images/eternal-sunshine-tour-preview.webp',
-    preview: 'assets/media/eternal-sunshine-tour.mp4'
+    image: 'assets/images/eternal-sunshine-tour-preview.webp?v=20261208l',
+    preview: 'assets/media/eternal-sunshine-tour.mp4?v=20261208l'
   },
   // James's pick: 1:02 of the music video, pointing at the camera with the dancers behind him.
   'khalid-nah': {
-    image: 'assets/images/khalid-nah-preview.webp',
-    preview: 'assets/media/khalid-nah.mp4'
+    image: 'assets/images/khalid-nah-preview.webp?v=20261208l',
+    preview: 'assets/media/khalid-nah.mp4?v=20261208l'
   },
   // James's pick: the couch scene at 0:07 of the Netflix trailer the card plays, cropped below the Netflix mark.
   'paralyzed-by-hope': {
-    image: 'assets/images/paralyzed-by-hope-preview.webp',
-    preview: 'assets/media/paralyzed-by-hope.mp4'
+    image: 'assets/images/paralyzed-by-hope-preview.webp?v=20261208l',
+    preview: 'assets/media/paralyzed-by-hope.mp4?v=20261208l'
   },
   // James's pick: the blue silhouette. The loop opens on the frame of his own still (2:15.55 of the music
   // video), runs back to the brighter start of the shot, and returns; the shot is dimming at that frame.
   'the-code-moments': {
-    image: 'assets/images/the-code-moments-preview.webp',
-    preview: 'assets/media/the-code-moments.mp4'
+    image: 'assets/images/the-code-moments-preview.webp?v=20261208l',
+    preview: 'assets/media/the-code-moments.mp4?v=20261208l'
   },
   // James's pick: the shot of his own Studio 606 still. The loop opens on that frame (6:29.39 of the session
   // film), Ilan laughing at the kit, runs on, back through the lead-up, and forward to the laugh again.
   'ilan-rubin': {
-    image: 'assets/images/ilan-rubin-preview.webp',
-    preview: 'assets/media/ilan-rubin.mp4'
+    image: 'assets/images/ilan-rubin-preview.webp?v=20261208l',
+    preview: 'assets/media/ilan-rubin.mp4?v=20261208l'
   },
   // James's pick: the shot of his own still, the interview by the arched window (4.00 s into the official
   // trailer the card plays), cropped above the trailer's YouTube Originals mark. She barely moves in it.
   'dancing-with-the-devil': {
-    image: 'assets/images/dancing-with-the-devil-preview.webp',
-    preview: 'assets/media/dancing-with-the-devil.mp4'
+    image: 'assets/images/dancing-with-the-devil-preview.webp?v=20261208l',
+    preview: 'assets/media/dancing-with-the-devil.mp4?v=20261208l'
   },
   // James's pick: the shot of his own still, riders and cattle at sunset through the fence (22:48.95 of the film).
   'the-big-empty': {
-    image: 'assets/images/the-big-empty-preview.webp',
-    preview: 'assets/media/the-big-empty.mp4'
+    image: 'assets/images/the-big-empty-preview.webp?v=20261208l',
+    preview: 'assets/media/the-big-empty.mp4?v=20261208l'
   },
   // James's pick: Demi recording under a big warm light at 71:15 of the documentary; its first frame is the still.
   'simply-complicated': {
-    image: 'assets/images/simply-complicated-preview.webp',
-    preview: 'assets/media/simply-complicated.mp4'
+    image: 'assets/images/simply-complicated-preview.webp?v=20261208l',
+    preview: 'assets/media/simply-complicated.mp4?v=20261208l'
   },
   // James's pick: the jump, opening on the frame of his own still (3:42.39 of LA28's upload) as Tom Cruise falls away
   // beneath the plane; the loop follows him down and back.
   'paris-2024': {
-    image: 'assets/images/paris-2024-preview.webp',
-    preview: 'assets/media/paris-2024.mp4'
+    image: 'assets/images/paris-2024-preview.webp?v=20261208l',
+    preview: 'assets/media/paris-2024.mp4?v=20261208l'
   },
   // James's pick: the shot of his own still, the three brothers in the convertible at night in Cuba (4:53.38 of the clip).
   'chasing-happiness': {
-    image: 'assets/images/chasing-happiness-preview.webp',
-    preview: 'assets/media/chasing-happiness.mp4'
+    image: 'assets/images/chasing-happiness-preview.webp?v=20261208l',
+    preview: 'assets/media/chasing-happiness.mp4?v=20261208l'
   }
 };
