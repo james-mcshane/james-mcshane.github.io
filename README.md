@@ -14,7 +14,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information.
-- `styles.css`: responsive typography, colors, layouts, and interaction states.
+- `styles.css`: responsive typography, colors, layouts, and interaction states. The gallery runs four across from 1200 pixels wide, three from 901, two below that, and one at 380 and under. The 24 films fill six rows of four. Software project art scales with its card, so the logo, name and caption fit at every column count.
 - `app.js`: gallery and index views, filters, shareable project dialogs, keyboard behavior, and optional motion previews.
 - `assets/`: locally hosted, optimized images, fonts and short media previews. Font licenses are included next to the font files.
 
