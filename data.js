@@ -320,8 +320,8 @@
       project({
         id: "somnora", title: "Somnora", category: "Personal AI companion", role: "Founder, design & development", status: "App Store",
         description: "A companion for nights and the days they shape. Dreams, mood, sleep, and reflection come together in an ongoing conversation with Nora.",
-        image: "assets/images/somnora.webp", url: "https://apps.apple.com/il/app/somnora/id6755064744",
-        links: [{ label: "App Store", url: "https://apps.apple.com/il/app/somnora/id6755064744" }, { label: "Visit Somnora", url: "https://somnora.app/" }],
+        image: "assets/images/somnora.webp", url: "https://somnora.app/",
+        links: [{ label: "Visit Somnora", url: "https://somnora.app/" }],
         details: ["Memory with inspectable sources", "Read-only HealthKit context", "Consent before optional actions", "iPhone and Apple Watch"],
         stack: ["SwiftUI", "HealthKit", "Cloud Run"]
       }),
@@ -352,8 +352,8 @@
       project({
         id: "callsheet-companion", title: "Callsheet Companion", category: "Tools for film crew", status: "App Store",
         description: "Built around the real rhythm of freelance crew life. Shoot days become invoices, overtime gets calculated, and the paperwork stays with the job.",
-        image: "assets/images/callsheet.webp", url: "https://apps.apple.com/il/app/callsheet-companion/id6757967487",
-        links: [{ label: "App Store", url: "https://apps.apple.com/il/app/callsheet-companion/id6757967487" }],
+        image: "assets/images/callsheet.webp", url: "https://somnora.app/callsheet-companion/",
+        links: [{ label: "Product page", url: "https://somnora.app/callsheet-companion/" }],
         details: ["Production, time, rates, and expenses", "Invoices, time cards, and work-history CVs", "Local records and optional CloudKit sync"],
         stack: ["SwiftUI", "SwiftData", "CloudKit"]
       }),
@@ -368,8 +368,8 @@
       project({
         id: "today-in-time", title: "Today In Time", category: "Daily almanac", status: "App Store",
         description: "A handful of sourced stories from this date in history. A small daily reading ritual with room for curiosity, a different tone, and a second look.",
-        image: "assets/images/today.webp", url: "https://apps.apple.com/il/app/today-in-time/id6766169103",
-        links: [{ label: "App Store", url: "https://apps.apple.com/il/app/today-in-time/id6766169103" }, { label: "GitHub", url: "https://github.com/Somnora/Today" }],
+        image: "assets/images/today.webp", url: "https://somnora.app/portfolio/projects/today-in-time/",
+        links: [{ label: "Product page", url: "https://somnora.app/portfolio/projects/today-in-time/" }, { label: "GitHub", url: "https://github.com/Somnora/Today" }],
         details: ["Sourced editorial records", "Offline reading and saved stories", "Quizzes and a daily widget"],
         stack: ["SwiftUI", "WidgetKit", "Local JSON"]
       }),
