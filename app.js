@@ -10,6 +10,25 @@
   const dialog = $('#project-dialog');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  // Stills that are loops play silently, like GIFs: in the strip while on screen, and full size in the viewer.
+  // Reduced motion and data saving keep the still. Strip loops pause under the viewer and in a hidden tab.
+  const clipsAllowed = () => !motion.matches && !navigator.connection?.saveData;
+  const stripObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    entry.target.classList.toggle('in-view', entry.isIntersecting);
+    const video = entry.target.querySelector('video');
+    if (entry.isIntersecting) playStripVideo(video); else video.pause();
+  }), { threshold: 0.5 });
+  function playStripVideo(video) {
+    if (document.hidden || $('#still-viewer').open || !clipsAllowed()) return;
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    video.play().catch(() => {});
+  }
+  const pauseStrip = () => document.querySelectorAll('.still-thumb > video').forEach(video => video.pause());
+  const resumeStrip = () => document.querySelectorAll('.still-thumb.in-view > video').forEach(playStripVideo);
+  function stopStrip() {
+    stripObserver.disconnect();
+    document.querySelectorAll('.still-thumb > video').forEach(silence);
+  }
   let discipline = 'films';
   let filter = 'All';
   let layout = 'gallery';
@@ -241,6 +260,7 @@
     $('#dialog-copy-password').textContent = 'Copy password';
     // A film with stills shows them as a strip under its picture; a click or tap opens one full size.
     const strip = $('#stills-strip');
+    stopStrip();
     strip.replaceChildren();
     $('#dialog-stills').hidden = !item.stills?.length;
     if (item.stills?.length) {
@@ -248,7 +268,7 @@
       item.stills.forEach((still, index) => {
         const button = node('button', 'still-thumb');
         button.type = 'button';
-        button.setAttribute('aria-label', `Open still ${index + 1} of ${item.stills.length}: ${still.alt}`);
+        button.setAttribute('aria-label', `Open ${index + 1} of ${item.stills.length}: ${still.alt}`);
         const image = node('img');
         image.src = still.thumb;
         image.alt = '';
@@ -257,6 +277,18 @@
         image.width = 480;
         image.height = 270;
         button.append(image);
+        if (still.clip && clipsAllowed()) {
+          const video = node('video');
+          video.muted = true;
+          video.loop = true;
+          video.playsInline = true;
+          video.preload = 'none';
+          video.dataset.src = still.clip;
+          video.setAttribute('aria-hidden', 'true');
+          video.addEventListener('playing', () => video.classList.add('on'));
+          button.append(video);
+          stripObserver.observe(button);
+        }
         button.addEventListener('click', () => openStill(item.stills, index));
         strip.append(button);
       });
@@ -556,20 +588,35 @@
   // on the picture step through them; Escape, the close button or a click beside the picture closes it.
   const viewer = $('#still-viewer');
   const viewerImage = $('#still-image');
+  const viewerVideo = $('#still-video');
   let viewerStills = [];
   let viewerIndex = 0;
   function showStill(index) {
     const count = viewerStills.length;
     viewerIndex = (index + count) % count;
     const still = viewerStills[viewerIndex];
-    viewerImage.src = still.full;
-    viewerImage.alt = still.alt;
+    // A loop shows over its first frame (the still) as its poster; otherwise the still itself.
+    const clip = Boolean(still.clipFull) && clipsAllowed();
+    viewerImage.hidden = clip;
+    viewerVideo.hidden = !clip;
+    if (clip) {
+      viewerImage.removeAttribute('src');
+      viewerVideo.poster = still.full;
+      viewerVideo.src = still.clipFull;
+      viewerVideo.setAttribute('aria-label', still.alt);
+      viewerVideo.play().catch(() => {});
+    } else {
+      silence(viewerVideo);
+      viewerImage.src = still.full;
+      viewerImage.alt = still.alt;
+    }
     $('#still-count').textContent = `${viewerIndex + 1} / ${count}`;
     [1, -1].forEach(step => { new Image().src = viewerStills[(viewerIndex + step + count) % count].full; });
   }
   function openStill(stills, index) {
     viewerStills = stills;
     showStill(index);
+    pauseStrip();
     viewer.showModal();
   }
   viewer.querySelectorAll('.still-step').forEach(button => button.addEventListener('click', () => showStill(viewerIndex + Number(button.dataset.step))));
@@ -598,11 +645,13 @@
   viewer.addEventListener('pointercancel', () => { swipeStart = null; });
   viewer.addEventListener('click', event => {
     if (swiped) { swiped = false; return; }
-    if (event.target === viewerImage) showStill(viewerIndex + 1);
+    if (event.target === viewerImage || event.target === viewerVideo) showStill(viewerIndex + 1);
     else if (event.target === viewer || event.target.classList.contains('still-figure')) viewer.close();
   });
   viewer.addEventListener('close', () => {
     viewerImage.removeAttribute('src');
+    silence(viewerVideo);
+    if (dialog.open) resumeStrip();
     // Hand focus back to the thumbnail of the still that was showing, scrolled into view in the strip.
     const thumb = $('#stills-strip').children[viewerIndex];
     if (thumb && dialog.open) {
@@ -629,6 +678,7 @@
     // Back/Forward can close this dialog and open the next project before this event arrives; leave that project playing.
     if (dialog.open) { closingForHistory = false; return; }
     if (viewer.open) viewer.close();
+    stopStrip();
     clearMedia();
     document.body.classList.remove('dialog-open');
     if (!closingForHistory && location.hash.startsWith('#project/')) history.replaceState(null, '', dialogPreviousHash.startsWith('#project/') ? '#work' : dialogPreviousHash || location.pathname);
@@ -655,7 +705,13 @@
     grid.classList.toggle('is-index', layout === 'index');
   }));
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) return;
+    if (!document.hidden) {
+      if (viewer.open && !viewerVideo.hidden) viewerVideo.play().catch(() => {});
+      else if (dialog.open) resumeStrip();
+      return;
+    }
+    pauseStrip();
+    viewerVideo.pause();
     stopPreview();
     if (dialogVideo && !dialogVideo.paused && document.pictureInPictureElement !== dialogVideo) dialogVideo.pause();
   });

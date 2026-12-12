@@ -8,10 +8,11 @@
   // Self-hosted masters, re-encoded for the web. See "Self-hosted video" in README.md.
   const hosted = (file) => `https://storage.googleapis.com/jmcshane-portfolio-media/films/${file}`;
   // Film stills shown in a strip under the player, numbered in film order: assets/stills/<id>/NN.webp (1920 wide)
-  // with NN-t.webp (480 wide) for the strip. Each entry is the still's alt text. See "Stills" in README.md.
-  const stills = (id, alts) => alts.map((alt, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    return { thumb: `assets/stills/${id}/${n}-t.webp`, full: `assets/stills/${id}/${n}.webp`, alt };
+  // with NN-t.webp (480 wide) for the strip. Each entry is the still's alt text. With { clips: true } each still is
+  // the first frame of a silent loop, NN-s.mp4 (480 wide) in the strip and NN.mp4 (1280 wide) full size. See "Stills" in README.md.
+  const stills = (id, alts, { clips = false } = {}) => alts.map((alt, i) => {
+    const base = `assets/stills/${id}/${String(i + 1).padStart(2, "0")}`;
+    return { thumb: `${base}-t.webp`, full: `${base}.webp`, alt, ...(clips ? { clip: `${base}-s.mp4`, clipFull: `${base}.mp4` } : {}) };
   });
   const film = (data) => ({ role: "Cinematography", preview: null, ...data });
   const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
@@ -31,7 +32,7 @@
         role: "Documentary Cinematographer",
         description: "Peacock's two-part event: the concert film and a documentary on the making of the tour.",
         image: "assets/images/eternal-sunshine-tour.webp", embed: yt("5i9ijB3s0nk"), url: ytLink("5i9ijB3s0nk"),
-        stillsLabel: "Stills from the documentary",
+        stillsLabel: "From the documentary",
         stills: stills("eternal-sunshine-tour", [
           "Ariana Grande sits on a green couch in the rehearsal hall, eyes closed, singing into a microphone",
           "From above, Ariana Grande sings on the rehearsal stairs, one hand on the rail",
@@ -53,7 +54,6 @@
           "Ariana Grande crouches in a white floral gown, seen through a gap in fitting-room curtains",
           "Ariana Grande is laced into a black strapless dress during a fitting",
           "Ariana Grande in a cream lace dress and red-soled boots, seen between fitting-room curtains",
-          "A closer view of the cream lace dress fitting between the curtains",
           "Ariana Grande laughs on set in a cream blouse",
           "Ariana Grande, eyes closed, in a long hug at rehearsal",
           "Ariana Grande raises an arm to wave across a rehearsal hall",
@@ -75,7 +75,6 @@
           "Dancers' silhouettes on a backlit curtain during a stage rehearsal",
           "Ariana Grande wipes her eyes, sitting under a lamp",
           "A choreographer in a white cap smiles, in-ear monitors around his neck",
-          "A choreographer in a white cap laughs, leaning in",
           "Ariana Grande, seen from behind, looks down the catwalk across an empty arena",
           "Ariana Grande lies on the stage floor as a choreographer leans over her, a red laser line beside them",
           "Ariana Grande, in a white dress, holds a girl's hand on a misty set as the crew watches",
@@ -84,8 +83,7 @@
           "A member of the team, hood up, laughs on a call",
           "Ariana Grande in a black lace dress, walking into her dressing room",
           "Ariana Grande under purple stage light, in a lace choker",
-          "The arena from high in the stands, Ariana Grande on the lit catwalk and the big screen above",
-          "Ariana Grande alone in a spotlight at the end of the catwalk, the arena dark",
+          "From high in the stands, the arena lights go down until Ariana Grande stands alone in a spotlight on the catwalk",
           "Ariana Grande kneels on stage in a white gown, singing into the dark arena",
           "The arena from the floor, the stage rig and its round screens lit",
           "Ariana Grande, in a white dress, smiles holding a mug backstage",
@@ -93,16 +91,14 @@
           "Ariana Grande talks from a couch in a meeting, a collaborator listening beside her",
           "A collaborator in a cap describes a shot with both hands",
           "A collaborator in a cap laughs from an armchair",
-          "The flooded dentist's-office set, camera crane at right",
-          "Ariana Grande, in a dentist's chair on a flooded set, high-fives a crew member",
+          "On the flooded dentist's-office set, Ariana Grande high-fives a crew member from the chair",
           "Ariana Grande greets a beaming security guard in the backstage hallway",
           "Ariana Grande and a security guard bump fists in the hallway",
           "Ariana Grande, in a bucket hat, talks with a guest in her dressing room",
           "Ariana Grande walks backstage with her crew after the show",
-          "Ariana Grande and the team stack hands before the show",
-          "The pre-show huddle, hands in, Ariana Grande laughing",
+          "Ariana Grande and the team stack hands before the show, laughing",
           "Ariana Grande, in a black lace show costume, smiles under the stairs backstage"
-        ])
+        ], { clips: true })
       }),
       film({
         id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
