@@ -295,11 +295,11 @@
         image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw")
       }),
       film({
-        id: "prps-autumn", title: "PRPS Autumn: Director's Cut", client: "PRPS", category: "Commercial",
+        id: "prps-autumn", title: "PRPS Autumn", client: "PRPS", category: "Commercial",
         role: "Cinematographer / Editor",
         description: "PRPS's autumn campaign film, shot around New York, with creative direction by Tim Georgeson.",
         image: "assets/images/prps-autumn-preview.webp?v=20261209w",
-        video: hosted("prps-autumn-1080p-v1.mp4"), embed: null, url: null
+        embed: vi("287895355"), url: "https://vimeo.com/287895355"
       }),
       film({
         id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
