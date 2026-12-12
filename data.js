@@ -7,7 +7,7 @@
   const ytLink = (id) => `https://www.youtube.com/watch?v=${id}`;
   // Self-hosted masters, re-encoded for the web. See "Self-hosted video" in README.md.
   const hosted = (file) => `https://storage.googleapis.com/jmcshane-portfolio-media/films/${file}`;
-  // Film stills shown in a strip under the player, numbered in film order: assets/stills/<id>/NN.webp (1920 wide)
+  // Film stills shown in a strip under the player, numbered in film order: assets/stills/<id>/NN.webp (1920 wide, or 1280 for loops cut from 1080p sources)
   // with NN-t.webp (480 wide) for the strip. Each entry is the still's alt text. With { clips: true } each still is
   // the first frame of a silent loop, NN-s.mp4 (480 wide) in the strip and NN.mp4 (1280 wide) full size. See "Stills" in README.md.
   const stills = (id, alts, { clips = false } = {}) => alts.map((alt, i) => {
@@ -113,7 +113,16 @@
         image: "assets/images/khalid-nah.webp", video: hosted("khalid-nah-1080p-v1.mp4"), embed: null, url: null,
         // The VR180 cut plays in a look-around player; the flat video above is its fallback without WebGL.
         vr: { src: hosted("khalid-nah-vr180-v1.mp4"), fov: [180, 180] },
-        links: [{ label: "Watch in VR on YouTube", url: ytLink("8RtgEpz_wa8") }]
+        links: [{ label: "Watch in VR on YouTube", url: ytLink("8RtgEpz_wa8") }],
+        stillsLabel: "From the video",
+        stills: stills("khalid-nah", [
+          "A man in a red beanie on the phone, the receiver at his ear",
+          "A cocktail glass on one side of the frame, a man on the phone on the other",
+          "A man in a brown jacket in a warm-lit room",
+          "A dancer close to the camera beside a chain-link fence, a man in denim beyond",
+          "A man in denim standing in a parking lot at night",
+          "A guitar played in a red-lit room"
+        ], { clips: true })
       }),
       film({
         id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
@@ -127,14 +136,38 @@
         role: "Cinematographer",
         description: "A narrative short directed by Charles Taylor Goubeaud.",
         image: "assets/images/charlie-cheddars.webp",
-        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("charlie-cheddars", [
+          "A skater rolls past a blue checkered wall",
+          "Two men talk in the front seats of a car",
+          "A teal station wagon in the lot outside Charlie Cheddar's",
+          "The driver tells a story, one hand raised",
+          "Smoke drifts past the passenger in the car",
+          "The driver stares ahead, close",
+          "Through a gate to the loading dock behind the restaurant",
+          "Two men face each other by the gate",
+          "A rat mascot and a kid in a helmet watch a van drive away down the alley",
+          "A kid in a bike helmet and glasses",
+          "The kid in the helmet gives a small smile"
+        ], { clips: true })
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
         role: "Cinematographer / Editor",
         description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
         image: "assets/images/fila-fusion.webp",
-        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("fila-fusion", [
+          "Two silhouettes against a bright sky",
+          "Two people on a rooftop, seen from below",
+          "A Fila headband, a tower rising behind",
+          "Fists raised against the clouds",
+          "A woman in denim against corrugated metal",
+          "A woman seen from below against a wall in colored light",
+          "A night skyline, a figure in red at the edge of frame"
+        ], { clips: true })
       }),
       film({
         id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
@@ -153,53 +186,142 @@
         role: "Director and Cinematographer",
         description: "PJ Morton with BJ The Chicago Kid, Kenyon Dixon and Charlie Bereal, for Morton Records.",
         image: "assets/images/pj-morton.webp",
-        video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("pj-morton-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the video",
+        stills: stills("pj-morton", [
+          "Five men in suits in a motel room, light from the window",
+          "A singer in a maroon suit, eyes closed",
+          "The singer in the maroon suit by the bed",
+          "A guitar, close, as it is played",
+          "A singer in a durag and glasses",
+          "The whole motel room, the group singing",
+          "A singer bent low by the bed",
+          "The group in the motel room as the song builds",
+          "A hand raised as the song ends"
+        ], { clips: true })
       }),
       film({
         id: "the-green", title: "The Green", client: "", category: "Short film",
         role: "Cinematographer",
         description: "The official teaser for The Green.",
         image: "assets/images/the-green.webp",
-        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the teaser",
+        stills: stills("the-green", [
+          "A golfer at the edge of the trees",
+          "A golfer lit against the night",
+          "A man in a floral shirt at a workbench",
+          "A man sitting in the dark by a truck",
+          "A man in a vest moves through a dark panelled room",
+          "A golfer, close, gritting his teeth",
+          "A hooded figure in a green-lit pump room"
+        ], { clips: true })
       }),
       film({
         id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
         role: "Aerial & Action Cinematographer / Technical Producer",
         description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
-        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4")
+        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4"),
+        stillsLabel: "From the film",
+        stills: stills("paris-2024", [
+          "A motorcycle carrying the Olympic flag across the tarmac at night",
+          "The rider inside the plane",
+          "A skydiver falls through a clear sky",
+          "Landing in the hills, close",
+          "Running down a grassy hillside",
+          "The Olympic flag streams from a mountain bike"
+        ], { clips: true })
       }),
       film({
         id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
         role: "Behind-the-scenes cinematography",
         description: "Behind the scenes of Ariana Grande's music video.",
-        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null
+        image: "assets/images/ariana-grande.webp?v=20261207i", video: hosted("ariana-grande-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the video",
+        stills: stills("ariana-grande", [
+          "A woman in a white blouse laughing in the diner set",
+          "A car in fog on a soundstage, a camera crane above",
+          "The crew crowds the playback monitor, one woman's hand over her mouth",
+          "A camera rig in the diner set",
+          "Laughing in a cap and jacket in a diner booth, a mug in hand",
+          "A woman in a yellow dress in a wrecked room on set",
+          "Fire on the set, crew watching",
+          "Headlights in the fog on a night set"
+        ], { clips: true })
       }),
       film({
         id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
         role: "Cinematographer",
         description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
-        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20")
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20"),
+        stillsLabel: "From the trailer",
+        stills: stills("krishnas", [
+          "A man seen from behind, facing the trees",
+          "An old man, close",
+          "A man touches his forehead, prayer beads in hand",
+          "An interview by a fireplace",
+          "A young devotee",
+          "In a car at night",
+          "A woman interviewed at home",
+          "A woman interviewed, close"
+        ], { clips: true })
       }),
       film({
         id: "no-looking-back", title: "No Looking Back", client: "Dos", category: "Music video",
         role: "Cinematographer",
         description: "Music video for Dos, directed by Tabiyus.",
         image: "assets/images/no-looking-back-preview.webp",
-        video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("no-looking-back-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the video",
+        stills: stills("no-looking-back", [
+          "Two young men in white shirts walking, a woman behind them",
+          "A woman alone on a desert road, dust rising",
+          "A white car inside a glowing red grid",
+          "The car and two figures in the glowing grid",
+          "A woman in pink light",
+          "Three silhouettes against a red wall",
+          "A young man close in the pink grid",
+          "Two dancers point across the red room",
+          "Two young men at dusk in the hills",
+          "A couple together, close",
+          "A woman winks",
+          "A keytar player in smoke and headlights"
+        ], { clips: true })
       }),
       film({
         id: "not-ur-girl", title: "Not Ur Girl", client: "G2G", category: "Music video",
         role: "Cinematographer",
         description: "Music video for G2G, directed by Logan Shroyer.",
         image: "assets/images/not-ur-girl-preview.webp",
-        video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("not-ur-girl-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the video",
+        stills: stills("not-ur-girl", [
+          "Glitter and blue light on a woman's face",
+          "A woman in sunglasses on a lounger",
+          "A dancer on the stage under the lights",
+          "A woman on a lounger, shocked",
+          "Three women on a boat with red cups",
+          "Women in a doorway in blue light",
+          "A man drenched in blue light",
+          "A woman by candlelight at dusk",
+          "Friends around a fire pit at dusk"
+        ], { clips: true })
       }),
       film({
         id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
         role: "Cinematographer",
         description: "A spring campaign spot for U.S. Polo Assn.",
         image: "assets/images/uspa-spring.webp",
-        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("uspa-spring", [
+          "A model in a blue shirt by a lifeguard tower",
+          "A model reaching into bare branches",
+          "A model in a yellow sweater under palm trees",
+          "A model in a navy cardigan by the trees",
+          "A model in a black polo, a lawn behind",
+          "A model in a pink shirt on a balcony"
+        ], { clips: true })
       }),
       film({
         id: "simply-complicated", title: "Simply Complicated", client: "YouTube Originals", category: "Documentary",
@@ -221,7 +343,16 @@
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
         role: "Cinematographer",
         description: "A Lauten Audio session film with Ilan Rubin at Studio 606, featuring Darrell Thorp and Johan Svala.",
-        image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s"
+        image: "assets/images/ilan-rubin.webp", embed: yt("rx6Pf3LITbI", 1430), url: "https://www.youtube.com/watch?v=rx6Pf3LITbI&t=1430s",
+        stillsLabel: "From the session",
+        stills: stills("ilan-rubin", [
+          "A drummer playing, hair flying",
+          "The drum kit set up in Studio 606",
+          "A drummer playing, the console behind",
+          "A drummer's hair flying over the kit",
+          "A drum tech smiling, a stick in hand",
+          "Laughing together at the mixing console"
+        ], { clips: true })
       }),
       film({
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
@@ -233,13 +364,36 @@
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
         role: "Cinematographer",
         description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
-        image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc")
+        image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc"),
+        stillsLabel: "From the documentary",
+        stills: stills("the-big-empty", [
+          "The mining facility from above",
+          "Two silhouettes in a doorway, power lines beyond",
+          "A cart in a doorway, the plains beyond",
+          "An American flag against the clouds",
+          "A kid on a pony in the parade",
+          "A rider heading down Main Street",
+          "A man in a cowboy hat crossing an empty street",
+          "A man holding a rooster in the yard",
+          "A rider in a corral, the sun flaring",
+          "An orange house, people on the porch"
+        ], { clips: true })
       }),
       film({
         id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
         role: "Cinematographer",
         description: "Music video for The Code.",
-        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY")
+        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY"),
+        stillsLabel: "From the video",
+        stills: stills("the-code-moments", [
+          "A dancer reaching toward the floor",
+          "A dancer, close, face in shadow",
+          "Rings of light across a dancer",
+          "A dancer's silhouette in a flare of light",
+          "A dancer's silhouette in blue light",
+          "A dancer with arms out in a warm room",
+          "A dancer standing alone in a warm room"
+        ], { clips: true })
       }),
       film({
         id: "with-interest", title: "With Interest", client: "", category: "Short film",
@@ -258,13 +412,34 @@
         id: "joey-waronker", title: "At Home with Joey Waronker", client: "Lauten Audio", category: "Session film",
         role: "Cinematographer",
         description: "Lauten Audio at home with Joey Waronker, drummer for Beck, Roger Waters and R.E.M., tracking drums in his Los Angeles home studio.",
-        image: "assets/images/joey-waronker-preview.webp?v=20261209h", embed: yt("H1oho38jmGk"), url: ytLink("H1oho38jmGk")
+        image: "assets/images/joey-waronker-preview.webp?v=20261209h", embed: yt("H1oho38jmGk"), url: ytLink("H1oho38jmGk"),
+        stillsLabel: "From the film",
+        stills: stills("joey-waronker", [
+          "Joey Waronker at a red drum",
+          "An Altoids tin on a snare drum",
+          "Hands setting a microphone on a drum",
+          "Joey Waronker playing in the booth",
+          "Joey Waronker by the mixing desk",
+          "Joey Waronker in the garden, close"
+        ], { clips: true })
       }),
       film({
         id: "nfl-huddle-for-100", title: "NFL Huddle for 100", client: "NFL Network", category: "Documentary",
         role: "Cinematographer",
         description: "NFL legends, players and rookies give back across Nashville during the 2019 NFL Draft, from packing meals to visiting schools.",
-        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo")
+        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo"),
+        stillsLabel: "From the film",
+        stills: stills("nfl-huddle-for-100", [
+          "Face-painted fans at the Draft",
+          "A fan seen through a Titans helmet",
+          "Nashville at dusk, the bridge over the river",
+          "A man in profile, the Nashville skyline behind",
+          "Two men talking on the field in the empty stadium",
+          "Laughing together on the bus",
+          "A girl grinning in a classroom",
+          "Two girls smiling",
+          "A player points at the camera by the bus"
+        ], { clips: true })
       }),
       film({
         id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Commercial / Branded series",
@@ -279,7 +454,16 @@
         role: "Cinematographer",
         description: "A 30-second B&H spot for Google Home and the Google Assistant, with photographer Peter Hurley.",
         image: "assets/images/bh-x-google-preview.webp?v=20261209x",
-        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null
+        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the spot",
+        stills: stills("bh-x-google", [
+          "A man at a desk, mid-question",
+          "A portrait session in the studio",
+          "A Google Home on a desk",
+          "Peter Hurley shooting, close",
+          "Two people at an iMac with a Google Home",
+          "A man asleep at his desk"
+        ], { clips: true })
       }),
       film({
         id: "esc", title: "ESC", client: "", category: "Short film",
