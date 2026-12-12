@@ -56,7 +56,7 @@ A film entry may carry `stills`, a list built with `stills("project-id", [alt, a
 
 Files live in `assets/stills/<project-id>/`, numbered in film order: `NN.webp` at 1920 by 1080 (WebP quality 82) for the viewer and `NN-t.webp` at 480 by 270 (quality 74) for the strip. The alt text list is in the same order.
 
-The Eternal Sunshine Tour's stills are frames James chose while watching the documentary on Peacock. Each FireShot grab was matched to its exact frame in his 4K copy of the film (masked correlation on 96 by 54 grayscale frames, then refined at 480 by 270), and the clean frame was exported from the film, so the stills carry none of Peacock's player overlay. Grabs that repeated the same moment were kept once.
+The Eternal Sunshine Tour's stills are frames James chose while watching the documentary on Peacock. Each FireShot grab was matched to its exact frame in his 4K copy of the film (masked correlation on 96 by 54 grayscale frames, then refined at 480 by 270), and the clean frame was exported from the film, so the stills carry none of Peacock's player overlay. Grabs that repeated the same moment were kept once. Twelve more are frames James chose from candidates pulled from the film itself (one per shot he had not grabbed, the sharpest frame near the middle of the shot). All 69 are exported from a 12 Mbps copy of the film.
 
 ## Provenance and project boundaries
 
