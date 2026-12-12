@@ -239,6 +239,28 @@
     $('#dialog-access').hidden = !item.password;
     $('#dialog-password').textContent = item.password || '';
     $('#dialog-copy-password').textContent = 'Copy password';
+    // A film with stills shows them as a strip under its picture; a click or tap opens one full size.
+    const strip = $('#stills-strip');
+    strip.replaceChildren();
+    $('#dialog-stills').hidden = !item.stills?.length;
+    if (item.stills?.length) {
+      $('#dialog-stills-label').textContent = `${item.stillsLabel || 'Stills'} · ${item.stills.length}`;
+      item.stills.forEach((still, index) => {
+        const button = node('button', 'still-thumb');
+        button.type = 'button';
+        button.setAttribute('aria-label', `Open still ${index + 1} of ${item.stills.length}: ${still.alt}`);
+        const image = node('img');
+        image.src = still.thumb;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.width = 480;
+        image.height = 270;
+        button.append(image);
+        button.addEventListener('click', () => openStill(item.stills, index));
+        strip.append(button);
+      });
+    }
     const details = $('#dialog-details');
     details.replaceChildren();
     if (item.details?.length) {
@@ -530,6 +552,64 @@
   }
   function closeProject() { dialog.close(); }
   $('.dialog-close').addEventListener('click', closeProject);
+  // Stills open full size in a second dialog over the project. The arrows, the arrow keys, a swipe or a click
+  // on the picture step through them; Escape, the close button or a click beside the picture closes it.
+  const viewer = $('#still-viewer');
+  const viewerImage = $('#still-image');
+  let viewerStills = [];
+  let viewerIndex = 0;
+  function showStill(index) {
+    const count = viewerStills.length;
+    viewerIndex = (index + count) % count;
+    const still = viewerStills[viewerIndex];
+    viewerImage.src = still.full;
+    viewerImage.alt = still.alt;
+    $('#still-count').textContent = `${viewerIndex + 1} / ${count}`;
+    [1, -1].forEach(step => { new Image().src = viewerStills[(viewerIndex + step + count) % count].full; });
+  }
+  function openStill(stills, index) {
+    viewerStills = stills;
+    showStill(index);
+    viewer.showModal();
+  }
+  viewer.querySelectorAll('.still-step').forEach(button => button.addEventListener('click', () => showStill(viewerIndex + Number(button.dataset.step))));
+  $('.still-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showStill(viewerIndex + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  let swipeStart = null;
+  let swiped = false;
+  viewer.addEventListener('pointerdown', event => {
+    swipeStart = event.isPrimary ? event.clientX : null;
+    swiped = false;
+  });
+  viewer.addEventListener('pointerup', event => {
+    if (swipeStart === null) return;
+    const distance = event.clientX - swipeStart;
+    swipeStart = null;
+    if (Math.abs(distance) > 50) {
+      swiped = true;
+      showStill(viewerIndex + (distance < 0 ? 1 : -1));
+    }
+  });
+  viewer.addEventListener('pointercancel', () => { swipeStart = null; });
+  viewer.addEventListener('click', event => {
+    if (swiped) { swiped = false; return; }
+    if (event.target === viewerImage) showStill(viewerIndex + 1);
+    else if (event.target === viewer || event.target.classList.contains('still-figure')) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    viewerImage.removeAttribute('src');
+    // Hand focus back to the thumbnail of the still that was showing, scrolled into view in the strip.
+    const thumb = $('#stills-strip').children[viewerIndex];
+    if (thumb && dialog.open) {
+      thumb.focus({preventScroll: true});
+      thumb.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    }
+  });
   const copyPassword = $('#dialog-copy-password');
   copyPassword.addEventListener('click', async () => {
     const password = $('#dialog-password');
@@ -548,6 +628,7 @@
   dialog.addEventListener('close', () => {
     // Back/Forward can close this dialog and open the next project before this event arrives; leave that project playing.
     if (dialog.open) { closingForHistory = false; return; }
+    if (viewer.open) viewer.close();
     clearMedia();
     document.body.classList.remove('dialog-open');
     if (!closingForHistory && location.hash.startsWith('#project/')) history.replaceState(null, '', dialogPreviousHash.startsWith('#project/') ? '#work' : dialogPreviousHash || location.pathname);
