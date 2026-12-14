@@ -489,7 +489,22 @@
         id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
         role: "Cinematographer",
         description: "CADE's official music video for Warning Sign, released by Spinnin' Records in 2018.",
-        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk")
+        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk"),
+        stillsLabel: "From the video",
+        stills: stills("cade-warning-sign", [
+          "A couple leans on a convertible beside a desert highway, dust rising",
+          "The convertible shrinks down an empty desert highway",
+          "From above, a man in an orange jacket drives the convertible",
+          "A hand on the steering wheel, the desert road ahead",
+          "He drives in an orange jacket, her sunglasses in the foreground",
+          "The couple lying on a bed in a sunlit motel room",
+          "Sunlight across the couple on the motel bed",
+          "A couple under the casino lights",
+          "A man on the phone in a green hallway, another facing him",
+          "A woman walks the motel walkway at night",
+          "The convertible at dusk, a man standing in it, mountains behind",
+          "A man's face in the rear-view mirror"
+        ], { clips: true })
       })
     ],
 
