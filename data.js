@@ -101,17 +101,63 @@
         ], { clips: true })
       }),
       film({
-        id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
-        role: "Additional Cinematography",
-        description: "A Netflix documentary on Maria Bamford and the mental health journey behind her comedy.",
-        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k"),
+        id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
+        role: "Aerial & Action Cinematographer / Technical Producer",
+        description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
+        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4"),
+        stillsLabel: "From the film",
+        stills: stills("paris-2024", [
+          "A motorcycle carrying the Olympic flag across the tarmac at night",
+          "The rider inside the plane",
+          "A skydiver falls through a clear sky",
+          "Landing in the hills, close",
+          "Running down a grassy hillside",
+          "The Olympic flag streams from a mountain bike"
+        ], { clips: true })
+      }),
+      film({
+        id: "nick-jonas-last-year-was-complicated", title: "Last Year Was Complicated", client: "Nick Jonas", category: "Documentary",
+        role: "Director / Additional Cinematography / Camera Operator",
+        description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
+        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw"),
+        stillsLabel: "From the episode",
+        stills: stills("nick-jonas-last-year-was-complicated", [
+          "A paintball field from above, smoke drifting",
+          "A paintball player running past a bunker",
+          "An interview in a barn",
+          "Hands clasped in a dark room",
+          "Hands together over a tour shirt",
+          "Backstage with an in-ear monitor",
+          "Backstage, a man in a cap with his arm around a friend",
+          "The driver in sunglasses, close",
+          "A mountain from the road",
+          "A steam train at the tracks",
+          "In sunglasses by the railroad tracks",
+          "Orange sunglasses against a desert hill",
+          "Looking down the hillside in orange sunglasses",
+          "A silhouette against a wall of flames",
+          "Arms out in a golden field",
+          "At the mic, an empty stadium beyond",
+          "Grinning by an orange wall",
+          "Behind the drummer, the stage beyond",
+          "Smiling on the lake shore"
+        ], { clips: true })
+      }),
+      film({
+        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
+        role: "Cinematographer",
+        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20"),
         stillsLabel: "From the trailer",
-        stills: stills("paralyzed-by-hope", [
-          "Two people sort a stack of books on the couch",
-          "A man in profile by a sunlit window",
-          "An interview in front of bookshelves, hands raised",
-          "An interview in a cap and a patterned jacket",
-          "At the conference podium, gesturing"
+        stills: stills("krishnas", [
+          "A man seen from behind, facing the trees",
+          "An old man, close",
+          "A man touches his forehead, prayer beads in hand",
+          "An interview by a fireplace",
+          "A young devotee",
+          "In a car at night",
+          "A woman interviewed at home",
+          "A woman interviewed, close"
         ], { clips: true })
       }),
       film({
@@ -130,83 +176,6 @@
           "A dancer close to the camera beside a chain-link fence, a man in denim beyond",
           "A man in denim standing in a parking lot at night",
           "A guitar played in a red-lit room"
-        ], { clips: true })
-      }),
-      film({
-        id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
-        role: "Cinematographer",
-        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
-        image: "assets/images/pike-county.webp?v=20261208l",
-        embed: vi("263682306"), url: "https://vimeo.com/263682306"
-      }),
-      film({
-        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
-        role: "Cinematographer",
-        description: "A narrative short directed by Charles Taylor Goubeaud.",
-        image: "assets/images/charlie-cheddars.webp",
-        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null,
-        stillsLabel: "From the film",
-        stills: stills("charlie-cheddars", [
-          "A skater rolls past a blue checkered wall",
-          "Two men talk in the front seats of a car",
-          "A teal station wagon in the lot outside Charlie Cheddar's",
-          "The driver tells a story, one hand raised",
-          "Smoke drifts past the passenger in the car",
-          "The driver stares ahead, close",
-          "Through a gate to the loading dock behind the restaurant",
-          "Two men face each other by the gate",
-          "A rat mascot and a kid in a helmet watch a van drive away down the alley",
-          "A kid in a bike helmet and glasses",
-          "The kid in the helmet gives a small smile"
-        ], { clips: true })
-      }),
-      film({
-        id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
-        role: "Cinematographer / Editor",
-        description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
-        image: "assets/images/fila-fusion.webp",
-        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null,
-        stillsLabel: "From the film",
-        stills: stills("fila-fusion", [
-          "Two silhouettes against a bright sky",
-          "Two people on a rooftop, seen from below",
-          "A Fila headband, a tower rising behind",
-          "Fists raised against the clouds",
-          "A woman in denim against corrugated metal",
-          "A woman seen from below against a wall in colored light",
-          "A night skyline, a figure in red at the edge of frame"
-        ], { clips: true })
-      }),
-      film({
-        id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
-        role: "Additional Cinematography / Camera Operator",
-        description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
-        image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w"),
-        stillsLabel: "From the trailer",
-        stills: stills("dancing-with-the-devil", [
-          "Seated in a satin shirt by an arched window",
-          "Laughing mid-interview in a floral shirt",
-          "A couple on a navy sofa below a staircase",
-          "An interview with blue hair between two plants",
-          "An interview in red sunglasses and a sequined jacket",
-          "An interview in overalls in a bright room"
-        ], { clips: true })
-      }),
-      film({
-        id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
-        role: "Additional Cinematography / Camera Operator",
-        description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
-        image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E"),
-        stillsLabel: "From the video",
-        stills: stills("chasing-happiness", [
-          "Seated by tall windows over the city",
-          "An interview in a dark room, city lights behind",
-          "A close interview, chin on hand",
-          "Three brothers walking through steam by the harbor",
-          "Riding in the car, a hand at his mouth",
-          "Riding in a convertible at night",
-          "Three on a bench at night, streetlights behind",
-          "An interview by a neon-lit bar"
         ], { clips: true })
       }),
       film({
@@ -229,36 +198,63 @@
         ], { clips: true })
       }),
       film({
-        id: "the-green", title: "The Green", client: "", category: "Short film",
-        role: "Cinematographer",
-        description: "The official teaser for The Green.",
-        image: "assets/images/the-green.webp",
-        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null,
-        stillsLabel: "From the teaser",
-        stills: stills("the-green", [
-          "A golfer at the edge of the trees",
-          "A golfer lit against the night",
-          "A man in a floral shirt at a workbench",
-          "A man sitting in the dark by a truck",
-          "A man in a vest moves through a dark panelled room",
-          "A golfer, close, gritting his teeth",
-          "A hooded figure in a green-lit pump room"
+        id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
+        role: "Additional Cinematography",
+        description: "A Netflix documentary on Maria Bamford and the mental health journey behind her comedy.",
+        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k"),
+        stillsLabel: "From the trailer",
+        stills: stills("paralyzed-by-hope", [
+          "Two people sort a stack of books on the couch",
+          "A man in profile by a sunlit window",
+          "An interview in front of bookshelves, hands raised",
+          "An interview in a cap and a patterned jacket",
+          "At the conference podium, gesturing"
         ], { clips: true })
       }),
       film({
-        id: "paris-2024", title: "Paris 2024 Closing Ceremony", client: "LA28", category: "Live event",
-        role: "Aerial & Action Cinematographer / Technical Producer",
-        description: "The Olympic handover from Paris to Los Angeles, featuring Tom Cruise.",
-        image: "assets/images/paris-2024.webp", embed: yt("REVLVw3L5B4"), url: ytLink("REVLVw3L5B4"),
-        stillsLabel: "From the film",
-        stills: stills("paris-2024", [
-          "A motorcycle carrying the Olympic flag across the tarmac at night",
-          "The rider inside the plane",
-          "A skydiver falls through a clear sky",
-          "Landing in the hills, close",
-          "Running down a grassy hillside",
-          "The Olympic flag streams from a mountain bike"
+        id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
+        image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E"),
+        stillsLabel: "From the video",
+        stills: stills("chasing-happiness", [
+          "Seated by tall windows over the city",
+          "An interview in a dark room, city lights behind",
+          "A close interview, chin on hand",
+          "Three brothers walking through steam by the harbor",
+          "Riding in the car, a hand at his mouth",
+          "Riding in a convertible at night",
+          "Three on a bench at night, streetlights behind",
+          "An interview by a neon-lit bar"
         ], { clips: true })
+      }),
+      film({
+        id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
+        image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w"),
+        stillsLabel: "From the trailer",
+        stills: stills("dancing-with-the-devil", [
+          "Seated in a satin shirt by an arched window",
+          "Laughing mid-interview in a floral shirt",
+          "A couple on a navy sofa below a staircase",
+          "An interview with blue hair between two plants",
+          "An interview in red sunglasses and a sequined jacket",
+          "An interview in overalls in a bright room"
+        ], { clips: true })
+      }),
+      film({
+        id: "simply-complicated", title: "Simply Complicated", client: "YouTube Originals", category: "Documentary",
+        role: "Additional Cinematography / Camera Operator",
+        description: "Demi Lovato's 2017 YouTube Originals documentary.",
+        image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
+      }),
+      film({
+        id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
+        role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
+        description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
+        image: "assets/images/king-of-the-con.webp?v=20261208l",
+        links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
       }),
       film({
         id: "ariana-grande", title: "hate that i made you love me", client: "Ariana Grande", category: "Music video / BTS",
@@ -278,20 +274,145 @@
         ], { clips: true })
       }),
       film({
-        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
-        role: "Cinematographer",
-        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
-        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20"),
+        id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
+        role: "Additional Cinematography",
+        description: "Peacock's documentary series on survivors of abuse in Amish communities.",
+        image: "assets/images/sins-of-the-amish.webp?v=20261214b", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0"),
         stillsLabel: "From the trailer",
-        stills: stills("krishnas", [
-          "A man seen from behind, facing the trees",
-          "An old man, close",
-          "A man touches his forehead, prayer beads in hand",
-          "An interview by a fireplace",
-          "A young devotee",
-          "In a car at night",
-          "A woman interviewed at home",
-          "A woman interviewed, close"
+        stills: stills("sins-of-the-amish", [
+          "A shadow crossing a brick path",
+          "An interview, curly hair, soft window light",
+          "An interview, red hair, close",
+          "A judge in robes in his study",
+          "A silhouette by an open door",
+          "Two police officers walking a hallway",
+          "An interview at home, red hair, wide",
+          "Standing among autumn trees"
+        ], { clips: true })
+      }),
+      film({
+        id: "nfl-huddle-for-100", title: "NFL Huddle for 100", client: "NFL Network", category: "Documentary",
+        role: "Cinematographer",
+        description: "NFL legends, players and rookies give back across Nashville during the 2019 NFL Draft, from packing meals to visiting schools.",
+        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo"),
+        stillsLabel: "From the film",
+        stills: stills("nfl-huddle-for-100", [
+          "Face-painted fans at the Draft",
+          "A fan seen through a Titans helmet",
+          "Nashville at dusk, the bridge over the river",
+          "A man in profile, the Nashville skyline behind",
+          "Two men talking on the field in the empty stadium",
+          "Laughing together on the bus",
+          "A girl grinning in a classroom",
+          "Two girls smiling",
+          "A player points at the camera by the bus"
+        ], { clips: true })
+      }),
+      film({
+        id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
+        role: "Cinematographer",
+        description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
+        image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc"),
+        stillsLabel: "From the documentary",
+        stills: stills("the-big-empty", [
+          "The mining facility from above",
+          "Two silhouettes in a doorway, power lines beyond",
+          "A cart in a doorway, the plains beyond",
+          "An American flag against the clouds",
+          "A kid on a pony in the parade",
+          "A rider heading down Main Street",
+          "A man in a cowboy hat crossing an empty street",
+          "A man holding a rooster in the yard",
+          "A rider in a corral, the sun flaring",
+          "An orange house, people on the porch"
+        ], { clips: true })
+      }),
+      film({
+        id: "a-matter-of-time", title: "A Matter of Time", client: "BRKLY Media", category: "Documentary",
+        role: "Cinematographer",
+        description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
+        image: "assets/images/a-matter-of-time.webp?v=20261209p",
+        // The Vimeo cut is password protected and James chose to show the password (2026-12-09). It is not embedded:
+        // inside another site's page Vimeo's password check fails in Brave and Safari, which block the cookies it needs.
+        url: "https://vimeo.com/953188540", password: "AMOT2025",
+        links: [{ label: "Watch on Vimeo", url: "https://vimeo.com/953188540" }, { label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
+      }),
+      film({
+        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Commercial / Branded series",
+        role: "Cinematographer",
+        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
+        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
+        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
+        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
+      }),
+      film({
+        id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
+        role: "Cinematographer / Editor",
+        description: "A Fila Fusion spot directed by Tim Georgeson, shot on New York rooftops.",
+        image: "assets/images/fila-fusion.webp",
+        video: hosted("fila-fusion-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("fila-fusion", [
+          "Two silhouettes against a bright sky",
+          "Two people on a rooftop, seen from below",
+          "A Fila headband, a tower rising behind",
+          "Fists raised against the clouds",
+          "A woman in denim against corrugated metal",
+          "A woman seen from below against a wall in colored light",
+          "A night skyline, a figure in red at the edge of frame"
+        ], { clips: true })
+      }),
+      film({
+        id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
+        role: "Cinematographer",
+        description: "A spring campaign spot for U.S. Polo Assn.",
+        image: "assets/images/uspa-spring.webp",
+        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("uspa-spring", [
+          "A model in a blue shirt by a lifeguard tower",
+          "A model reaching into bare branches",
+          "A model in a yellow sweater under palm trees",
+          "A model in a navy cardigan by the trees",
+          "A model in a black polo, a lawn behind",
+          "A model in a pink shirt on a balcony"
+        ], { clips: true })
+      }),
+      film({
+        id: "bh-x-google", title: "B&H x Google", client: "Google", category: "Commercial",
+        role: "Cinematographer",
+        description: "A 30-second B&H spot for Google Home and the Google Assistant, with photographer Peter Hurley.",
+        image: "assets/images/bh-x-google-preview.webp?v=20261209x",
+        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the spot",
+        stills: stills("bh-x-google", [
+          "A man at a desk, mid-question",
+          "A portrait session in the studio",
+          "A Google Home on a desk",
+          "Peter Hurley shooting, close",
+          "Two people at an iMac with a Google Home",
+          "A man asleep at his desk"
+        ], { clips: true })
+      }),
+      film({
+        id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
+        role: "Cinematographer",
+        description: "CADE's official music video for Warning Sign, released by Spinnin' Records in 2018.",
+        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk"),
+        stillsLabel: "From the video",
+        stills: stills("cade-warning-sign", [
+          "A couple leans on a convertible beside a desert highway, dust rising",
+          "The convertible shrinks down an empty desert highway",
+          "From above, a man in an orange jacket drives the convertible",
+          "A hand on the steering wheel, the desert road ahead",
+          "He drives in an orange jacket, her sunglasses in the foreground",
+          "The couple lying on a bed in a sunlit motel room",
+          "Sunlight across the couple on the motel bed",
+          "A couple under the casino lights",
+          "A man on the phone in a green hallway, another facing him",
+          "A woman walks the motel walkway at night",
+          "The convertible at dusk, a man standing in it, mountains behind",
+          "A man's face in the rear-view mirror"
         ], { clips: true })
       }),
       film({
@@ -336,36 +457,65 @@
         ], { clips: true })
       }),
       film({
-        id: "uspa-spring", title: "Spring", client: "U.S. Polo Assn.", category: "Commercial",
+        id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
         role: "Cinematographer",
-        description: "A spring campaign spot for U.S. Polo Assn.",
-        image: "assets/images/uspa-spring.webp",
-        video: hosted("uspa-spring-1080p-v1.mp4"), embed: null, url: null,
-        stillsLabel: "From the film",
-        stills: stills("uspa-spring", [
-          "A model in a blue shirt by a lifeguard tower",
-          "A model reaching into bare branches",
-          "A model in a yellow sweater under palm trees",
-          "A model in a navy cardigan by the trees",
-          "A model in a black polo, a lawn behind",
-          "A model in a pink shirt on a balcony"
+        description: "Music video for The Code.",
+        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY"),
+        stillsLabel: "From the video",
+        stills: stills("the-code-moments", [
+          "A dancer reaching toward the floor",
+          "A dancer, close, face in shadow",
+          "Rings of light across a dancer",
+          "A dancer's silhouette in a flare of light",
+          "A dancer's silhouette in blue light",
+          "A dancer with arms out in a warm room",
+          "A dancer standing alone in a warm room"
         ], { clips: true })
       }),
       film({
-        id: "simply-complicated", title: "Simply Complicated", client: "YouTube Originals", category: "Documentary",
-        role: "Additional Cinematography / Camera Operator",
-        description: "Demi Lovato's 2017 YouTube Originals documentary.",
-        image: "assets/images/simply-complicated.webp", embed: yt("ZWTlL_w8cRA"), url: ytLink("ZWTlL_w8cRA")
+        id: "pike-county", title: "Pike County", client: "Pollywog Films", category: "Short film",
+        role: "Cinematographer",
+        description: "A narrative short based on a true story, set in Pike County, Kentucky, at the heart of the opioid epidemic.",
+        image: "assets/images/pike-county.webp?v=20261208l",
+        embed: vi("263682306"), url: "https://vimeo.com/263682306"
       }),
       film({
-        id: "a-matter-of-time", title: "A Matter of Time", client: "BRKLY Media", category: "Documentary",
+        id: "charlie-cheddars", title: "Charlie Cheddar's", client: "", category: "Short film",
         role: "Cinematographer",
-        description: "Burney is 94 and doesn't want to leave his condo. Sandy is 81 and feeling isolated. Aging is tough, and these two seniors in St. Louis have some hard decisions to make.",
-        image: "assets/images/a-matter-of-time.webp?v=20261209p",
-        // The Vimeo cut is password protected and James chose to show the password (2026-12-09). It is not embedded:
-        // inside another site's page Vimeo's password check fails in Brave and Safari, which block the cookies it needs.
-        url: "https://vimeo.com/953188540", password: "AMOT2025",
-        links: [{ label: "Watch on Vimeo", url: "https://vimeo.com/953188540" }, { label: "See it on IMDb", url: "https://www.imdb.com/title/tt35729617/" }]
+        description: "A narrative short directed by Charles Taylor Goubeaud.",
+        image: "assets/images/charlie-cheddars.webp",
+        video: hosted("charlie-cheddars-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the film",
+        stills: stills("charlie-cheddars", [
+          "A skater rolls past a blue checkered wall",
+          "Two men talk in the front seats of a car",
+          "A teal station wagon in the lot outside Charlie Cheddar's",
+          "The driver tells a story, one hand raised",
+          "Smoke drifts past the passenger in the car",
+          "The driver stares ahead, close",
+          "Through a gate to the loading dock behind the restaurant",
+          "Two men face each other by the gate",
+          "A rat mascot and a kid in a helmet watch a van drive away down the alley",
+          "A kid in a bike helmet and glasses",
+          "The kid in the helmet gives a small smile"
+        ], { clips: true })
+      }),
+      film({
+        id: "the-green", title: "The Green", client: "", category: "Short film",
+        role: "Cinematographer",
+        description: "The official teaser for The Green.",
+        image: "assets/images/the-green.webp",
+        video: hosted("the-green-1080p-v1.mp4"), embed: null, url: null,
+        stillsLabel: "From the teaser",
+        stills: stills("the-green", [
+          "A golfer at the edge of the trees",
+          "A golfer lit against the night",
+          "A man in a floral shirt at a workbench",
+          "A man sitting in the dark by a truck",
+          "A man in a vest moves through a dark panelled room",
+          "A golfer, close, gritting his teeth",
+          "A hooded figure in a green-lit pump room"
+        ], { clips: true })
       }),
       film({
         id: "ilan-rubin", title: "Studio 606", client: "Ilan Rubin", category: "Session film",
@@ -383,71 +533,6 @@
         ], { clips: true })
       }),
       film({
-        id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
-        role: "Additional Cinematography",
-        description: "Peacock's documentary series on survivors of abuse in Amish communities.",
-        image: "assets/images/sins-of-the-amish.webp?v=20261214b", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0"),
-        stillsLabel: "From the trailer",
-        stills: stills("sins-of-the-amish", [
-          "A shadow crossing a brick path",
-          "An interview, curly hair, soft window light",
-          "An interview, red hair, close",
-          "A judge in robes in his study",
-          "A silhouette by an open door",
-          "Two police officers walking a hallway",
-          "An interview at home, red hair, wide",
-          "Standing among autumn trees"
-        ], { clips: true })
-      }),
-      film({
-        id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
-        role: "Cinematographer",
-        description: "A documentary on Bitcoin mining in rural Texas, produced in cooperation with Galaxy Digital.",
-        image: "assets/images/the-big-empty.webp", embed: yt("pGUj6jV1UOc"), url: ytLink("pGUj6jV1UOc"),
-        stillsLabel: "From the documentary",
-        stills: stills("the-big-empty", [
-          "The mining facility from above",
-          "Two silhouettes in a doorway, power lines beyond",
-          "A cart in a doorway, the plains beyond",
-          "An American flag against the clouds",
-          "A kid on a pony in the parade",
-          "A rider heading down Main Street",
-          "A man in a cowboy hat crossing an empty street",
-          "A man holding a rooster in the yard",
-          "A rider in a corral, the sun flaring",
-          "An orange house, people on the porch"
-        ], { clips: true })
-      }),
-      film({
-        id: "the-code-moments", title: "Moments", client: "The Code", category: "Music video",
-        role: "Cinematographer",
-        description: "Music video for The Code.",
-        image: "assets/images/the-code-moments.webp", embed: yt("uudqRE1bdYY"), url: ytLink("uudqRE1bdYY"),
-        stillsLabel: "From the video",
-        stills: stills("the-code-moments", [
-          "A dancer reaching toward the floor",
-          "A dancer, close, face in shadow",
-          "Rings of light across a dancer",
-          "A dancer's silhouette in a flare of light",
-          "A dancer's silhouette in blue light",
-          "A dancer with arms out in a warm room",
-          "A dancer standing alone in a warm room"
-        ], { clips: true })
-      }),
-      film({
-        id: "with-interest", title: "With Interest", client: "", category: "Short film",
-        role: "Cinematographer",
-        description: "A comedy short written and directed by Aaron Dominguez, about a small-time mob debt collector who wants to do stand-up.",
-        image: "assets/images/with-interest.webp"
-      }),
-      film({
-        id: "king-of-the-con", title: "King of the Con", client: "discovery+", category: "Documentary",
-        role: "Cinematographer, Episode 2 / Camera Operator, Episodes 1 & 3",
-        description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
-        image: "assets/images/king-of-the-con.webp?v=20261208l",
-        links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
-      }),
-      film({
         id: "joey-waronker", title: "At Home with Joey Waronker", client: "Lauten Audio", category: "Session film",
         role: "Cinematographer",
         description: "Lauten Audio at home with Joey Waronker, drummer for Beck, Roger Waters and R.E.M., tracking drums in his Los Angeles home studio.",
@@ -463,46 +548,10 @@
         ], { clips: true })
       }),
       film({
-        id: "nfl-huddle-for-100", title: "NFL Huddle for 100", client: "NFL Network", category: "Documentary",
+        id: "with-interest", title: "With Interest", client: "", category: "Short film",
         role: "Cinematographer",
-        description: "NFL legends, players and rookies give back across Nashville during the 2019 NFL Draft, from packing meals to visiting schools.",
-        image: "assets/images/nfl-huddle-for-100-preview.webp?v=20261209h", embed: yt("41-82Ku2_vo"), url: ytLink("41-82Ku2_vo"),
-        stillsLabel: "From the film",
-        stills: stills("nfl-huddle-for-100", [
-          "Face-painted fans at the Draft",
-          "A fan seen through a Titans helmet",
-          "Nashville at dusk, the bridge over the river",
-          "A man in profile, the Nashville skyline behind",
-          "Two men talking on the field in the empty stadium",
-          "Laughing together on the bus",
-          "A girl grinning in a classroom",
-          "Two girls smiling",
-          "A player points at the camera by the bus"
-        ], { clips: true })
-      }),
-      film({
-        id: "behr-to-diy-for", title: "Behr To DIY For", client: "The Home Depot", category: "Commercial / Branded series",
-        role: "Cinematographer",
-        description: "BEHR's To DIY For, the first social-media-led DIY competition show: top TikTok DIY creators compete for the title of BEHR's Ultimate DIYer, with weekly winners chosen by fan votes.",
-        details: [["Award", "Shorty Awards, Bronze Honor in Branded Series"]],
-        image: "assets/images/behr-to-diy-for.webp?v=20261209h",
-        links: [{ label: "Watch on TikTok", url: "https://www.tiktok.com/@behr/video/7395240867407170858" }]
-      }),
-      film({
-        id: "bh-x-google", title: "B&H x Google", client: "Google", category: "Commercial",
-        role: "Cinematographer",
-        description: "A 30-second B&H spot for Google Home and the Google Assistant, with photographer Peter Hurley.",
-        image: "assets/images/bh-x-google-preview.webp?v=20261209x",
-        video: hosted("bh-x-google-1080p-v1.mp4"), embed: null, url: null,
-        stillsLabel: "From the spot",
-        stills: stills("bh-x-google", [
-          "A man at a desk, mid-question",
-          "A portrait session in the studio",
-          "A Google Home on a desk",
-          "Peter Hurley shooting, close",
-          "Two people at an iMac with a Google Home",
-          "A man asleep at his desk"
-        ], { clips: true })
+        description: "A comedy short written and directed by Aaron Dominguez, about a small-time mob debt collector who wants to do stand-up.",
+        image: "assets/images/with-interest.webp"
       }),
       film({
         id: "esc", title: "ESC", client: "", category: "Short film",
@@ -512,61 +561,12 @@
         links: [{ label: "See it on IMDb", url: "https://www.imdb.com/title/tt29844510/" }]
       }),
       film({
-        id: "nick-jonas-last-year-was-complicated", title: "Last Year Was Complicated", client: "Nick Jonas", category: "Documentary",
-        role: "Additional Cinematography / Camera Operator",
-        description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
-        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw"),
-        stillsLabel: "From the episode",
-        stills: stills("nick-jonas-last-year-was-complicated", [
-          "A paintball field from above, smoke drifting",
-          "A paintball player running past a bunker",
-          "An interview in a barn",
-          "Hands clasped in a dark room",
-          "Hands together over a tour shirt",
-          "Backstage with an in-ear monitor",
-          "Backstage, a man in a cap with his arm around a friend",
-          "The driver in sunglasses, close",
-          "A mountain from the road",
-          "A steam train at the tracks",
-          "In sunglasses by the railroad tracks",
-          "Orange sunglasses against a desert hill",
-          "Looking down the hillside in orange sunglasses",
-          "A silhouette against a wall of flames",
-          "Arms out in a golden field",
-          "At the mic, an empty stadium beyond",
-          "Grinning by an orange wall",
-          "Behind the drummer, the stage beyond",
-          "Smiling on the lake shore"
-        ], { clips: true })
-      }),
-      film({
         id: "prps-autumn", title: "PRPS Autumn", client: "PRPS", category: "Commercial",
         role: "Cinematographer / Editor",
         description: "PRPS's autumn campaign film, shot around New York, with creative direction by Tim Georgeson.",
         image: "assets/images/prps-autumn-preview.webp?v=20261209w",
         embed: vi("287895355"), url: "https://vimeo.com/287895355"
       }),
-      film({
-        id: "cade-warning-sign", title: "CADE: Warning Sign", client: "Spinnin' Records", category: "Music video",
-        role: "Cinematographer",
-        description: "CADE's official music video for Warning Sign, released by Spinnin' Records in 2018.",
-        image: "assets/images/cade-warning-sign-preview.webp?v=20261209x", embed: yt("2r6-kOCPdwk"), url: ytLink("2r6-kOCPdwk"),
-        stillsLabel: "From the video",
-        stills: stills("cade-warning-sign", [
-          "A couple leans on a convertible beside a desert highway, dust rising",
-          "The convertible shrinks down an empty desert highway",
-          "From above, a man in an orange jacket drives the convertible",
-          "A hand on the steering wheel, the desert road ahead",
-          "He drives in an orange jacket, her sunglasses in the foreground",
-          "The couple lying on a bed in a sunlit motel room",
-          "Sunlight across the couple on the motel bed",
-          "A couple under the casino lights",
-          "A man on the phone in a green hallway, another facing him",
-          "A woman walks the motel walkway at night",
-          "The convertible at dusk, a man standing in it, mountains behind",
-          "A man's face in the rear-view mirror"
-        ], { clips: true })
-      })
     ],
 
     campaigns: [
