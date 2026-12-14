@@ -17,7 +17,7 @@
   const film = (data) => ({ role: "Cinematography", preview: null, ...data });
   const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
   const project = (data) => ({ role: "Design & development", details: [], stack: [], links: [], url: null, ...data });
-  // Photography, in James's order: assets/photos/NN.webp (2048 on the long side, WebP quality 82) full size and
+  // Photography, in James's order, in assets/photos/: NN.webp (2048 on the long side, WebP quality 82) full size and
   // NN-t.webp (960 on the long side, quality 76) in the grid. Each entry is [width, height, alt] of the full-size file.
   // See "Photography" in README.md.
   const photos = (list) => list.map(([w, h, alt], i) => {
