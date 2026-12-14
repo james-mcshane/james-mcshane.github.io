@@ -114,6 +114,7 @@
   function categories() {
     if (discipline === 'films') return ['All', 'Music video', 'Documentary', 'Commercial', 'Short film', 'Live & session'];
     if (discipline === 'campaigns') return ['All', 'Campaign', 'Music & live', 'Spatial'];
+    if (discipline === 'photos') return [];
     return ['All', 'Apps', 'Tools & platforms'];
   }
   function matches(item) {
@@ -147,8 +148,10 @@
     stopPreview();
     previewCleanup.forEach(cleanup => cleanup());
     previewCleanup = [];
-    const items = data[discipline].filter(matches);
     grid.replaceChildren();
+    $('#work').classList.toggle('is-photos', discipline === 'photos');
+    if (discipline === 'photos') { renderPhotos(); return; }
+    const items = data[discipline].filter(matches);
     grid.classList.toggle('is-index', layout === 'index');
     $('#work-count').textContent = `${String(items.length).padStart(2, '0')} ${items.length === 1 ? 'project' : 'projects'}`;
     items.forEach((item, index) => {
@@ -196,6 +199,29 @@
     });
     if (!items.length) grid.append(node('p', '', 'No projects in this selection. Choose All to see the work.'));
   }
+  // Photographs sit in justified rows at their own proportions, with no filters or index view.
+  // A click or tap opens one full size in the still viewer, which steps through all of them.
+  function renderPhotos() {
+    grid.classList.remove('is-index');
+    const count = data.photos.length;
+    $('#work-count').textContent = `${String(count).padStart(2, '0')} photographs`;
+    data.photos.forEach((photo, index) => {
+      const button = node('button', 'photo-tile');
+      button.type = 'button';
+      button.style.setProperty('--a', (photo.w / photo.h).toFixed(4));
+      button.setAttribute('aria-label', `Open photograph ${index + 1} of ${count}: ${photo.alt}`);
+      const image = node('img');
+      image.src = photo.thumb;
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.width = photo.w;
+      image.height = photo.h;
+      button.append(image);
+      button.addEventListener('click', () => openStill(data.photos, index));
+      grid.append(button);
+    });
+  }
   function setDiscipline(next, updateURL = true) {
     if (!data[next]) return;
     discipline = next;
@@ -208,7 +234,7 @@
     $('#work-panel').setAttribute('aria-labelledby', `tab-${next}`);
     renderFilters();
     renderWork();
-    if (updateURL) history.replaceState(null, '', `#${next === 'films' ? 'work' : next}`);
+    if (updateURL) history.replaceState(null, '', `#${{films: 'work', photos: 'photography'}[next] || next}`);
   }
   // Only a click or tap starts playback with sound. Deep links and Back/Forward open the film paused.
   function openProject(item, opener, updateURL = true, autoplay = updateURL) {
@@ -617,6 +643,7 @@
     viewerStills = stills;
     showStill(index);
     pauseStrip();
+    document.body.classList.add('dialog-open');
     viewer.showModal();
   }
   viewer.querySelectorAll('.still-step').forEach(button => button.addEventListener('click', () => showStill(viewerIndex + Number(button.dataset.step))));
@@ -652,9 +679,11 @@
     viewerImage.removeAttribute('src');
     silence(viewerVideo);
     if (dialog.open) resumeStrip();
-    // Hand focus back to the thumbnail of the still that was showing, scrolled into view in the strip.
-    const thumb = $('#stills-strip').children[viewerIndex];
-    if (thumb && dialog.open) {
+    else document.body.classList.remove('dialog-open');
+    // Hand focus back to the thumbnail of the still that was showing, scrolled into view in the strip,
+    // or to the photograph's tile in the grid.
+    const thumb = dialog.open ? $('#stills-strip').children[viewerIndex] : viewerStills === data.photos ? grid.children[viewerIndex] : null;
+    if (thumb) {
       thumb.focus({preventScroll: true});
       thumb.scrollIntoView({block: 'nearest', inline: 'nearest'});
     }
@@ -729,6 +758,8 @@
       if (item) openProject(item, null, false);
     } else if (hash === '#campaigns' || hash === '#projects') {
       setDiscipline(hash.slice(1), false);
+    } else if (hash === '#photography') {
+      setDiscipline('photos', false);
     } else if (hash === '#work') setDiscipline('films', false);
   }
   window.addEventListener('popstate', restoreURL);
