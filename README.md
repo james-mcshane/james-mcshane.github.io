@@ -10,7 +10,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 32 films, 11 campaigns, and 11 software projects.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 32 films, 11 campaigns, and 8 software projects. Warden, SquadSync and Locked were taken off the page on 2026-12-14; their entries are in the git history (commit fedd3bf) and Warden's and SquadSync's images stay in `assets/images/`.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information. The header links to James's Instagram, [@jamemcshane](https://www.instagram.com/jamemcshane/), in a new tab: the glyph and handle from 768 pixels wide, the glyph alone from 481 to 767. At 480 and under the header has no room for it, so it leaves the header and the same link sits beside View work under the introduction, its underline level with View work's.

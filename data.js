@@ -676,14 +676,6 @@
         stack: ["TypeScript", "Cloudflare Workers", "Shopify", "WebMCP"]
       }),
       project({
-        id: "warden", title: "Warden", category: "Agent governance", status: "In development",
-        description: "A control plane for agents working with cloud infrastructure. Policy, spending limits, human approvals, and audit evidence sit between a request and an action.",
-        image: "assets/images/warden.webp", url: "https://github.com/Somnora/Warden",
-        links: [{ label: "GitHub", url: "https://github.com/Somnora/Warden" }],
-        details: ["Policy checks before provider execution", "Durable human approval workflows", "Bounded missions and teardown deadlines", "Verifiable audit records"],
-        stack: ["Python", "Google ADK", "FastAPI", "Firestore"]
-      }),
-      project({
         id: "callsheet-companion", title: "Callsheet Companion", category: "Tools for film crew", status: "App Store",
         description: "Built around the real rhythm of freelance crew life. Shoot days become invoices, overtime gets calculated, and the paperwork stays with the job.",
         image: "assets/images/callsheet.webp", url: "https://somnora.app/callsheet-companion/",
@@ -708,14 +700,6 @@
         stack: ["SwiftUI", "WidgetKit", "Local JSON"]
       }),
       project({
-        id: "squadsync", title: "SquadSync", category: "Gaming together", status: "In development",
-        description: "Turn a group-chat maybe into a session. Plans, ready checks, expiring invites, and a one-tap rematch keep the group moving.",
-        image: "assets/images/squadsync.webp", url: "https://somnora.app/SquadSync/",
-        links: [{ label: "Product page", url: "https://somnora.app/SquadSync/" }],
-        details: ["Sessions, squads, and expiring invites", "Ready checks and presence", "Run It Back rematches"],
-        stack: ["SwiftUI", "FastAPI", "PostgreSQL", "Redis"]
-      }),
-      project({
         id: "homeplate", title: "HomePlate", category: "Friend availability", status: "In development",
         description: "A small signal to your friends: available, maybe, or busy. Add a little context, let it expire, and leave the permanent feed behind.",
         image: "assets/images/homeplate.webp",
@@ -729,13 +713,6 @@
         links: [{ label: "GitHub", url: "https://github.com/Somnora/Cosmo-Trader" }],
         details: ["Market data and portfolio tracking", "Deterministic moon phases and transit windows", "Entertainment-only framing; no trade execution"],
         stack: ["SwiftUI", "WidgetKit", "FastAPI", "Firebase"]
-      }),
-      project({
-        id: "locked", title: "Locked", category: "Virtual camera", status: "In development",
-        description: "A camera that feels operated, even when it never moves. Subject tracking, patient reframing, and deliberate camera moves turn a static webcam into a local virtual camera.",
-        image: null,
-        details: ["Local Windows camera pipeline", "Subject lock and motion smoothing", "Hotkey, voice, and audio triggers", "OBS Virtual Camera output"],
-        stack: ["Python", "MediaPipe", "OBS"]
       })
     ]
   };
