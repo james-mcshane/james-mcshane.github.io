@@ -121,3 +121,6 @@ dialog.vr-fill{overflow:hidden}
 .still-count{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.14em;color:#a8aa9c;font-variant-numeric:tabular-nums;pointer-events:none}
 @media(max-width:700px){.dialog-stills>.eyebrow{padding:12px 16px 10px}.stills-strip{padding-inline:16px;scroll-padding-inline:16px}.still-thumb{width:142px}.still-figure{inset:58px 0 64px}.still-step{top:auto;bottom:6px;transform:none;height:52px}.still-step[data-step="-1"]{left:calc(50% - 116px)}.still-step[data-step="1"]{right:calc(50% - 116px)}.still-count{bottom:25px}}
 @media(prefers-reduced-motion:reduce){.still-thumb>img,.still-thumb>video{transition:none}.still-thumb:hover>img{transform:none}}
+.social-nav{display:flex;align-items:center;gap:8px}.icon-instagram{stroke-width:1.4}.icon-instagram path{stroke-width:2.2}.social-nav .icon-instagram{font-size:15px}.hero-social{display:none}
+@media(max-width:767px){.social-handle{display:none}.social-nav .icon-instagram{font-size:18px}}
+@media(max-width:480px){.site-header .social-nav{display:none}.hero-link,.hero-social{vertical-align:bottom}.hero-social{display:inline-flex;gap:7px;margin:20px 0 0 22px;font-size:11px;padding-bottom:5px}.hero-social .icon-instagram{font-size:14px}.hero-social:hover{color:var(--accent);border-color:var(--accent)}}
