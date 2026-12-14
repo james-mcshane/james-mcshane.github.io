@@ -104,7 +104,15 @@
         id: "paralyzed-by-hope", title: "Paralyzed by Hope: The Maria Bamford Story", client: "Netflix", category: "Documentary",
         role: "Additional Cinematography",
         description: "A Netflix documentary on Maria Bamford and the mental health journey behind her comedy.",
-        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k")
+        image: "assets/images/paralyzed-by-hope.webp", embed: yt("36ZEt48kU7k"), url: ytLink("36ZEt48kU7k"),
+        stillsLabel: "From the trailer",
+        stills: stills("paralyzed-by-hope", [
+          "Two people sort a stack of books on the couch",
+          "A man in profile by a sunlit window",
+          "An interview in front of bookshelves, hands raised",
+          "An interview in a cap and a patterned jacket",
+          "At the conference podium, gesturing"
+        ], { clips: true })
       }),
       film({
         id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
@@ -173,13 +181,33 @@
         id: "dancing-with-the-devil", title: "Dancing with the Devil", client: "YouTube Originals", category: "Documentary",
         role: "Additional Cinematography / Camera Operator",
         description: "Demi Lovato's YouTube Originals docuseries about her 2018 overdose and recovery.",
-        image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w")
+        image: "assets/images/dancing-with-the-devil.webp", embed: yt("jTiiD8L811w"), url: ytLink("jTiiD8L811w"),
+        stillsLabel: "From the trailer",
+        stills: stills("dancing-with-the-devil", [
+          "Seated in a satin shirt by an arched window",
+          "Laughing mid-interview in a floral shirt",
+          "A couple on a navy sofa below a staircase",
+          "An interview with blue hair between two plants",
+          "An interview in red sunglasses and a sequined jacket",
+          "An interview in overalls in a bright room"
+        ], { clips: true })
       }),
       film({
         id: "chasing-happiness", title: "Chasing Happiness", client: "Amazon Prime Video", category: "Documentary",
         role: "Additional Cinematography / Camera Operator",
         description: "The Jonas Brothers' Prime Video documentary on their breakup and reunion.",
-        image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E")
+        image: "assets/images/chasing-happiness.webp", embed: yt("BSToRSpV94E"), url: ytLink("BSToRSpV94E"),
+        stillsLabel: "From the video",
+        stills: stills("chasing-happiness", [
+          "Seated by tall windows over the city",
+          "An interview in a dark room, city lights behind",
+          "A close interview, chin on hand",
+          "Three brothers walking through steam by the harbor",
+          "Riding in the car, a hand at his mouth",
+          "Riding in a convertible at night",
+          "Three on a bench at night, streetlights behind",
+          "An interview by a neon-lit bar"
+        ], { clips: true })
       }),
       film({
         id: "pj-morton", title: "Bring It On Home to Me", client: "PJ Morton", category: "Music video",
@@ -358,7 +386,18 @@
         id: "sins-of-the-amish", title: "Sins of the Amish", client: "Peacock", category: "Documentary",
         role: "Additional Cinematography",
         description: "Peacock's documentary series on survivors of abuse in Amish communities.",
-        image: "assets/images/sins-of-the-amish.webp?v=20261208l", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0")
+        image: "assets/images/sins-of-the-amish.webp?v=20261214b", embed: yt("CQVglFZ-HZ0"), url: ytLink("CQVglFZ-HZ0"),
+        stillsLabel: "From the trailer",
+        stills: stills("sins-of-the-amish", [
+          "A shadow crossing a brick path",
+          "An interview, curly hair, soft window light",
+          "An interview, red hair, close",
+          "A judge in robes in his study",
+          "A silhouette by an open door",
+          "Two police officers walking a hallway",
+          "An interview at home, red hair, wide",
+          "Standing among autumn trees"
+        ], { clips: true })
       }),
       film({
         id: "the-big-empty", title: "The Big Empty", client: "", category: "Documentary",
@@ -476,7 +515,29 @@
         id: "nick-jonas-last-year-was-complicated", title: "Last Year Was Complicated", client: "Nick Jonas", category: "Documentary",
         role: "Additional Cinematography / Camera Operator",
         description: "Episode seven of Nick Jonas's 2016 docuseries for his album Last Year Was Complicated.",
-        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw")
+        image: "assets/images/nick-jonas-last-year-was-complicated-preview.webp?v=20261209u", embed: yt("4I5DWl_zqBw"), url: ytLink("4I5DWl_zqBw"),
+        stillsLabel: "From the episode",
+        stills: stills("nick-jonas-last-year-was-complicated", [
+          "A paintball field from above, smoke drifting",
+          "A paintball player running past a bunker",
+          "An interview in a barn",
+          "Hands clasped in a dark room",
+          "Hands together over a tour shirt",
+          "Backstage with an in-ear monitor",
+          "Backstage, a man in a cap with his arm around a friend",
+          "The driver in sunglasses, close",
+          "A mountain from the road",
+          "A steam train at the tracks",
+          "In sunglasses by the railroad tracks",
+          "Orange sunglasses against a desert hill",
+          "Looking down the hillside in orange sunglasses",
+          "A silhouette against a wall of flames",
+          "Arms out in a golden field",
+          "At the mic, an empty stadium beyond",
+          "Grinning by an orange wall",
+          "Behind the drummer, the stage beyond",
+          "Smiling on the lake shore"
+        ], { clips: true })
       }),
       film({
         id: "prps-autumn", title: "PRPS Autumn", client: "PRPS", category: "Commercial",
