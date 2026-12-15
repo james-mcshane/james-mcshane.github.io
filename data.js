@@ -20,9 +20,11 @@
   // Photography, in James's order, in assets/photos/: NN.webp (2048 on the long side, WebP quality 82) full size and
   // NN-t.webp (960 on the long side, quality 76) in the grid. Each entry is [width, height, alt] of the full-size file.
   // See "Photography" in README.md.
+  // Bump when the files are renumbered (reordered or trimmed).
+  const PHOTOS_VERSION = "20261215";
   const photos = (list) => list.map(([w, h, alt], i) => {
     const base = `assets/photos/${String(i + 1).padStart(2, "0")}`;
-    return { thumb: `${base}-t.webp`, full: `${base}.webp`, w, h, alt };
+    return { thumb: `${base}-t.webp?v=${PHOTOS_VERSION}`, full: `${base}.webp?v=${PHOTOS_VERSION}`, w, h, alt };
   });
 
   window.PORTFOLIO = {
@@ -724,31 +726,29 @@
     ],
 
     photos: photos([
-      [2048, 1854, "A singer on stage under bright lights, in black and white"],
-      [2048, 1380, "Tall canal houses above a yellow houseboat at dusk"],
-      [2048, 1418, "Three men in white outfits pose on a rocky point above the ocean"],
-      [2048, 1365, "A woman in a black lace top stands backstage, one hand in her hair"],
-      [2048, 1366, "A woman tips her head back as smoke drifts above her in a dark room"],
+      [2048, 1367, "A boy stands beside a lamb and a goat in a field, in black and white"],
+      [2048, 1367, "An older man in a white jacket stands outside a wooden house, in black and white"],
+      [2048, 1367, "A group of boys gathers beside a wooden house, in black and white"],
       [2048, 1366, "A woman with long blond hair poses with her hands behind her head"],
-      [2048, 1428, "A performer in red stage light sings to the crowd"],
-      [2048, 1366, "A singer in silhouette against white stage lights, in black and white"],
+      [2048, 1366, "A woman tips her head back as smoke drifts above her in a dark room"],
+      [2048, 1365, "A woman in a black lace top stands backstage, one hand in her hair"],
+      [2048, 1854, "A singer on stage under bright lights, in black and white"],
       [2048, 1805, "A man in a leopard-print coat stands by a graffiti-covered box on a street corner"],
+      [2048, 1366, "A singer in silhouette against white stage lights, in black and white"],
       [2048, 1366, "A guitarist plays on an empty stage before a show, in black and white"],
-      [2048, 1366, "Desert sand rushes past the side of a moving car"],
       [2048, 1366, "A man in a checked head scarf looks into the distance, in black and white"],
-      [1367, 2048, "A man in a striped shirt sits on a park bench, one hand on his chest"],
+      [2048, 1366, "Desert sand rushes past the side of a moving car"],
+      [2048, 1536, "Two young boys play against a whitewashed wall, in black and white"],
+      [2048, 1365, "A man in a long black coat stands outside an ornate shopfront at dusk"],
+      [2048, 1365, "Teenage boys lean on a fence in hard sunlight, in black and white"],
       [2048, 1892, "Runners cross a steel footbridge toward a low sun"],
       [2048, 1366, "A man in a cap and dark coat stands by a red doorway as snow falls"],
       [2048, 1367, "Boys play behind a chain-link fence, in black and white"],
-      [2048, 1365, "Teenage boys lean on a fence in hard sunlight, in black and white"],
-      [2048, 1536, "Two young boys play against a whitewashed wall, in black and white"],
       [2048, 1367, "A motorcyclist rides down a city street, in black and white"],
       [2048, 1367, "A girl in a pink coat glances back on a shadowed street corner"],
-      [2048, 1365, "A man in a long black coat stands outside an ornate shopfront at dusk"],
       [2048, 1365, "Crowds walk a narrow street lined with neon signs at night"],
       [2048, 1365, "A man looks up beneath rows of glowing paper lanterns"],
       [2048, 1365, "A man walks a quiet lane of lit restaurant signs at night"],
-      [2048, 1366, "Men in suits wait at a crossing in hazy evening sun"],
       [2048, 1366, "A man in a dark suit stands among parked bicycles below tall buildings, in black and white"],
       [2048, 1366, "People look up at a busy crossing, in black and white"],
       [2048, 1366, "Schoolboys in uniform blur past on a busy street, in black and white"],
@@ -756,24 +756,18 @@
       [2048, 1365, "A wooden deer statue looks up through dark trees against a blue sky"],
       [2048, 1365, "A child runs across a plaza under strings of red flags"],
       [2048, 1678, "A shadow falls across a red camera-store sign in Japanese"],
-      [2048, 1366, "A woman rests her chin on her hand on a crowded train, in black and white"],
       [2048, 1365, "A woman's silhouette behind a rain-spotted pane of glass"],
       [2048, 1365, "People wait beneath the overhang of a modern building"],
       [2048, 1366, "A covered market aisle lined with stalls under a glass roof"],
       [2048, 1366, "Low market sheds beneath a construction crane"],
-      [2048, 1365, "A man looks out over a city through a tall window"],
-      [2048, 1365, "A red taxi passes a lit billboard at dusk"],
       [1365, 2048, "A woman walks along a narrow city street at dusk"],
       [2048, 1365, "A woman stands before a wall of torn red posters under a fluorescent light"],
       [2048, 1365, "Birds circle over apartment blocks under a grey sky"],
       [2048, 1366, "A vendor sits beneath strings of dried chillies at a spice stall"],
       [2048, 1365, "Two women in wide hats walk an alley toward a bright sun"],
       [2048, 1367, "A ranger in a wide-brimmed hat stands among trees, in black and white"],
-      [2048, 1367, "A boy stands beside a lamb and a goat in a field, in black and white"],
-      [2048, 1367, "An older man in a white jacket stands outside a wooden house, in black and white"],
       [2048, 1536, "A small child stands in a dirt field, in black and white"],
       [2048, 1367, "A line of people crosses farmland behind an armed ranger, in black and white"],
-      [2048, 1367, "A group of boys gathers beside a wooden house, in black and white"],
       [2048, 1367, "A ranger in a green uniform and beret stands in a village"],
       [2048, 1367, "A ranger with a rifle and a backpack walks across a hillside, in black and white"],
       [2048, 1367, "A man sits on rocks in deep forest shade, in black and white"],
@@ -787,9 +781,9 @@
       [1536, 2048, "Men sit in a narrow passage as a black cat crosses"],
       [1536, 2048, "A donkey stands by a wall in front of apartment buildings, in black and white"],
       [1536, 2048, "A man rides a motorcycle cart past a doorway"],
+      [2048, 1536, "Two lions rest in long grass, in black and white"],
       [1366, 2048, "A lone animal grazes on golden grass below a pointed hill"],
       [1536, 2048, "A lion walks through tall grass below rounded hills, in black and white"],
-      [2048, 1536, "Two lions rest in long grass, in black and white"],
       [1536, 2048, "A lion lies in golden grass"],
       [2048, 1366, "A young woman in a white top looks into the camera from a doorway"],
       [2048, 1536, "A figure stands on the sand before the pyramids of Giza"],

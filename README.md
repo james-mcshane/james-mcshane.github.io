@@ -10,7 +10,7 @@ There is no build step or package installation. GitHub Pages serves the reposito
 
 ## Edit the work
 
-- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 32 films, 70 photographs, 11 campaigns, and 8 software projects. Warden, SquadSync and Locked were taken off the page on 2026-12-14; their entries are in the git history (commit fedd3bf) and Warden's and SquadSync's images stay in `assets/images/`.
+- `data.js`: sourced credits, titles, descriptions, images, links, and development statuses for the reel, 32 films, 62 photographs, 11 campaigns, and 8 software projects. Warden, SquadSync and Locked were taken off the page on 2026-12-14; their entries are in the git history (commit fedd3bf) and Warden's and SquadSync's images stay in `assets/images/`.
 - `media.js`: verified local motion preview mappings. Entries without a preview retain their original still.
 - A film entry in `data.js` may carry `video`, the URL of a self-hosted MP4. It then plays in a native player inside the project dialog instead of a YouTube or Vimeo embed. See Self-hosted video below.
 - `index.html`: page structure, introduction, biography, and contact information. The header links to James's Instagram, [@jamemcshane](https://www.instagram.com/jamemcshane/), in a new tab: the glyph and handle from 768 pixels wide, the glyph alone from 481 to 767. At 480 and under the header has no room for it, so it leaves the header and the same link sits beside View work under the introduction, its underline level with View work's.
@@ -68,11 +68,11 @@ On 2026-12-14 five films James is credited on for additional cinematography got 
 
 ## Photography
 
-The Photography tab (second of four, `#photography`) shows 70 photographs James chose on 2026-12-14 from the 130 in `~/Desktop/Website Images`, in his order. They sit in justified rows at their own proportions, three 3:2 frames to a row on a desktop and two on a tablet or phone, with no filters or index view; a click or tap opens the still viewer, which steps through all 70. On phones the four tabs sit two by two.
+The Photography tab (second of four, `#photography`) shows 62 photographs from the 130 in `~/Desktop/Website Images`, in James's order. He chose 70 on 2026-12-14 and on 2026-12-15 trimmed them to 62 and reordered them, after seeing a preview; the eight he took out (source files `who let the dogs out-2.jpg`, `beach-9.jpg`, `Guadalajara-11.jpg`, `DSC00909_print.jpg`, `DSC07055-2.jpg`, `P1004125.jpg`, `P1017680.jpg` and `P1017122.jpg`) are in the git history at 19093b9. With 62 the last row ends close to full at every width, which 61 did not. They sit in justified rows at their own proportions, three 3:2 frames to a row on a desktop and two on a tablet or phone, with no filters or index view; a click or tap opens the still viewer, which steps through all 62. On phones the four tabs sit two by two.
 
-Files live in `assets/photos/`: `NN.webp` at 2048 pixels on the long side (WebP quality 82) for the viewer and `NN-t.webp` at 960 (quality 76) for the grid, numbered in his order. They were converted to sRGB (all 130 sources already were) and carry no camera metadata or location; none of the sources had GPS. `data.js` lists each as width, height and alt text; to reorder, move the files and their entries together.
+Files live in `assets/photos/`: `NN.webp` at 2048 pixels on the long side (WebP quality 82) for the viewer and `NN-t.webp` at 960 (quality 76) for the grid, numbered in his order. The addresses in `data.js` carry `?v=` plus `PHOTOS_VERSION`, which is bumped whenever the files are renumbered so browsers do not show a cached picture under its new number. They were converted to sRGB (all 130 sources already were) and carry no camera metadata or location; none of the sources had GPS. `data.js` lists each as width, height and alt text; to reorder, move the files and their entries together and bump `PHOTOS_VERSION`.
 
-In their metadata, the source files of eight of the 70 (numbers 5 to 12, from autumn 2016) name Riche Effinger (@thericheproject) as artist and copyright holder, and three (17, 18 and 21, from January 2019) name Lorenz Huber. James confirmed on 2026-12-14 that all 70 are his own photographs; the names come from cameras he borrowed (17, 18 and 21 were shot on Lorenz Huber's camera).
+In their metadata, the source files of seven of the 62 (numbers 4, 5 and 8 to 12, from autumn 2016) name Riche Effinger (@thericheproject) as artist and copyright holder, and three (13, 14 and 15, from January 2019) name Lorenz Huber. James confirmed on 2026-12-14 that all of them are his own photographs; the names come from cameras he borrowed (13, 14 and 15 were shot on Lorenz Huber's camera).
 
 ## Analytics
 
