@@ -659,7 +659,7 @@
 
     projects: [
       project({
-        id: "somnora", title: "Somnora", category: "Personal AI companion", role: "Founder, design & development", status: "App Store",
+        id: "somnora", title: "Somnora", category: "Personal AI companion", role: "Founder, design & development", status: "Coming back soon",
         description: "A companion for nights and the days they shape. Dreams, mood, sleep, and reflection come together in an ongoing conversation with Nora.",
         image: "assets/images/somnora.webp", url: "https://somnora.app/",
         links: [{ label: "Visit Somnora", url: "https://somnora.app/" }],
@@ -683,7 +683,7 @@
         stack: ["TypeScript", "Cloudflare Workers", "Shopify", "WebMCP"]
       }),
       project({
-        id: "callsheet-companion", title: "Callsheet Companion", category: "Tools for film crew", status: "App Store",
+        id: "callsheet-companion", title: "Callsheet Companion", category: "Tools for film crew", status: "Coming back soon",
         description: "Built around the real rhythm of freelance crew life. Shoot days become invoices, overtime gets calculated, and the paperwork stays with the job.",
         image: "assets/images/callsheet.webp", url: "https://somnora.app/callsheet-companion/",
         links: [{ label: "Product page", url: "https://somnora.app/callsheet-companion/" }],
@@ -699,7 +699,7 @@
         stack: ["WebXR", "Three.js", "TypeScript"]
       }),
       project({
-        id: "today-in-time", title: "Today In Time", category: "Daily almanac", status: "App Store",
+        id: "today-in-time", title: "Today In Time", category: "Daily almanac", status: "Coming back soon",
         description: "A handful of sourced stories from this date in history. A small daily reading ritual with room for curiosity, a different tone, and a second look.",
         image: "assets/images/today.webp", url: "https://github.com/Somnora/Today",
         links: [{ label: "GitHub", url: "https://github.com/Somnora/Today" }],
