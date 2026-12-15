@@ -701,8 +701,8 @@
       project({
         id: "today-in-time", title: "Today In Time", category: "Daily almanac", status: "App Store",
         description: "A handful of sourced stories from this date in history. A small daily reading ritual with room for curiosity, a different tone, and a second look.",
-        image: "assets/images/today.webp", url: "https://somnora.app/portfolio/projects/today-in-time/",
-        links: [{ label: "Product page", url: "https://somnora.app/portfolio/projects/today-in-time/" }, { label: "GitHub", url: "https://github.com/Somnora/Today" }],
+        image: "assets/images/today.webp", url: "https://github.com/Somnora/Today",
+        links: [{ label: "GitHub", url: "https://github.com/Somnora/Today" }],
         details: ["Sourced editorial records", "Offline reading and saved stories", "Quizzes and a daily widget"],
         stack: ["SwiftUI", "WidgetKit", "Local JSON"]
       }),
