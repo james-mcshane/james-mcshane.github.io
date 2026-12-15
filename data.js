@@ -591,14 +591,14 @@
         id: "swarovski-ariana", title: "Ariana Grande Capsule Collection", client: "Swarovski", category: "Fashion campaign",
         role: "Art Direction",
         description: "Jewelry, candy-colored sets, and a playful world built around Ariana Grande.",
-        image: "assets/images/swarovski-ariana.webp?v=20261215", url: ytLink("fOgAI_gHr_U"),
+        image: "assets/images/swarovski-ariana.webp?v=20261215b", large: "assets/images/swarovski-ariana-large.webp?v=20261215", url: ytLink("fOgAI_gHr_U"),
         details: ["Global summer campaign", "Capsule collection launch", "Art direction"]
       }),
       campaign({
         id: "khalid-xr", title: "Nah: Immersive VR", client: "Google / Samsung", category: "Spatial experience",
         role: "Creative Producer & VR Cinematographer",
         description: "An immersive music experience joining spatial cinematography with custom tools for reviewing stereoscopic footage.",
-        image: "assets/images/khalid-xr.webp", url: ytLink("8RtgEpz_wa8"),
+        image: "assets/images/khalid-xr.webp", large: "assets/images/khalid-xr-large.webp?v=20261215", url: ytLink("8RtgEpz_wa8"),
         details: ["Music experience featuring Khalid", "Creative production and VR cinematography", "VR Live-View tooling for in-headset review"]
       }),
       campaign({
@@ -654,7 +654,7 @@
         id: "olympic-handover", title: "Paris to LA28", client: "IOC / NBC / LA28", category: "Global broadcast",
         role: "Aerial & Action Cinematographer / Technical Producer",
         description: "Action photography and technical production for the Olympic handover featuring Tom Cruise.",
-        image: "assets/images/olympic-handover.webp", url: ytLink("REVLVw3L5B4"),
+        image: "assets/images/olympic-handover.webp", large: "assets/images/olympic-handover-large.webp?v=20261215", url: ytLink("REVLVw3L5B4"),
         details: ["Paris 2024 Closing Ceremony", "Aerial and action camera work", "Technical production"]
       })
     ],

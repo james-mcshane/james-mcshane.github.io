@@ -11,37 +11,45 @@ window.PORTFOLIO_MEDIA = {
   // The hero loop is James's pick: the dusk road seen from above, 0:53 into the reel.
   'showreel': {
     image: 'assets/images/showreel-preview.webp?v=20261207g',
+    large: 'assets/images/showreel-large.webp?v=20261215',
     preview: 'assets/media/showreel.mp4?v=20261207g'
   },
   // James's pick: the vest, moving through the panelled room (0:29.57 of the teaser), cropped inside its letterbox.
   'the-green': {
     image: 'assets/images/the-green-preview.webp?v=20261209g',
+    large: 'assets/images/the-green-large.webp?v=20261215',
     preview: 'assets/media/the-green.mp4?v=20261209g'
   },
   'uspa-spring': {
     image: 'assets/images/uspa-spring-preview.webp',
+    large: 'assets/images/uspa-spring-large.webp?v=20261215',
     preview: 'assets/media/uspa-spring.mp4?v=20261207f'
   },
   // James's pick: the maroon suit by the bed (0:25.02 of the video), cropped inside its rounded frame edges.
   'pj-morton': {
     image: 'assets/images/pj-morton-preview.webp?v=20261209g',
+    large: 'assets/images/pj-morton-large.webp?v=20261215',
     preview: 'assets/media/pj-morton.mp4?v=20261209g'
   },
   'no-looking-back': {
     image: 'assets/images/no-looking-back-preview.webp',
+    large: 'assets/images/no-looking-back-large.webp?v=20261215',
     preview: 'assets/media/no-looking-back.mp4?v=20261207f'
   },
   'not-ur-girl': {
     image: 'assets/images/not-ur-girl-preview.webp?v=20261208l',
+    large: 'assets/images/not-ur-girl-large.webp?v=20261215',
     preview: 'assets/media/not-ur-girl.mp4?v=20261208l'
   },
   // James's pick: the low angle in blue light at 0:19.68 of the film; the bars of light on the wall are the film's own.
   'fila-fusion': {
     image: 'assets/images/fila-fusion-preview.webp?v=20261209f',
+    large: 'assets/images/fila-fusion-large.webp?v=20261215',
     preview: 'assets/media/fila-fusion.mp4?v=20261209f'
   },
   'charlie-cheddars': {
     image: 'assets/images/charlie-cheddars-preview.webp',
+    large: 'assets/images/charlie-cheddars-large.webp?v=20261215',
     preview: 'assets/media/charlie-cheddars.mp4?v=20261207f'
   },
   'johnnie-walker': {
@@ -60,6 +68,7 @@ window.PORTFOLIO_MEDIA = {
   // opens on that frame, runs on as she drifts left, back to her standing still, and forward to it again.
   'ariana-grande': {
     image: 'assets/images/ariana-grande-preview.webp?v=20261208l',
+    large: 'assets/images/ariana-grande-large.webp?v=20261215',
     preview: 'assets/media/ariana-grande.mp4?v=20261208l'
   },
   // James's pick: the diner moment at 1:00.16 of the Peacock trailer the card plays, cropped clear of the
@@ -71,6 +80,7 @@ window.PORTFOLIO_MEDIA = {
   // James's pick: 1:02 of the music video, pointing at the camera with the dancers behind him.
   'khalid-nah': {
     image: 'assets/images/khalid-nah-preview.webp?v=20261208l',
+    large: 'assets/images/khalid-nah-large.webp?v=20261215',
     preview: 'assets/media/khalid-nah.mp4?v=20261208l'
   },
   // James's pick: the couch scene at 0:07 of the Netflix trailer the card plays, cropped below the Netflix mark.
@@ -146,6 +156,7 @@ window.PORTFOLIO_MEDIA = {
   // James's pick B10: two at the iMac with Google Home, at 0:20 of the spot.
   'bh-x-google': {
     image: 'assets/images/bh-x-google-preview.webp?v=20261209x',
+    large: 'assets/images/bh-x-google-large.webp?v=20261215',
     preview: 'assets/media/bh-x-google.mp4?v=20261209x'
   },
   // James's pick: from 1:47 of the video, the couple under the casino lights (Spinnin' Records' YouTube upload).

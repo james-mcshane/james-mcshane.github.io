@@ -271,7 +271,9 @@
       video.playsInline = true;
       video.preload = 'metadata';
       video.setAttribute('aria-label', `${label(item)} video`);
-      if (item.image) video.poster = item.image;
+      // The window is up to 960 points wide, so a 1920-pixel `large` picture, where one exists, keeps it sharp on Retina screens;
+      // the cards keep their lighter 960-pixel `image`.
+      if (item.image) video.poster = item.large || item.image;
       video.src = item.video;
       container.append(video);
       dialogVideo = video;
@@ -287,7 +289,7 @@
       container.append(iframe);
     } else if (item.image) {
       const image = node('img');
-      image.src = item.image;
+      image.src = item.large || item.image;
       image.alt = label(item);
       container.append(image);
     }
