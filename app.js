@@ -37,6 +37,15 @@
   let dialogOpener = null;
   let dialogPreviousHash = '';
   let closingForHistory = false;
+  // Visits are counted by GoatCounter (the script tags at the end of index.html; see the README's Analytics section).
+  // Opening a tab or a project, or arriving on one through a link, is also counted as an event. Back and Forward are not.
+  let pageReady = false;
+  const pendingCounts = [];
+  document.querySelector('script[data-goatcounter]')?.addEventListener('load', () => pendingCounts.splice(0).forEach(send => send()));
+  function countEvent(name) {
+    const send = () => { try { window.goatcounter.count({path: name, title: name, event: true}); } catch (error) { /* counting must never break the page */ } };
+    if (typeof window.goatcounter?.count === 'function') send(); else if (pendingCounts.length < 20) pendingCounts.push(send);
+  }
   const palette = [ ['#d8dfd3','#304936'], ['#2d3a37','#e6eadf'], ['#e2d6c4','#514539'], ['#ded9e3','#463c52'], ['#d5dce1','#314751'], ['#e6d3c7','#684438'] ];
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -224,6 +233,7 @@
   }
   function setDiscipline(next, updateURL = true) {
     if (!data[next]) return;
+    if (next !== discipline && (updateURL || !pageReady)) countEvent(`Portfolio tab: ${$(`#tab-${next}`)?.lastChild?.textContent.trim() || next}`);
     discipline = next;
     filter = 'All';
     document.querySelectorAll('[data-discipline]').forEach(button => {
@@ -241,6 +251,7 @@
     stopPreview();
     dialogOpener = opener || document.activeElement;
     dialogPreviousHash = location.hash;
+    if (updateURL || !pageReady) countEvent(`Portfolio opened: ${item.title}`);
     $('#dialog-category').textContent = item.category;
     $('#dialog-client').textContent = item.client || item.status || 'Independent project';
     $('#dialog-title').textContent = item.title;
@@ -766,4 +777,5 @@
   renderFilters();
   renderWork();
   restoreURL();
+  pageReady = true;
 })();

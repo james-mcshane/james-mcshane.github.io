@@ -74,6 +74,14 @@ Files live in `assets/photos/`: `NN.webp` at 2048 pixels on the long side (WebP 
 
 In their metadata, the source files of eight of the 70 (numbers 5 to 12, from autumn 2016) name Riche Effinger (@thericheproject) as artist and copyright holder, and three (17, 18 and 21, from January 2019) name Lorenz Huber. James confirmed on 2026-12-14 that all 70 are his own photographs; the names come from cameras he borrowed (17, 18 and 21 were shot on Lorenz Huber's camera).
 
+## Analytics
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com/), which sets no cookies and keeps no personal data, so the page needs no consent banner. It reports to the Somnora dashboard at https://somnora.goatcounter.com (James's account), as of 2026-12-15. The two script tags at the end of `index.html` load `https://gc.zgo.at/count.js` and prefix each page's path with the site's address, so the dashboard lists `james-mcshane.github.io/` and `somnora.app/portfolio/` (the mirror) apart from Somnora's own pages. The dashboard shows views, referrers, countries, browsers and screen sizes.
+
+`app.js` also counts two kinds of event, which appear in the same list: `Portfolio tab: <tab name>` when a visitor opens a tab, and `Portfolio opened: <title>` when they open a film, campaign, project or the showreel. Arriving on a tab or project through a link (`#photography`, `#project/<id>`) counts too; Back and Forward do not. The count script skips localhost, pages shown inside a frame, and any browser where the site was opened once with `#toggle-goatcounter` on the end of the address (open it again to undo), which is how James keeps his own visits out. Headless test browsers are flagged as bots, which GoatCounter does not count.
+
+To give the portfolio its own dashboard, add a site in GoatCounter's settings and change `somnora` in the `data-goatcounter` address in `index.html` to that site's code.
+
 ## Provenance and project boundaries
 
 Original credits and content provenance are preserved from prior portfolio sources and verified locally. Public App Store links and source repository links are not proof of physical-device or live-provider behavior.
