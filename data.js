@@ -591,7 +591,7 @@
         id: "swarovski-ariana", title: "Ariana Grande Capsule Collection", client: "Swarovski", category: "Fashion campaign",
         role: "Art Direction",
         description: "Jewelry, candy-colored sets, and a playful world built around Ariana Grande.",
-        image: "assets/images/swarovski-ariana.webp", url: ytLink("fOgAI_gHr_U"),
+        image: "assets/images/swarovski-ariana.webp?v=20261215", url: ytLink("fOgAI_gHr_U"),
         details: ["Global summer campaign", "Capsule collection launch", "Art direction"]
       }),
       campaign({
