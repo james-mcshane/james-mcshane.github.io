@@ -21,7 +21,7 @@
   // NN-t.webp (960 on the long side, quality 76) in the grid. Each entry is [width, height, alt] of the full-size file.
   // See "Photography" in README.md.
   // Bump when the files are renumbered (reordered or trimmed).
-  const PHOTOS_VERSION = "20261215";
+  const PHOTOS_VERSION = "20261215b";
   const photos = (list) => list.map(([w, h, alt], i) => {
     const base = `assets/photos/${String(i + 1).padStart(2, "0")}`;
     return { thumb: `${base}-t.webp?v=${PHOTOS_VERSION}`, full: `${base}.webp?v=${PHOTOS_VERSION}`, w, h, alt };
@@ -728,7 +728,7 @@
     photos: photos([
       [2048, 1367, "A boy stands beside a lamb and a goat in a field, in black and white"],
       [2048, 1367, "An older man in a white jacket stands outside a wooden house, in black and white"],
-      [2048, 1367, "A group of boys gathers beside a wooden house, in black and white"],
+      [2048, 1367, "A group of children gathers beside a wooden house in early morning light"],
       [2048, 1366, "A woman with long blond hair poses with her hands behind her head"],
       [2048, 1366, "A woman tips her head back as smoke drifts above her in a dark room"],
       [2048, 1365, "A woman in a black lace top stands backstage, one hand in her hair"],
