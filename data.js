@@ -110,23 +110,6 @@
         ], { clips: true })
       }),
       film({
-        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
-        role: "Cinematographer",
-        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
-        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20"),
-        stillsLabel: "From the trailer",
-        stills: stills("krishnas", [
-          "A man seen from behind, facing the trees",
-          "An old man, close",
-          "A man touches his forehead, prayer beads in hand",
-          "An interview by a fireplace",
-          "A young devotee",
-          "In a car at night",
-          "A woman interviewed at home",
-          "A woman interviewed, close"
-        ], { clips: true })
-      }),
-      film({
         id: "khalid-nah", title: "Nah", client: "Khalid", category: "Music video",
         role: "Creative Producer & VR Cinematographer",
         description: "Khalid's music brought into an immersive, spatial world.",
@@ -281,6 +264,23 @@
         description: "A three-part discovery+ documentary series on Barry Minkow, the con man who reinvented himself as a pastor and fraud investigator, with one of his first interviews about his crimes.",
         image: "assets/images/king-of-the-con.webp?v=20261208l",
         links: [{ label: "Watch the trailer on IMDb", url: "https://www.imdb.com/title/tt16452470/" }]
+      }),
+      film({
+        id: "krishnas", title: "Krishnas: Gurus. Karma. Murder.", client: "Peacock", category: "Documentary",
+        role: "Cinematographer",
+        description: "Peacock's documentary series on the Hare Krishna movement in America and the racketeering and murder investigations that followed.",
+        image: "assets/images/krishnas.webp", embed: yt("bmZDCsoBb20"), url: ytLink("bmZDCsoBb20"),
+        stillsLabel: "From the trailer",
+        stills: stills("krishnas", [
+          "A man seen from behind, facing the trees",
+          "An old man, close",
+          "A man touches his forehead, prayer beads in hand",
+          "An interview by a fireplace",
+          "A young devotee",
+          "In a car at night",
+          "A woman interviewed at home",
+          "A woman interviewed, close"
+        ], { clips: true })
       }),
       film({
         id: "fila-fusion", title: "Fila Fusion", client: "Fila", category: "Commercial",
