@@ -404,6 +404,13 @@
     video.setAttribute('aria-hidden', 'true');
     video.tabIndex = -1;
     video.src = item.vr.src;
+    // Until the film plays, the window shows the item's sharp still over the canvas, which otherwise stays black
+    // while the film loads. Looking around or seeking takes it away too, so the view the viewer is moving is visible.
+    const posterSrc = item.large || item.image;
+    const poster = posterSrc ? node('img', 'vr-poster') : null;
+    if (poster) { poster.src = posterSrc; poster.alt = ''; poster.decoding = 'async'; }
+    const started = () => wrap.classList.add('is-started');
+    video.addEventListener('playing', started);
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', `${label(item)}, a 180-degree film. Drag or use the arrow keys to look around.`);
@@ -474,7 +481,7 @@
     video.addEventListener('loadeddata', () => { newFrame = true; });
     // Looking around: drag with one pointer, pinch or scroll to zoom, arrow keys, or the phone's motion.
     const hint = node('p', 'vr-hint', 'Drag to look around');
-    const touched = () => { if (!wrap.classList.contains('was-moved')) wrap.classList.add('was-moved'); };
+    const touched = () => { if (!wrap.classList.contains('was-moved')) wrap.classList.add('was-moved'); started(); };
     const pointers = new Map();
     let pinch = 0;
     canvas.addEventListener('pointerdown', event => {
@@ -594,11 +601,12 @@
     ['play', 'pause', 'timeupdate', 'durationchange', 'volumechange', 'ended'].forEach(type => video.addEventListener(type, sync));
     const togglePlay = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
     play.addEventListener('click', togglePlay);
-    seek.addEventListener('input', () => { if (video.duration) video.currentTime = seek.value / 1000 * video.duration; });
+    seek.addEventListener('input', () => { if (video.duration) { video.currentTime = seek.value / 1000 * video.duration; started(); } });
     mute.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused) video.play().catch(() => {}); });
     center.addEventListener('click', () => { view.yaw = 0; view.pitch = 0; view.fov = 70 * deg; motionBase = null; clampView(); });
     canvas.addEventListener('webglcontextlost', event => event.preventDefault());
     wrap.append(canvas, video, hint, bar);
+    if (poster) canvas.after(poster);
     frame = requestAnimationFrame(draw);
     sync();
     if (autoplay) video.play().catch(() => {});
