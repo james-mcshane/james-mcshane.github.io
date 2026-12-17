@@ -46,6 +46,22 @@
     const send = () => { try { window.goatcounter.count({path: name, title: name, event: true}); } catch (error) { /* counting must never break the page */ } };
     if (typeof window.goatcounter?.count === 'function') send(); else if (pendingCounts.length < 20) pendingCounts.push(send);
   }
+  // Emailing and leaving for another site are counted as well, so the dashboard shows who reached out and from where:
+  // `Portfolio email: <name>` and `Portfolio link: <name>`. A link on the page names itself with data-count; a link in a
+  // project window is named by its text and the project's title. A middle click, which opens a new tab, counts too.
+  function countLink(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target.closest?.('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    const email = /^mailto:/i.test(href);
+    if (!email && !/^https?:/i.test(href)) return;
+    const text = link.textContent.trim();
+    const name = link.dataset.count || (link.closest('#project-dialog') ? `${text}: ${$('#dialog-title').textContent}` : text || link.getAttribute('aria-label') || link.hostname);
+    countEvent(`Portfolio ${email ? 'email' : 'link'}: ${name}`);
+  }
+  document.addEventListener('click', countLink);
+  document.addEventListener('auxclick', countLink);
   const palette = [ ['#d8dfd3','#304936'], ['#2d3a37','#e6eadf'], ['#e2d6c4','#514539'], ['#ded9e3','#463c52'], ['#d5dce1','#314751'], ['#e6d3c7','#684438'] ];
   function node(tag, className, text) {
     const element = document.createElement(tag);
@@ -103,6 +119,11 @@
         video.src = item.preview;
         video.addEventListener('error', cancel);
         surface.append(video);
+        // The loop is added while the card is already hovered, so it would appear at the hover zoom at once. Starting it
+        // at rest lets it grow in step with the still beneath it, and the picture does not jump when the loop fades in.
+        video.style.transform = 'none';
+        void video.offsetWidth;
+        video.style.transform = '';
       }
       video.play().then(() => {
         if (generation !== thisGeneration || (!hovered && !focused) || document.hidden || dialog.open) {
