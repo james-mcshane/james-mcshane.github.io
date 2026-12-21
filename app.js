@@ -174,6 +174,29 @@
       wrapper.append(button);
     });
   }
+  // A card is drawn about 160 to 360 points wide, but its still is 960 pixels, so scripts/card-sizes.py keeps 400-, 480-
+  // and 720-pixel copies beside each one (NAME-400.webp and so on) and the browser fetches the smallest that is sharp at
+  // the card's size. The widths follow the grid in styles.css: one, two, three or four columns, and under 701 pixels the
+  // card is taller than 16:9, so the still is drawn about a third wider than the card. Change them with the grid.
+  // If a copy is missing, the card falls back to the full still.
+  const cardSizes = {
+    gallery: '(max-width: 380px) calc(108vw - 39px), (max-width: 700px) calc(66.5vw - 41px), (max-width: 900px) calc(45vw - 15px), (max-width: 1199px) calc(30vw - 16px), (max-width: 1599px) calc(22.5vw - 18px), 342px',
+    index: '(max-width: 900px) 146px, 155px'
+  };
+  function setCardStill(image, src) {
+    const match = /^(assets\/images\/[^?]+)\.webp(\?.*)?$/.exec(src);
+    if (match) {
+      const [, base, query = ''] = match;
+      image.addEventListener('error', () => {
+        if (!image.hasAttribute('srcset')) return;
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      });
+      image.sizes = cardSizes[layout === 'index' ? 'index' : 'gallery'];
+      image.srcset = `${base}-400.webp${query} 400w, ${base}-480.webp${query} 480w, ${base}-720.webp${query} 720w, ${src} 960w`;
+    }
+    image.src = src;
+  }
   function renderWork() {
     stopPreview();
     previewCleanup.forEach(cleanup => cleanup());
@@ -199,10 +222,12 @@
       }
       if (item.image) {
         const image = node('img');
-        image.src = item.image;
         image.alt = isProject ? `${item.title} icon` : `Frame from ${label(item)}`;
+        // Lazy before the address: Safari starts fetching as soon as an image has one, so in the other order it loaded every card at once.
         image.loading = 'lazy';
         image.decoding = 'async';
+        if (isProject) image.src = item.image;
+        else setCardStill(image, item.image);
         image.width = isProject ? 128 : 960;
         image.height = isProject ? 128 : 600;
         imageArea.append(image);
