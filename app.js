@@ -256,27 +256,69 @@
   }
   // Photographs sit in justified rows at their own proportions, with no filters or index view.
   // A click or tap opens one full size in the still viewer, which steps through all of them.
+  // A tile is drawn about 80 to 580 points wide, but its thumbnail is 960 pixels on the long side, so
+  // scripts/photo-sizes.py keeps copies 400, 480, 600 and 720 pixels wide beside each one (only those narrower than
+  // the thumbnail). Each tile's width is measured once the rows are laid out and given as its sizes, so the browser
+  // fetches the smallest copy that is sharp at that width. If a copy is missing, the tile falls back to the thumbnail.
+  const PHOTO_WIDTHS = [400, 480, 600, 720];
   function renderPhotos() {
     grid.classList.remove('is-index');
     const count = data.photos.length;
     $('#work-count').textContent = `${String(count).padStart(2, '0')} photographs`;
-    data.photos.forEach((photo, index) => {
+    const images = data.photos.map((photo, index) => {
       const button = node('button', 'photo-tile');
       button.type = 'button';
       button.style.setProperty('--a', (photo.w / photo.h).toFixed(4));
       button.setAttribute('aria-label', `Open photograph ${index + 1} of ${count}: ${photo.alt}`);
       const image = node('img');
-      image.src = photo.thumb;
-      image.alt = '';
+      // Lazy before any address: Safari starts fetching an image as soon as it has one unless it is already lazy.
       image.loading = 'lazy';
       image.decoding = 'async';
+      image.alt = '';
       image.width = photo.w;
       image.height = photo.h;
       button.append(image);
       button.addEventListener('click', () => openStill(data.photos, index));
       grid.append(button);
+      return image;
     });
+    const widths = images.map(image => image.parentNode.getBoundingClientRect().width);
+    images.forEach((image, index) => setPhotoSources(image, data.photos[index], widths[index]));
   }
+  function setPhotoSources(image, photo, width) {
+    const match = /^(assets\/photos\/\d+)-t\.webp(\?.*)?$/.exec(photo.thumb);
+    if (match && width >= 1) {
+      const [, base, query = ''] = match;
+      const thumbWidth = Math.round(960 * photo.w / Math.max(photo.w, photo.h));
+      image.addEventListener('error', () => {
+        if (!image.hasAttribute('srcset')) return;
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      });
+      image.sizes = `${Math.ceil(width)}px`;
+      image.srcset = [
+        ...PHOTO_WIDTHS.filter(copy => copy < thumbWidth).map(copy => `${base}-${copy}.webp${query} ${copy}w`),
+        `${photo.thumb} ${thumbWidth}w`
+      ].join(', ');
+    }
+    image.src = photo.thumb;
+  }
+  // When the window changes width, the tiles are measured again. A photograph already showing only ever moves up to a
+  // bigger copy, so narrowing the window or turning a phone upright fetches nothing new. A phone's address bar sliding
+  // in and out also fires resize, but leaves every width as it was, so nothing is touched.
+  let photoResize = 0;
+  addEventListener('resize', () => {
+    clearTimeout(photoResize);
+    photoResize = setTimeout(() => {
+      if (discipline !== 'photos') return;
+      const images = [...grid.querySelectorAll('.photo-tile > img[sizes]')];
+      const widths = images.map(image => Math.ceil(image.parentNode.getBoundingClientRect().width));
+      images.forEach((image, index) => {
+        const width = widths[index], current = parseFloat(image.sizes);
+        if (width >= 1 && width !== current && (!image.naturalWidth || width > current)) image.sizes = `${width}px`;
+      });
+    }, 200);
+  });
   function setDiscipline(next, updateURL = true) {
     if (!data[next]) return;
     if (next !== discipline && (updateURL || !pageReady)) countEvent(`Portfolio tab: ${$(`#tab-${next}`)?.lastChild?.textContent.trim() || next}`);
