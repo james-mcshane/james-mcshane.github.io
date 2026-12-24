@@ -716,10 +716,9 @@
         stack: ["SwiftUI", "Firebase", "Firestore"]
       }),
       project({
-        id: "cosmo-trader", title: "Cosmo Trader", category: "Astrology & markets", status: "Open source",
+        id: "cosmo-trader", title: "Cosmo Trader", category: "Astrology & markets", status: "In development",
         description: "Real market charts with a playful cosmic overlay. Moon phases, zodiac profiles, and retrograde windows are entertainment, never a trading signal.",
-        image: "assets/images/cosmo.webp", url: "https://github.com/Somnora/Cosmo-Trader",
-        links: [{ label: "GitHub", url: "https://github.com/Somnora/Cosmo-Trader" }],
+        image: "assets/images/cosmo.webp",
         details: ["Market data and portfolio tracking", "Deterministic moon phases and transit windows", "Entertainment-only framing; no trade execution"],
         stack: ["SwiftUI", "WidgetKit", "FastAPI", "Firebase"]
       })
