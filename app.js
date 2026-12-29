@@ -721,13 +721,62 @@
   $('.dialog-close').addEventListener('click', closeProject);
   // Stills open full size in a second dialog over the project. The arrows, the arrow keys, a swipe or a click
   // on the picture step through them; Escape, the close button or a click beside the picture closes it.
+  // A photograph opens as its 2048-pixel file, and its large one (up to 4096) is laid over that once it has loaded,
+  // wherever the screen or a zoom can show more than half of the smaller file's pixels: past that, its compression
+  // starts to rub out grain, hair and fabric. Phones, and anyone saving data, get it when they zoom in.
   const viewer = $('#still-viewer');
+  const viewerFigure = $('.still-figure');
   const viewerImage = $('#still-image');
   const viewerVideo = $('#still-video');
   let viewerStills = [];
   let viewerIndex = 0;
+  let viewerDirection = 1;
+  let viewerPhoto = null;
+  let viewerLarge = null;
+  const viewerZoom = () => window.visualViewport?.scale || 1;
+  // The picture, its words and its shape change together once the file is ready, so the photograph before it is never
+  // squeezed into its frame. With nothing showing yet, it goes straight in and appears as it loads.
+  function showPhoto(photo) {
+    const file = new Image();
+    file.src = photo.full;
+    const show = () => {
+      if (!viewer.open || viewerStills[viewerIndex] !== photo) return;
+      dropLarge();
+      viewerPhoto = photo;
+      viewerFigure.style.setProperty('--a', photo.w / photo.h);
+      viewerImage.src = photo.full;
+      viewerImage.alt = photo.alt;
+      const sharpen = () => { if (viewerPhoto === photo) showLarge(); };
+      viewerImage.decode().then(sharpen, sharpen);
+    };
+    if (file.complete || !viewerPhoto) show(); else file.decode().then(show, show);
+  }
+  function wantsLarge(photo) {
+    const zoom = viewerZoom();
+    if (zoom < 1.01 && (navigator.connection?.saveData || (innerWidth <= 700 && !finePointer.matches))) return false;
+    const width = Math.min(viewerFigure.clientWidth, viewerFigure.clientHeight * photo.w / photo.h);
+    return width * devicePixelRatio * zoom > photo.w / 2;
+  }
+  function showLarge() {
+    if (!viewerPhoto || viewerLarge || !wantsLarge(viewerPhoto)) return;
+    const image = viewerLarge = node('img', 'still-large');
+    image.alt = '';
+    image.src = viewerPhoto.large;
+    image.decode().then(() => {
+      if (viewerLarge !== image) return;
+      viewerFigure.append(image);
+      const next = viewerStills[(viewerIndex + viewerDirection + viewerStills.length) % viewerStills.length];
+      if (viewerZoom() < 1.01 && wantsLarge(next)) new Image().src = next.large;
+    }, () => {});
+  }
+  function dropLarge() {
+    viewerLarge?.remove();
+    viewerLarge?.removeAttribute('src');
+    viewerLarge = null;
+  }
   function showStill(index) {
     const count = viewerStills.length;
+    viewerDirection = index < viewerIndex ? -1 : 1;
     viewerIndex = (index + count) % count;
     const still = viewerStills[viewerIndex];
     // A loop shows over its first frame (the still) as its poster; otherwise the still itself.
@@ -740,6 +789,8 @@
       viewerVideo.src = still.clipFull;
       viewerVideo.setAttribute('aria-label', still.alt);
       viewerVideo.play().catch(() => {});
+    } else if (still.large) {
+      showPhoto(still);
     } else {
       silence(viewerVideo);
       viewerImage.src = still.full;
@@ -750,11 +801,18 @@
   }
   function openStill(stills, index) {
     viewerStills = stills;
-    showStill(index);
+    viewerIndex = index;
+    viewerFigure.classList.toggle('is-photo', stills === data.photos);
     pauseStrip();
     document.body.classList.add('dialog-open');
     viewer.showModal();
+    showStill(index);
   }
+  // Fires for a pinch as well as a resized window. A zoomed photograph is dragged to look around it, not swiped away.
+  window.visualViewport?.addEventListener('resize', () => {
+    viewer.classList.toggle('is-zoomed', viewerZoom() > 1.01);
+    showLarge();
+  });
   viewer.querySelectorAll('.still-step').forEach(button => button.addEventListener('click', () => showStill(viewerIndex + Number(button.dataset.step))));
   $('.still-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('keydown', event => {
@@ -775,7 +833,7 @@
     swipeStart = null;
     if (Math.abs(distance) > 50) {
       swiped = true;
-      showStill(viewerIndex + (distance < 0 ? 1 : -1));
+      if (viewerZoom() < 1.01) showStill(viewerIndex + (distance < 0 ? 1 : -1));
     }
   });
   viewer.addEventListener('pointercancel', () => { swipeStart = null; });
@@ -785,7 +843,10 @@
     else if (event.target === viewer || event.target.classList.contains('still-figure')) viewer.close();
   });
   viewer.addEventListener('close', () => {
+    dropLarge();
+    viewerPhoto = null;
     viewerImage.removeAttribute('src');
+    viewerImage.alt = '';
     silence(viewerVideo);
     if (dialog.open) resumeStrip();
     else document.body.classList.remove('dialog-open');

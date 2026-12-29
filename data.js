@@ -17,14 +17,14 @@
   const film = (data) => ({ role: "Cinematography", preview: null, ...data });
   const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
   const project = (data) => ({ role: "Design & development", details: [], stack: [], links: [], url: null, ...data });
-  // Photography, in James's order, in assets/photos/: NN.webp (2048 on the long side, WebP quality 82) full size and
-  // NN-t.webp (960 on the long side, quality 76) in the grid. Each entry is [width, height, alt] of the full-size file.
-  // See "Photography" in README.md.
+  // Photography, in James's order, in assets/photos/: NN-t.webp (960 on the long side, WebP quality 76) in the grid; in
+  // the viewer NN.webp (2048, quality 82) at first, then NN-large.webp (up to 4096, quality 90) wherever the screen or a
+  // zoom can show more. Each entry is [width, height, alt], the size of NN.webp. See "Photography" in README.md.
   // Bump when the files are renumbered (reordered or trimmed).
   const PHOTOS_VERSION = "20261229a";
   const photos = (list) => list.map(([w, h, alt], i) => {
     const base = `assets/photos/${String(i + 1).padStart(2, "0")}`;
-    return { thumb: `${base}-t.webp?v=${PHOTOS_VERSION}`, full: `${base}.webp?v=${PHOTOS_VERSION}`, w, h, alt };
+    return { thumb: `${base}-t.webp?v=${PHOTOS_VERSION}`, full: `${base}.webp?v=${PHOTOS_VERSION}`, large: `${base}-large.webp?v=${PHOTOS_VERSION}`, w, h, alt };
   });
 
   window.PORTFOLIO = {

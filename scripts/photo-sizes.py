@@ -12,7 +12,9 @@ sizes, so each screen fetches about what it shows.
 The photographs are read from data.js with node, the way app.js reads them. Run this after adding, replacing or
 renumbering photographs. The same photograph always gives the same bytes, so photographs that did not change show no
 git change, and copies of numbers that no longer exist are deleted. --check writes nothing; it lists copies that are
-missing, the wrong size or left over, and exits 1 if there are any.
+missing, the wrong size or left over, and exits 1 if there are any. It also opens every NN-large.webp, the file the
+viewer lays over NN.webp, and lists any that is missing or shows another picture, which is what a renumbering that
+missed it would leave behind. scripts/photo-from-original.py makes NN.webp, NN-t.webp and NN-large.webp.
 """
 import argparse
 import io
@@ -22,7 +24,7 @@ import re
 import subprocess
 import sys
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
 PHOTOS = ROOT / 'assets' / 'photos'
@@ -37,14 +39,15 @@ const context = { window: {} };
 context.window.window = context.window;
 vm.createContext(context);
 for (const file of ['media.js', 'data.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
-console.log(JSON.stringify(context.window.PORTFOLIO.photos.map(({ thumb, full, w, h }) => ({ thumb, full, w, h }))));
+console.log(JSON.stringify(context.window.PORTFOLIO.photos.map(({ thumb, full, large, w, h }) => ({ thumb, full, large, w, h }))));
 """
 
 
 def photos():
     found = json.loads(subprocess.run(['node', '-e', LIST_PHOTOS], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
     for photo in found:
-        photo['thumb'], photo['full'] = photo['thumb'].split('?')[0], photo['full'].split('?')[0]
+        for name in ('thumb', 'full', 'large'):
+            photo[name] = photo[name].split('?')[0]
     return found
 
 
@@ -58,6 +61,20 @@ def copy_bytes(source, width, quality):
     out = io.BytesIO()
     source.resize((width, height), Image.LANCZOS).save(out, 'WEBP', quality=quality, method=6)
     return out.getvalue()
+
+
+def large_problem(photo):
+    # The two files of one photograph differ by less than 1 on this measure, two different photographs by 35 or more.
+    path = ROOT / photo['large']
+    if not path.exists():
+        return 'missing'
+    with Image.open(ROOT / photo['full']) as full, Image.open(path) as large:
+        if large.width < full.width or abs(large.width / large.height - full.width / full.height) > 0.005:
+            return f'{large.width}x{large.height}, but it should be the shape of the {full.width}x{full.height} file or bigger'
+        small, big = (image.convert('RGB').resize((32, 32), Image.BOX) for image in (full, large))
+    if max(ImageStat.Stat(ImageChops.difference(small, big)).rms) > 6:
+        return f"not the same picture as {photo['full']}"
+    return None
 
 
 def main():
@@ -76,6 +93,8 @@ def main():
         with Image.open(thumb) as image:
             if image.width != thumb_width(photo):
                 problems.append(f"{photo['thumb']}: {image.width} pixels wide, but app.js will describe it as {thumb_width(photo)}")
+        if args.check and (problem := large_problem(photo)):
+            problems.append(f"{photo['large']}: {problem}")
         source = None
         for width in (w for w in WIDTHS if w < thumb_width(photo)):
             target = ROOT / f'{match.group(1)}-{width}.webp'

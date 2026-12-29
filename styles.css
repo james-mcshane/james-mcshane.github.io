@@ -143,3 +143,11 @@ dialog.vr-fill{overflow:hidden}
 /* The viewer's figure is a size container, so a full-size still or photograph is held to its height as well as its
    width; a percentage max-height does not resolve inside the figure's grid. */
 #still-viewer .still-figure>img{max-width:100cqw;max-height:100cqh}
+/* A photograph fills the viewer at its own proportions whichever of its files is showing, so the large one lands
+   exactly over the smaller one. */
+.still-figure>img,.still-figure>video{grid-area:1/1}
+.still-figure.is-photo>img{width:min(100cqw,calc(100cqh * var(--a)));aspect-ratio:var(--a)}
+.still-large{pointer-events:none;animation:still-large .25s}
+@keyframes still-large{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.still-large{animation:none}}
+#still-viewer.is-zoomed{touch-action:auto}
