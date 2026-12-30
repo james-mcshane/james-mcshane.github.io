@@ -724,6 +724,7 @@
   // A photograph opens as its 2048-pixel file, and its large one (up to 4096) is laid over that once it has loaded,
   // wherever the screen or a zoom can show more than half of the smaller file's pixels: past that, its compression
   // starts to rub out grain, hair and fabric. Phones, and anyone saving data, get it when they zoom in.
+  // A loop plays its large file, over a still of the same size, where the screen shows more than the smaller one's 1280 pixels.
   const viewer = $('#still-viewer');
   const viewerFigure = $('.still-figure');
   const viewerImage = $('#still-image');
@@ -751,12 +752,15 @@
     };
     if (file.complete || !viewerPhoto) show(); else file.decode().then(show, show);
   }
-  function wantsLarge(photo) {
+  // Whether a picture of this shape is drawn across more than this many of the screen's own pixels.
+  function drawnWiderThan(pixels, shape) {
     const zoom = viewerZoom();
     if (zoom < 1.01 && (navigator.connection?.saveData || (innerWidth <= 700 && !finePointer.matches))) return false;
-    const width = Math.min(viewerFigure.clientWidth, viewerFigure.clientHeight * photo.w / photo.h);
-    return width * devicePixelRatio * zoom > photo.w / 2;
+    return Math.min(viewerFigure.clientWidth, viewerFigure.clientHeight * shape) * devicePixelRatio * zoom > pixels;
   }
+  const wantsLarge = photo => drawnWiderThan(photo.w / 2, photo.w / photo.h);
+  const wantsLargeLoop = still => Boolean(still.clipLarge) && drawnWiderThan(1280, 16 / 9);
+  const stillPicture = still => wantsLargeLoop(still) ? still.clipPoster : still.full;
   function showLarge() {
     if (!viewerPhoto || viewerLarge || !wantsLarge(viewerPhoto)) return;
     const image = viewerLarge = node('img', 'still-large');
@@ -785,20 +789,27 @@
     viewerVideo.hidden = !clip;
     if (clip) {
       viewerImage.removeAttribute('src');
-      viewerVideo.poster = still.full;
-      viewerVideo.src = still.clipFull;
+      viewerVideo.poster = stillPicture(still);
+      viewerVideo.src = wantsLargeLoop(still) ? still.clipLarge : still.clipFull;
       viewerVideo.setAttribute('aria-label', still.alt);
       viewerVideo.play().catch(() => {});
     } else if (still.large) {
       showPhoto(still);
     } else {
       silence(viewerVideo);
-      viewerImage.src = still.full;
+      viewerImage.src = stillPicture(still);
       viewerImage.alt = still.alt;
     }
     $('#still-count').textContent = `${viewerIndex + 1} / ${count}`;
-    [1, -1].forEach(step => { new Image().src = viewerStills[(viewerIndex + step + count) % count].full; });
+    [1, -1].forEach(step => { new Image().src = stillPicture(viewerStills[(viewerIndex + step + count) % count]); });
   }
+  // A large loop that cannot be loaded or played gives way to the smaller one.
+  viewerVideo.addEventListener('error', () => {
+    const still = viewerStills[viewerIndex];
+    if (!viewer.open || !still?.clipLarge || viewerVideo.getAttribute('src') !== still.clipLarge) return;
+    viewerVideo.src = still.clipFull;
+    viewerVideo.play().catch(() => {});
+  });
   function openStill(stills, index) {
     viewerStills = stills;
     viewerIndex = index;

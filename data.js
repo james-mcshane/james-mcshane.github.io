@@ -9,10 +9,11 @@
   const hosted = (file) => `https://storage.googleapis.com/jmcshane-portfolio-media/films/${file}`;
   // Film stills shown in a strip under the player, numbered in film order: assets/stills/<id>/NN.webp (1920 wide, or 1280 for loops cut from 1080p sources)
   // with NN-t.webp (480 wide) for the strip. Each entry is the still's alt text. With { clips: true } each still is
-  // the first frame of a silent loop, NN-s.mp4 (480 wide) in the strip and NN.mp4 (1280 wide) full size. See "Stills" in README.md.
+  // the first frame of a silent loop: NN-s.mp4 (480 wide) in the strip; full size NN.mp4 (1280 wide), or NN-large.mp4 over
+  // NN-large.webp (as large as the film's own picture, up to 2560) where the screen shows more. See "Stills" in README.md.
   const stills = (id, alts, { clips = false } = {}) => alts.map((alt, i) => {
     const base = `assets/stills/${id}/${String(i + 1).padStart(2, "0")}`;
-    return { thumb: `${base}-t.webp`, full: `${base}.webp`, alt, ...(clips ? { clip: `${base}-s.mp4`, clipFull: `${base}.mp4` } : {}) };
+    return { thumb: `${base}-t.webp`, full: `${base}.webp`, alt, ...(clips ? { clip: `${base}-s.mp4`, clipFull: `${base}.mp4`, clipLarge: `${base}-large.mp4`, clipPoster: `${base}-large.webp` } : {}) };
   });
   const film = (data) => ({ role: "Cinematography", preview: null, ...data });
   const campaign = (data) => ({ embed: null, preview: null, details: [], ...data });
